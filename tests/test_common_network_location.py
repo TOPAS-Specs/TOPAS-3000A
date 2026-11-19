@@ -20,14 +20,12 @@ from pydantic import ValidationError
 from topas_3000_model.common.location import Coordinates, Point
 from topas_3000_model.detector.definition import DetectorDefinition
 from topas_3000_model.transport_link.definition import TransportLinkDefinition
-from topas_3000_model.vms.definition import VmsDefinition
 
 SCHEMAS = Path(__file__).resolve().parent.parent / "Schemas"
 BASE = {"type_id": "1", "creation_date": "2026-10-05T10:00:00Z"}
 
 DEVICES = [
     (DetectorDefinition, "detector_id", "detector/detector_definition-v1.0.json"),
-    (VmsDefinition, "vms_id", "vms/vms_definition-v1.0.json"),
 ]
 
 

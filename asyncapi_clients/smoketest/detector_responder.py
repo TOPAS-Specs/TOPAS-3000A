@@ -1,6 +1,6 @@
-"""Mock VMS that consumes vms.command and replies to each request's reply-to node.
+"""Mock detector that consumes detector.command and replies to each request's reply-to node.
 
-File:        smoketest/vms_responder.py
+File:        smoketest/detector_responder.py
 Origin:      Hand-written for asyncapi-clients smoke testing
 Changes:     Hand-edit allowed — this is a test harness, not generated output
              2026-05-06: emit a configurable status progression
@@ -11,7 +11,7 @@ Date:        2026-05-06
 License:     Apache-2.0  (https://opensource.org/license/Apache-2.0)
 
 Lets the S3 snippet exercise its full request/response round-trip
-without a real VMS in the loop. For each command received, emits a
+without a real detector in the loop. For each command received, emits a
 sequence of synthetic command_response frames addressed to the request's
 reply-to node (A11), all sharing the request's correlation-id. Responses are
 never broadcast on a channel and filtered by originator (A4, replaced).
@@ -38,7 +38,7 @@ from proton.handlers import MessagingHandler
 from proton.reactor import Container
 
 
-COMMAND_CHANNEL = "vms.command"
+COMMAND_CHANNEL = "detector.command"
 SERVER = os.environ.get("TOPAS_AMQP_URL", "amqp://localhost:5672")
 PROGRESSION_ENV = os.environ.get("TOPAS_RESPONDER_PROGRESSION", "pending,pending,success")
 PROGRESSION = [s.strip() for s in PROGRESSION_ENV.split(",") if s.strip()]
@@ -76,7 +76,7 @@ def _decode_body(body):
     return json.loads(body)
 
 
-class VmsResponder(MessagingHandler):
+class DetectorResponder(MessagingHandler):
     def __init__(self, url: str) -> None:
         super().__init__()
         self.url = url
@@ -136,7 +136,7 @@ class VmsResponder(MessagingHandler):
         # correlation-id mirrors the request's message-id, which A11 requires
         # and which the conformance suite asserts as typed equality.
         correlation_id = msg.id
-        vms_id = command.get("vmsId") if isinstance(command, dict) else None
+        detector_id = command.get("detectorId") if isinstance(command, dict) else None
         command_id = command.get("commandId") if isinstance(command, dict) else None
         # A11 requires the application correlation identifier to be carried
         # from request to response unchanged, at the top level rather than
@@ -147,7 +147,7 @@ class VmsResponder(MessagingHandler):
 
         for idx, status in enumerate(PROGRESSION):
             frame = {
-                "vmsId": vms_id,
+                "detectorId": detector_id,
                 "commandId": command_id,
                 "commandCorrelationId": command_correlation_id,
                 "status": status,
@@ -177,7 +177,7 @@ class VmsResponder(MessagingHandler):
 
 
 def main() -> int:
-    Container(VmsResponder(SERVER)).run()
+    Container(DetectorResponder(SERVER)).run()
     return 0
 
 

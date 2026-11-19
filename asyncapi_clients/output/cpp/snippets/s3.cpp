@@ -3,7 +3,7 @@
  * Origin:      Generated from asyncapi.yaml by asyncapi_clients/generator/generate.py
  * Changes:     Do not hand-edit; re-run `make asyncapi-clients` to regenerate
  * Author:      Christopher Kettell, TRL Software
- * Date:        2026-11-12
+ * Date:        2026-11-19
  * Generator:   asyncapi_clients/generator v0.1.0
  * License:     Apache-2.0  (https://opensource.org/license/Apache-2.0)
  */
@@ -26,10 +26,10 @@
 /**
  * Scenario S3 — Publish a command, await its response.
  *
- * Demonstrates: publishing a VMS DisplayMessage command to
- * vms.command with the x-originator AMQP
+ * Demonstrates: publishing a detector reset command command to
+ * detector.command with the x-originator AMQP
  * application property set so the broker routes the response back to
- * this client; subscribing to vms.command-response and
+ * this client; subscribing to detector.command-response and
  * matching the reply by AMQP correlation_id (A4 + A6).
  */
 class S3 : public proton::messaging_handler {
@@ -50,12 +50,12 @@ public:
     }
 
     void on_connection_open(proton::connection& conn) override {
-        sender_ = conn.open_sender("vms.command");
+        sender_ = conn.open_sender("detector.command");
         // In production, the receiver below would be created with a
         // header filter on x-originator = originator_ (A4).
         // Filter syntax is broker-specific; matching on correlation_id
         // alone is enough for this round-trip demo.
-        conn.open_receiver("vms.command-response");
+        conn.open_receiver("detector.command-response");
         // Readiness handshake: the harness waits for this
         // before starting the publisher.
         std::cerr << "[ready]" << std::endl;
@@ -67,10 +67,9 @@ public:
         }
         // Tip: a typed SDK is not yet generated for C++; build the
         // JSON body with nlohmann/json or by hand. The schema ships in
-        // Schemas/vms/vms_command-v1.0.json.
+        // Schemas/detector/detector_command-v1.0.json.
         nlohmann::json command = {
-            {"kind", "DisplayMessage"},
-            {"text", "HELLO TOPAS"},
+            {"kind", "reset"},
         };
         std::string body = command.dump();
 

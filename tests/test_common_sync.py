@@ -146,7 +146,7 @@ def test_category_enum_values():
 
 @pytest.mark.parametrize("domain", [
     "detector", "network", "strategy", "traffic_event", "traffic_signal",
-    "transport_link", "transport_route", "vms",
+    "transport_link", "transport_route",
 ])
 def test_every_data_domain_emits_a_sync_request_schema(domain):
     """One channel per data-bearing domain; libraries are excluded."""

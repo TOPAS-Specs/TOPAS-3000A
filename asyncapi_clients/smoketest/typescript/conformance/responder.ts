@@ -7,7 +7,7 @@
  *
  * A11 command responder — TypeScript half of the cross-language matrix.
  *
- * The mirror image of S3: consume vms.command, read the requester's
+ * The mirror image of S3: consume detector.command, read the requester's
  * reply-to, and answer *that node* with correlation-id mirroring the
  * request's message-id and commandCorrelationId carried through
  * unchanged. Every requester asserts exactly those three things.
@@ -16,13 +16,13 @@
  * one link answers every reply node, with each message's `to` routing it
  * (A11.4).
  *
- * Configuration mirrors vms_responder.py so the harness can drive any
+ * Configuration mirrors detector_responder.py so the harness can drive any
  * language's responder without knowing which it is.
  */
 import rhea from "rhea";
 import type { Sender } from "rhea";
 
-const COMMAND_CHANNEL = "vms.command";
+const COMMAND_CHANNEL = "detector.command";
 const SERVER_URL = process.env.TOPAS_AMQP_URL ?? "amqp://localhost:5672";
 const PROGRESSION = (process.env.TOPAS_RESPONDER_PROGRESSION ?? "pending,pending,success")
   .split(",")
@@ -82,7 +82,7 @@ container.on("message", async (ctx) => {
 
   for (let i = 0; i < PROGRESSION.length; i++) {
     const frame = {
-      vmsId: body.vmsId ?? null,
+      detectorId: body.detectorId ?? null,
       // Carried through unchanged, at the top level rather than buried
       // in an echo.
       commandCorrelationId: body.commandCorrelationId ?? null,

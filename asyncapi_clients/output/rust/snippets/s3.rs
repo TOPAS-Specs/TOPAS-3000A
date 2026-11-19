@@ -3,7 +3,7 @@
  * Origin:      Generated from asyncapi.yaml by asyncapi_clients/generator/generate.py
  * Changes:     Do not hand-edit; re-run `make asyncapi-clients` to regenerate
  * Author:      Christopher Kettell, TRL Software
- * Date:        2026-11-12
+ * Date:        2026-11-19
  * Generator:   asyncapi_clients/generator v0.1.0
  * License:     Apache-2.0  (https://opensource.org/license/Apache-2.0)
  */
@@ -52,7 +52,7 @@ use serde_json::{json, Value};
 use tokio::time::timeout;
 use uuid::Uuid;
 
-const COMMAND_CHANNEL: &str = "vms.command";
+const COMMAND_CHANNEL: &str = "detector.command";
 const TOTAL_DEADLINE: Duration = Duration::from_secs(30);
 const PER_RECV_TIMEOUT: Duration = Duration::from_secs(2);
 
@@ -155,8 +155,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     eprintln!("[ready]");
 
     let payload = json!({
-        "kind": "DisplayMessage",
-        "text": "HELLO TOPAS",
+        "kind": "reset",
         "commandCorrelationId": command_correlation_id,
     });
     let body_bytes = serde_json::to_vec(&payload)?;

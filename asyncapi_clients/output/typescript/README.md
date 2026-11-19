@@ -14,7 +14,7 @@ pure-JavaScript AMQP 1.0 client.
   validation.
 - `snippets/s1.ts` — subscribe to `detector.measurement` and print messages.
 - `snippets/s2.ts` — subscribe to `*.fault` (all faults across all domains; A8).
-- `snippets/s3.ts` — publish a VMS DisplayMessage and await the correlated response (A4 + A6).
+- `snippets/s3.ts` — publish a detector reset command and await the correlated response (A4 + A6).
 - `snippets/s4.ts` — distinguish sync vs delta messages and detect sync-batch completion (A3 + A5).
 - `snippets/s5.ts` — subscribe to `traffic-signal.measurement` (DATEX-II 2017 profile).
 - `snippets/s6.ts` — subscribe to `transport-link.measurement` and dispatch on the SCOOT/GPS/ANPR `kind` discriminator (F6).

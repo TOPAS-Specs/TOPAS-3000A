@@ -44,7 +44,7 @@ _PAIRS = [
 
 
 def test_every_command_domain_is_covered():
-    assert len(_PAIRS) >= 6
+    assert len(_PAIRS) >= 5
 
 
 @pytest.mark.parametrize("request_spec,reply_spec", _PAIRS, ids=lambda s: getattr(s, "filename", ""))

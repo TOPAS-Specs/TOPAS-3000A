@@ -27,7 +27,7 @@ import type { Sender } from "rhea";
  * earlier leaves the response nowhere to go.
  */
 
-const COMMAND_CHANNEL = "{{ channels.vms_command }}";
+const COMMAND_CHANNEL = "{{ channels.detector_command }}";
 const SERVER_URL =
   process.env.TOPAS_AMQP_URL ??
   "{{ server_uri }}".replace("{host}", "localhost").replace("{port}", "5671");
@@ -51,9 +51,8 @@ const EXPECTED_RESPONSES = parseInt(
 // compared at stage 6 is the AMQP message-id itself.
 const MESSAGE_ID = randomUUID();
 
-interface VmsCommand {
+interface DetectorCommand {
   kind: string;
-  text: string;
   commandCorrelationId: number;
 }
 
@@ -103,9 +102,8 @@ function trySend(link: Sender | undefined): void {
   if (sent || !link || !link.sendable() || replyAddress == null) return;
   // (4) send the command. reply-to tells the processor where to answer;
   // message-id is what its correlation-id will mirror.
-  const command: VmsCommand = {
-    kind: "DisplayMessage",
-    text: "HELLO TOPAS",
+  const command: DetectorCommand = {
+    kind: "reset",
     commandCorrelationId: COMMAND_CORRELATION_ID,
   };
   link.send({

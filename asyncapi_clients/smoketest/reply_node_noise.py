@@ -31,7 +31,7 @@ from proton.handlers import MessagingHandler
 from proton.reactor import Container
 
 SERVER = os.environ.get("TOPAS_AMQP_URL", "amqp://localhost:5672")
-LEGACY_RESPONSE_CHANNEL = "vms.command-response"
+LEGACY_RESPONSE_CHANNEL = "detector.command-response"
 # A reply address belonging to nobody in this run.
 DECOY_NODE = os.environ.get("TOPAS_DECOY_NODE", f"decoy-reply-{uuid.uuid4()}")
 COUNT = int(os.environ.get("TOPAS_NOISE_COUNT", "5"))
@@ -51,10 +51,10 @@ class Noise(MessagingHandler):
     def on_sendable(self, event):
         while event.sender.credit and self.sent < COUNT:
             frame = {
-                "vmsId": "VMS-DECOY",
+                "detectorId": "DET-DECOY",
                 "status": "success",
                 "responseTime": datetime.now(timezone.utc).isoformat(),
-                "echo": {"kind": "DisplayMessage", "commandCorrelationId": 999999},
+                "echo": {"kind": "reset", "commandCorrelationId": 999999},
             }
             # Alternate between a decoy reply node and the legacy shared
             # channel: neither should reach a requester's private node.

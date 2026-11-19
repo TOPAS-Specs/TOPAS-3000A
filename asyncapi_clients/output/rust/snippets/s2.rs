@@ -3,7 +3,7 @@
  * Origin:      Generated from asyncapi.yaml by asyncapi_clients/generator/generate.py
  * Changes:     Do not hand-edit; re-run `make asyncapi-clients` to regenerate
  * Author:      Christopher Kettell, TRL Software
- * Date:        2026-11-12
+ * Date:        2026-11-19
  * Generator:   asyncapi_clients/generator v0.1.0
  * License:     Apache-2.0  (https://opensource.org/license/Apache-2.0)
  */
@@ -94,7 +94,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         };
 
         // The address (the channel the broker delivered on) tells us
-        // the originating domain — `vms.fault`, `detector.fault`, etc.
+        // the originating domain — `detector.fault`, `traffic-signal.fault`, etc.
         let address: String = delivery
             .message()
             .properties

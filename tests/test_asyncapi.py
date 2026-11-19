@@ -41,7 +41,7 @@ def test_channel_name_simple_domain():
 
 
 def test_channel_name_multi_word_domain():
-    assert _schema_to_channel("car_park_definition-v1.0.json") == "car-park.definition"
+    assert _schema_to_channel("transport_link_definition-v1.0.json") == "transport-link.definition"
 
 
 def test_channel_name_multi_word_category():
@@ -52,8 +52,8 @@ def test_channel_name_traffic_event():
     assert _schema_to_channel("traffic_event_accident-v1.0.json") == "traffic-event.accident"
 
 
-def test_channel_name_air_quality_enhanced():
-    assert _schema_to_channel("air_quality_enhanced_measurement-v1.0.json") == "air-quality-enhanced.measurement"
+def test_channel_name_transport_route():
+    assert _schema_to_channel("transport_route_measurement-v1.0.json") == "transport-route.measurement"
 
 
 def test_channel_name_network():
@@ -71,7 +71,7 @@ def test_content_type_simple():
 
 
 def test_content_type_multi_word():
-    assert _schema_to_content_type("car_park_definition-v1.0.json") == "car-park.definition-v1.0"
+    assert _schema_to_content_type("transport_link_definition-v1.0.json") == "transport-link.definition-v1.0"
 
 
 # ── Channel generation ──
@@ -148,7 +148,7 @@ def test_request_and_reply_messages_have_the_request_reply_trait_only():
         assert refs == ["#/components/messageTraits/topasRequestReply"], \
             f"{name} should carry exactly the request/reply trait, got {refs}"
         checked += 1
-    assert checked >= 28
+    assert checked >= 24
 
 
 def test_messages_declare_json_schema_format():
@@ -203,7 +203,7 @@ def test_wildcard_pattern_all_faults():
     """*.fault should match fault channels from all device domains."""
     channels = generate_channels()
     fault_channels = [n for n in channels if n.endswith(".fault")]
-    assert len(fault_channels) >= 5  # every live device domain has faults
+    assert len(fault_channels) >= 4  # every live device domain has faults
 
 
 def test_no_reply_channels():

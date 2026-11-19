@@ -13,7 +13,7 @@ messages from Rust (edition 2021), using the
   struct; once the SDK ships, swap those for the generated struct.
 - `snippets/s1.rs` — subscribe to `detector.measurement` and print messages.
 - `snippets/s2.rs` — subscribe to `*.fault` (all faults across all domains; A8).
-- `snippets/s3.rs` — publish a VMS DisplayMessage and await the correlated response (A4 + A6).
+- `snippets/s3.rs` — publish a detector reset command and await the correlated response (A4 + A6).
 - `snippets/s4.rs` — distinguish sync vs delta messages and detect sync-batch completion (A3 + A5).
 - `snippets/s5.rs` — subscribe to `traffic-signal.measurement` (DATEX-II 2017 profile).
 - `snippets/s6.rs` — subscribe to `transport-link.measurement` and dispatch on the SCOOT/GPS/ANPR `kind` discriminator (F6).

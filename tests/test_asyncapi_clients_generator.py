@@ -259,9 +259,8 @@ def test_quicktype_version_is_exactly_pinned():
 
 @pytest.mark.parametrize("snake,expected", [
     ("traffic_signal", "TrafficSignal"),
-    ("car_park", "CarPark"),
-    ("vms", "Vms"),
-    ("air_quality_enhanced", "AirQualityEnhanced"),
+    ("transport_link", "TransportLink"),
+    ("detector", "Detector"),
     ("traffic_signal_2010", "TrafficSignal2010"),
     ("", ""),
 ])

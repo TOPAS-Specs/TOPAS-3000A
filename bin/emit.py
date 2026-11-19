@@ -34,72 +34,11 @@ sys.path.insert(0, str(ROOT))
 
 from bin.scope import ScopeError, load_scope  # noqa: E402
 
-from topas_3000_model.car_park.command import (  # noqa: E402
-    CarParkCommand,
-    RequestCarParkStatusCommand,
-    SetCapacityCommand,
-    SetOccupancyCommand,
-    SetThresholdsCommand,
-)
-from topas_3000_model.car_park.definition import (  # noqa: E402
-    CarParkAccessLocation,
-    CarParkConfiguration,
-    CarParkDefinition,
-    CarParkDetectorsConfiguration,
-    CarParkOpeningTimesConfiguration,
-    CarParkTariffConfiguration,
-    CarParkZoneListEntry,
-)
-from topas_3000_model.car_park.fault import CarParkFault  # noqa: E402
-from topas_3000_model.car_park.history import CarParkHistoryEntry  # noqa: E402
-from topas_3000_model.car_park.measurement import CarParkDynamic  # noqa: E402
-from topas_3000_model.car_park.type_id import CarParkType  # noqa: E402
 from topas_3000_model.common.command import CommandResponseStatus  # noqa: E402
 from topas_3000_model.common.day_type import DateTypeDefinition, DayTypeDefinition  # noqa: E402
 from topas_3000_model.common.location import Coordinates, Point  # noqa: E402
 from topas_3000_model.common.quality import Quality  # noqa: E402
 from topas_3000_model.common.subsystem import SubsystemDefinition  # noqa: E402
-from topas_3000_model.car_park.response import CarParkCommandResponse  # noqa: E402
-from topas_3000_model.access_control.command import (  # noqa: E402
-    AccessControlCommand,
-    DisableAccessCommand,
-    EnableAccessCommand,
-)
-from topas_3000_model.air_quality.command import (  # noqa: E402
-    AirQualityCommand,
-    RequestAirQualityStatusCommand,
-)
-from topas_3000_model.air_quality.definition import (  # noqa: E402
-    AirQualityConfiguration,
-    AirQualityDefinition,
-)
-from topas_3000_model.air_quality.fault import AirQualityFault  # noqa: E402
-from topas_3000_model.air_quality.history import AirQualityHistoryEntry  # noqa: E402
-from topas_3000_model.air_quality.measurement import AirQualityDynamic  # noqa: E402
-from topas_3000_model.air_quality.response import AirQualityCommandResponse  # noqa: E402
-from topas_3000_model.air_quality.type_id import AirQualityType  # noqa: E402
-from topas_3000_model.air_quality_enhanced.configuration import AirQualityEnhancedConfiguration  # noqa: E402
-from topas_3000_model.air_quality_enhanced.definition import AirQualityEnhancedDefinition  # noqa: E402
-from topas_3000_model.air_quality_enhanced.measurement import AirQualityEnhancedDynamic  # noqa: E402
-from topas_3000_model.meteorological.command import (  # noqa: E402
-    MeteorologicalCommand,
-    RequestMeteorologicalStatusCommand,
-)
-from topas_3000_model.meteorological.definition import MeteorologicalDefinition  # noqa: E402
-from topas_3000_model.meteorological.fault import MeteorologicalFault  # noqa: E402
-from topas_3000_model.meteorological.history import MeteorologicalHistoryEntry  # noqa: E402
-from topas_3000_model.meteorological.measurement import MeteorologicalDynamic  # noqa: E402
-from topas_3000_model.meteorological.response import MeteorologicalCommandResponse  # noqa: E402
-from topas_3000_model.meteorological.type_id import MeteorologicalType  # noqa: E402
-from topas_3000_model.access_control.definition import (  # noqa: E402
-    AccessControlConfiguration,
-    AccessControlDefinition,
-)
-from topas_3000_model.access_control.fault import AccessControlFault  # noqa: E402
-from topas_3000_model.access_control.history import AccessControlHistoryEntry  # noqa: E402
-from topas_3000_model.access_control.measurement import AccessControlDynamic  # noqa: E402
-from topas_3000_model.access_control.response import AccessControlCommandResponse  # noqa: E402
-from topas_3000_model.access_control.type_id import AccessControlType  # noqa: E402
 from topas_3000_model.detector.command import (  # noqa: E402
     CalibrateDetectorCommand,
     DetectorCommand,
@@ -174,40 +113,6 @@ from topas_3000_model.transport_route.history import TransportRouteHistoryEntry 
 from topas_3000_model.transport_route.measurement import TransportRouteDynamic  # noqa: E402
 from topas_3000_model.transport_route.response import TransportRouteCommandResponse  # noqa: E402
 from topas_3000_model.transport_route.type_id import TransportRouteType  # noqa: E402
-from topas_3000_model.vms.command import (  # noqa: E402
-    ClearSignCommand,
-    DisplayGraphicCommand,
-    DisplayMessageCommand,
-    SetBrightnessCommand,
-    VmsCommand,
-)
-from topas_3000_model.vms.definition import VmsConfiguration, VmsDefinition  # noqa: E402
-from topas_3000_model.vms.fault import VmsFault  # noqa: E402
-from topas_3000_model.vms.history import VmsHistoryEntry  # noqa: E402
-from topas_3000_model.vms.measurement import VmsDynamic  # noqa: E402
-from topas_3000_model.vms.response import VmsCommandResponse  # noqa: E402
-from topas_3000_model.vms.type_id import VmsType  # noqa: E402
-from topas_3000_model.cctv.command import (  # noqa: E402
-    CctvCommand,
-    RequestCctvStatusCommand,
-)
-from topas_3000_model.cctv.definition import (  # noqa: E402
-    CctvConfiguration,
-    CctvDefinition,
-)
-from topas_3000_model.cctv.fault import CctvFault  # noqa: E402
-from topas_3000_model.cctv.history import CctvHistoryEntry  # noqa: E402
-from topas_3000_model.cctv.measurement import (  # noqa: E402
-    CctvAnprDynamic,
-    CctvAnprVrnDynamic,
-    CctvBroadcastDynamic,
-    CctvFlowDynamic,
-    CctvImageDynamic,
-    CctvMeasurement,
-    CctvQueueDynamic,
-)
-from topas_3000_model.cctv.response import CctvCommandResponse  # noqa: E402
-from topas_3000_model.cctv.type_id import CctvType  # noqa: E402
 from topas_3000_model.traffic_event.accident import AccidentEvent  # noqa: E402
 from topas_3000_model.traffic_event.common import (  # noqa: E402
     EventStatus,
@@ -485,77 +390,6 @@ FILE_SPECS: list[FileSpec] = [
         library_types=[TransportLinkType, LinkStatusType],
     ),
     FileSpec(
-        filename="car_park_definition-v1.0.json",
-        title="UTMC Car Park Definition",
-        description="Car park equipment details.",
-        canonical=CarParkDefinition,
-    ),
-    FileSpec(
-        filename="car_park_configuration-v1.0.json",
-        title="UTMC Car Park Configuration",
-        description="Car park capacity and threshold configuration.",
-        canonical=CarParkConfiguration,
-        library_types=[CarParkDetectorsConfiguration],
-    ),
-    FileSpec(
-        filename="car_park_measurement-v1.0.json",
-        title="UTMC Car Park Measurement",
-        description="Car park dynamic measurement data.",
-        canonical=CarParkDynamic,
-    ),
-    FileSpec(
-        filename="car_park_command-v1.0.json",
-        title="UTMC Car Park Command",
-        description="Car park command payloads.",
-        canonical=CarParkCommand,
-        canonical_name="CarParkCommand",
-        library_types=[SetOccupancyCommand, SetCapacityCommand, SetThresholdsCommand, RequestCarParkStatusCommand],
-        reply_filename="car_park_command_response-v1.0.json",
-    ),
-    FileSpec(
-        filename="car_park_command_response-v1.0.json",
-        title="UTMC Car Park Command Response",
-        description="Car park command response payloads.",
-        canonical=CarParkCommandResponse,
-        reply_only=True,
-    ),
-    FileSpec(
-        filename="car_park_fault-v1.0.json",
-        title="UTMC Car Park Fault",
-        description="Car park fault reports.",
-        canonical=CarParkFault,
-    ),
-    FileSpec(
-        filename="car_park_type-v1.0.json",
-        title="UTMC Car Park Type",
-        description="Car park type definitions.",
-        canonical=CarParkType,
-    ),
-    FileSpec(
-        filename="car_park_tariff_configuration-v1.0.json",
-        title="UTMC Car Park Tariff Configuration",
-        description="Per-day-type, per-time-band car park pricing entry.",
-        canonical=CarParkTariffConfiguration,
-    ),
-    FileSpec(
-        filename="car_park_opening_times_configuration-v1.0.json",
-        title="UTMC Car Park Opening Times Configuration",
-        description="Per-day-type car park open/close time pair.",
-        canonical=CarParkOpeningTimesConfiguration,
-    ),
-    FileSpec(
-        filename="car_park_access_location-v1.0.json",
-        title="UTMC Car Park Access Location",
-        description="Car park entry/exit point with coordinates and optional network path reference.",
-        canonical=CarParkAccessLocation,
-    ),
-    FileSpec(
-        filename="car_park_zone_list_entry-v1.0.json",
-        title="UTMC Car Park Zone List Entry",
-        description="Membership of a car park in a network zone (e.g. for VMS advertisement).",
-        canonical=CarParkZoneListEntry,
-    ),
-    FileSpec(
         filename="detector_history-v1.0.json",
         title="UTMC Detector History",
         description="Detector history entries.",
@@ -566,180 +400,6 @@ FILE_SPECS: list[FileSpec] = [
         title="UTMC Transport Link History",
         description="Transport link history entries.",
         canonical=TransportLinkHistoryEntry,
-    ),
-    FileSpec(
-        filename="car_park_history-v1.0.json",
-        title="UTMC Car Park History",
-        description="Car park history entries.",
-        canonical=CarParkHistoryEntry,
-    ),
-    FileSpec(
-        filename="access_control_definition-v1.0.json",
-        title="UTMC Access Control Definition",
-        description="Access control device details.",
-        canonical=AccessControlDefinition,
-    ),
-    FileSpec(
-        filename="access_control_configuration-v1.0.json",
-        title="UTMC Access Control Configuration",
-        description="Access control device configuration.",
-        canonical=AccessControlConfiguration,
-    ),
-    FileSpec(
-        filename="access_control_measurement-v1.0.json",
-        title="UTMC Access Control Measurement",
-        description="Access control dynamic measurement data.",
-        canonical=AccessControlDynamic,
-    ),
-    FileSpec(
-        filename="access_control_command-v1.0.json",
-        title="UTMC Access Control Command",
-        description="Access control command payloads.",
-        canonical=AccessControlCommand,
-        canonical_name="AccessControlCommand",
-        library_types=[EnableAccessCommand, DisableAccessCommand],
-        reply_filename="access_control_command_response-v1.0.json",
-    ),
-    FileSpec(
-        filename="access_control_command_response-v1.0.json",
-        title="UTMC Access Control Command Response",
-        description="Access control command response payloads.",
-        canonical=AccessControlCommandResponse,
-        reply_only=True,
-    ),
-    FileSpec(
-        filename="access_control_fault-v1.0.json",
-        title="UTMC Access Control Fault",
-        description="Access control fault reports.",
-        canonical=AccessControlFault,
-    ),
-    FileSpec(
-        filename="access_control_type-v1.0.json",
-        title="UTMC Access Control Type",
-        description="Access control type definitions.",
-        canonical=AccessControlType,
-    ),
-    FileSpec(
-        filename="access_control_history-v1.0.json",
-        title="UTMC Access Control History",
-        description="Access control history entries.",
-        canonical=AccessControlHistoryEntry,
-    ),
-    FileSpec(
-        filename="air_quality_definition-v1.0.json",
-        title="UTMC Air Quality Definition",
-        description="Air quality monitor details.",
-        canonical=AirQualityDefinition,
-    ),
-    FileSpec(
-        filename="air_quality_configuration-v1.0.json",
-        title="UTMC Air Quality Configuration",
-        description="Air quality pollutant threshold configuration.",
-        canonical=AirQualityConfiguration,
-    ),
-    FileSpec(
-        filename="air_quality_measurement-v1.0.json",
-        title="UTMC Air Quality Measurement",
-        description="Air quality dynamic measurement data.",
-        canonical=AirQualityDynamic,
-    ),
-    FileSpec(
-        filename="air_quality_command-v1.0.json",
-        title="UTMC Air Quality Command",
-        description="Air quality command payloads.",
-        canonical=AirQualityCommand,
-        canonical_name="AirQualityCommand",
-        library_types=[RequestAirQualityStatusCommand],
-        reply_filename="air_quality_command_response-v1.0.json",
-    ),
-    FileSpec(
-        filename="air_quality_command_response-v1.0.json",
-        title="UTMC Air Quality Command Response",
-        description="Air quality command response payloads.",
-        canonical=AirQualityCommandResponse,
-        reply_only=True,
-    ),
-    FileSpec(
-        filename="air_quality_fault-v1.0.json",
-        title="UTMC Air Quality Fault",
-        description="Air quality fault reports.",
-        canonical=AirQualityFault,
-    ),
-    FileSpec(
-        filename="air_quality_type-v1.0.json",
-        title="UTMC Air Quality Type",
-        description="Air quality type definitions.",
-        canonical=AirQualityType,
-    ),
-    FileSpec(
-        filename="air_quality_history-v1.0.json",
-        title="UTMC Air Quality History",
-        description="Air quality history entries.",
-        canonical=AirQualityHistoryEntry,
-    ),
-    FileSpec(
-        filename="air_quality_enhanced_definition-v1.0.json",
-        title="UTMC Air Quality Enhanced Definition",
-        description="Air quality enhanced monitor details with per-pollutant units.",
-        canonical=AirQualityEnhancedDefinition,
-    ),
-    FileSpec(
-        filename="air_quality_enhanced_configuration-v1.0.json",
-        title="UTMC Air Quality Enhanced Configuration",
-        description="Air quality enhanced multi-level threshold configuration.",
-        canonical=AirQualityEnhancedConfiguration,
-    ),
-    FileSpec(
-        filename="air_quality_enhanced_measurement-v1.0.json",
-        title="UTMC Air Quality Enhanced Measurement",
-        description="Air quality enhanced dynamic measurement data with extended pollutants.",
-        canonical=AirQualityEnhancedDynamic,
-    ),
-    FileSpec(
-        filename="meteorological_definition-v1.0.json",
-        title="UTMC Meteorological Definition",
-        description="Meteorological station details.",
-        canonical=MeteorologicalDefinition,
-    ),
-    FileSpec(
-        filename="meteorological_measurement-v1.0.json",
-        title="UTMC Meteorological Measurement",
-        description="Meteorological dynamic measurement data.",
-        canonical=MeteorologicalDynamic,
-    ),
-    FileSpec(
-        filename="meteorological_command-v1.0.json",
-        title="UTMC Meteorological Command",
-        description="Meteorological command payloads.",
-        canonical=MeteorologicalCommand,
-        canonical_name="MeteorologicalCommand",
-        library_types=[RequestMeteorologicalStatusCommand],
-        reply_filename="meteorological_command_response-v1.0.json",
-    ),
-    FileSpec(
-        filename="meteorological_command_response-v1.0.json",
-        title="UTMC Meteorological Command Response",
-        description="Meteorological command response payloads.",
-        canonical=MeteorologicalCommandResponse,
-        reply_only=True,
-    ),
-    FileSpec(
-        filename="meteorological_fault-v1.0.json",
-        title="UTMC Meteorological Fault",
-        description="Meteorological fault reports.",
-        canonical=MeteorologicalFault,
-    ),
-    FileSpec(
-        filename="meteorological_type-v1.0.json",
-        title="UTMC Meteorological Type",
-        description="Meteorological type definitions.",
-        canonical=MeteorologicalType,
-    ),
-    FileSpec(
-        filename="meteorological_history-v1.0.json",
-        title="UTMC Meteorological History",
-        description="Meteorological history entries.",
-        canonical=MeteorologicalHistoryEntry,
     ),
     FileSpec(
         filename="transport_route_definition-v1.0.json",
@@ -793,115 +453,6 @@ FILE_SPECS: list[FileSpec] = [
         title="UTMC Transport Route History",
         description="Transport route history entries.",
         canonical=TransportRouteHistoryEntry,
-    ),
-    FileSpec(
-        filename="vms_definition-v1.0.json",
-        title="UTMC VMS Definition",
-        description="Variable message sign equipment details.",
-        canonical=VmsDefinition,
-    ),
-    FileSpec(
-        filename="vms_configuration-v1.0.json",
-        title="UTMC VMS Configuration",
-        description="Variable message sign operational configuration.",
-        canonical=VmsConfiguration,
-    ),
-    FileSpec(
-        filename="vms_measurement-v1.0.json",
-        title="UTMC VMS Measurement",
-        description="Variable message sign dynamic measurement data.",
-        canonical=VmsDynamic,
-    ),
-    FileSpec(
-        filename="vms_command-v1.0.json",
-        title="UTMC VMS Command",
-        description="Variable message sign command payloads.",
-        canonical=VmsCommand,
-        canonical_name="VmsCommand",
-        library_types=[DisplayMessageCommand, DisplayGraphicCommand, SetBrightnessCommand, ClearSignCommand],
-        reply_filename="vms_command_response-v1.0.json",
-    ),
-    FileSpec(
-        filename="vms_command_response-v1.0.json",
-        title="UTMC VMS Command Response",
-        description="Variable message sign command response payloads.",
-        canonical=VmsCommandResponse,
-        reply_only=True,
-    ),
-    FileSpec(
-        filename="vms_fault-v1.0.json",
-        title="UTMC VMS Fault",
-        description="Variable message sign fault reports.",
-        canonical=VmsFault,
-    ),
-    FileSpec(
-        filename="vms_type-v1.0.json",
-        title="UTMC VMS Type",
-        description="Variable message sign type definitions.",
-        canonical=VmsType,
-    ),
-    FileSpec(
-        filename="vms_history-v1.0.json",
-        title="UTMC VMS History",
-        description="Variable message sign history entries.",
-        canonical=VmsHistoryEntry,
-    ),
-    FileSpec(
-        filename="cctv_definition-v1.0.json",
-        title="UTMC CCTV Definition",
-        description="CCTV camera details.",
-        canonical=CctvDefinition,
-    ),
-    FileSpec(
-        filename="cctv_configuration-v1.0.json",
-        title="UTMC CCTV Configuration",
-        description="CCTV camera operational configuration.",
-        canonical=CctvConfiguration,
-    ),
-    FileSpec(
-        filename="cctv_measurement-v1.0.json",
-        title="UTMC CCTV Measurement",
-        description="CCTV dynamic measurement data.",
-        canonical=CctvMeasurement,
-        canonical_name="CctvMeasurement",
-        library_types=[
-            CctvImageDynamic, CctvAnprDynamic, CctvAnprVrnDynamic,
-            CctvBroadcastDynamic, CctvFlowDynamic, CctvQueueDynamic,
-        ],
-    ),
-    FileSpec(
-        filename="cctv_command-v1.0.json",
-        title="UTMC CCTV Command",
-        description="CCTV command payloads.",
-        canonical=CctvCommand,
-        canonical_name="CctvCommand",
-        library_types=[RequestCctvStatusCommand],
-        reply_filename="cctv_command_response-v1.0.json",
-    ),
-    FileSpec(
-        filename="cctv_command_response-v1.0.json",
-        title="UTMC CCTV Command Response",
-        description="CCTV command response payloads.",
-        canonical=CctvCommandResponse,
-        reply_only=True,
-    ),
-    FileSpec(
-        filename="cctv_fault-v1.0.json",
-        title="UTMC CCTV Fault",
-        description="CCTV fault reports.",
-        canonical=CctvFault,
-    ),
-    FileSpec(
-        filename="cctv_type-v1.0.json",
-        title="UTMC CCTV Type",
-        description="CCTV type definitions.",
-        canonical=CctvType,
-    ),
-    FileSpec(
-        filename="cctv_history-v1.0.json",
-        title="UTMC CCTV History",
-        description="CCTV history entries.",
-        canonical=CctvHistoryEntry,
     ),
     FileSpec(
         filename="traffic_event_common-v1.0.json",
@@ -1004,20 +555,13 @@ FILE_SPECS: list[FileSpec] = [
 # `common` and `fault_support` are excluded: they are library schemas with
 # no objects of their own to synchronise.
 SYNC_REQUEST_DOMAINS: list[tuple[str, str]] = [
-    ("access_control", "Access control"),
-    ("air_quality", "Air quality"),
-    ("air_quality_enhanced", "Enhanced air quality"),
-    ("car_park", "Car park"),
-    ("cctv", "CCTV"),
     ("detector", "Detector"),
-    ("meteorological", "Meteorological"),
     ("network", "Network topology"),
     ("strategy", "Strategy"),
     ("traffic_event", "Traffic event"),
     ("traffic_signal", "Traffic signal"),
     ("transport_link", "Transport link"),
     ("transport_route", "Transport route"),
-    ("vms", "VMS"),
 ]
 
 FILE_SPECS.extend(

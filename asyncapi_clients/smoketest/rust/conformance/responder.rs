@@ -10,7 +10,7 @@
 //
 //! A11 command responder — Rust half of the cross-language matrix.
 //!
-//! The mirror image of S3: consume `vms.command`, read the requester's
+//! The mirror image of S3: consume `detector.command`, read the requester's
 //! `reply-to`, and answer *that node* with `correlation-id` mirroring the
 //! request's `message-id` and `commandCorrelationId` carried through
 //! unchanged. Every requester asserts exactly those three things.
@@ -21,7 +21,7 @@
 //! identifier is echoed most directly: `MessageId` is carried from
 //! request to response as a value, with no rendering step in between.
 //!
-//! Configuration mirrors vms_responder.py so the harness can drive any
+//! Configuration mirrors detector_responder.py so the harness can drive any
 //! language's responder without knowing which it is.
 
 use std::env;
@@ -31,7 +31,7 @@ use fe2o3_amqp::types::messaging::{Body, Message, Properties, Target};
 use fe2o3_amqp::{Connection, Receiver, Sender, Session};
 use serde_json::{json, Value};
 
-const COMMAND_CHANNEL: &str = "vms.command";
+const COMMAND_CHANNEL: &str = "detector.command";
 
 fn body_as_string(body: &Body<Value>) -> Option<String> {
     match body {
@@ -145,7 +145,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
         for (idx, status) in progression.iter().enumerate() {
             let frame = json!({
-                "vmsId": command.get("vmsId").cloned().unwrap_or(Value::Null),
+                "detectorId": command.get("detectorId").cloned().unwrap_or(Value::Null),
                 // Carried through unchanged, at the top level rather than
                 // buried in an echo.
                 "commandCorrelationId": app_id.clone().unwrap_or(Value::Null),

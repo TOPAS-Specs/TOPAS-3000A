@@ -36,7 +36,7 @@ DEFECTS = {
         "x-message-mode": "delta", "x-content-type": f"{CHANNEL}-v1.0", "x-originator": "someone",
     },
     "wrong-channel-in-content-type": {
-        "x-message-mode": "delta", "x-content-type": "vms.measurement-v1.0",
+        "x-message-mode": "delta", "x-content-type": "traffic-signal.measurement-v1.0",
     },
     "sync-without-triple": {"x-message-mode": "sync", "x-content-type": f"{CHANNEL}-v1.0"},
     "sync-id-not-a-uuid": {

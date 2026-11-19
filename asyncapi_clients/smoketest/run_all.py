@@ -91,10 +91,10 @@ PYTHON_SCENARIOS = [
         expected=FAULT_FROM,
     ),
     Scenario(
-        name="S3 vms.command round-trip",
+        name="S3 detector.command round-trip",
         subscriber=[PY, f"{SNIP}/s3.py"],
         sub_env={"TOPAS_ORIGINATOR": "s3-smoke-test"},
-        helpers=[[PY, f"{SMOKE}/vms_responder.py"]],
+        helpers=[[PY, f"{SMOKE}/detector_responder.py"]],
         helper_env={
             "TOPAS_RESPONDER_PROGRESSION": "pending,pending,success",
             "TOPAS_RESPONDER_MAX_REPLIES": "1",  # one COMMAND -> one full progression
@@ -148,10 +148,10 @@ JAVA_SCENARIOS = [
         expected=FAULT_FROM,
     ),
     Scenario(
-        name="S3 vms.command round-trip (java)",
+        name="S3 detector.command round-trip (java)",
         subscriber=["java", "-cp", JAVA_CP, "S3"],
         sub_env={"TOPAS_ORIGINATOR": "s3-smoke-test"},
-        helpers=[[PY, f"{SMOKE}/vms_responder.py"]],
+        helpers=[[PY, f"{SMOKE}/detector_responder.py"]],
         helper_env={
             "TOPAS_RESPONDER_PROGRESSION": "pending,pending,success",
             "TOPAS_RESPONDER_MAX_REPLIES": "1",  # one COMMAND -> one full progression
@@ -205,10 +205,10 @@ CSHARP_SCENARIOS = [
         expected=FAULT_FROM,
     ),
     Scenario(
-        name="S3 vms.command round-trip (csharp)",
+        name="S3 detector.command round-trip (csharp)",
         subscriber=["dotnet", CSHARP_DLL, "S3"],
         sub_env={"TOPAS_ORIGINATOR": "s3-smoke-test"},
-        helpers=[[PY, f"{SMOKE}/vms_responder.py"]],
+        helpers=[[PY, f"{SMOKE}/detector_responder.py"]],
         helper_env={
             "TOPAS_RESPONDER_PROGRESSION": "pending,pending,success",
             "TOPAS_RESPONDER_MAX_REPLIES": "1",  # one COMMAND -> one full progression
@@ -262,10 +262,10 @@ TYPESCRIPT_SCENARIOS = [
         expected=FAULT_FROM,
     ),
     Scenario(
-        name="S3 vms.command round-trip (typescript)",
+        name="S3 detector.command round-trip (typescript)",
         subscriber=["node", f"{TS_DIST}/snippets/s3.js"],
         sub_env={"TOPAS_ORIGINATOR": "s3-smoke-test"},
-        helpers=[[PY, f"{SMOKE}/vms_responder.py"]],
+        helpers=[[PY, f"{SMOKE}/detector_responder.py"]],
         helper_env={
             "TOPAS_RESPONDER_PROGRESSION": "pending,pending,success",
             "TOPAS_RESPONDER_MAX_REPLIES": "1",  # one COMMAND -> one full progression
@@ -321,10 +321,10 @@ RUST_SCENARIOS = [
         expected=FAULT_FROM,
     ),
     Scenario(
-        name="S3 vms.command round-trip (rust)",
+        name="S3 detector.command round-trip (rust)",
         subscriber=[f"{RUST_DIST}/s3"],
         sub_env={"TOPAS_ORIGINATOR": "s3-smoke-test"},
-        helpers=[[PY, f"{SMOKE}/vms_responder.py"]],
+        helpers=[[PY, f"{SMOKE}/detector_responder.py"]],
         helper_env={
             "TOPAS_RESPONDER_PROGRESSION": "pending,pending,success",
             "TOPAS_RESPONDER_MAX_REPLIES": "1",  # one COMMAND -> one full progression

@@ -25,7 +25,7 @@ Systems no longer connect to each other point to point. Everything goes through 
 ```mermaid
 flowchart LR
     P1["<b>Data Publisher</b><br/>e.g. a UTC system"]
-    P2["<b>Data Publisher</b><br/>e.g. a VMS or event source"]
+    P2["<b>Data Publisher</b><br/>e.g. an event source"]
     B(("<b>Broker</b><br/>AMQP 1.0"))
     S1["<b>Data Subscriber</b><br/>e.g. Common Database"]
     S2["<b>Data Subscriber</b><br/>e.g. control room dashboard"]
@@ -42,7 +42,7 @@ flowchart LR
 
 | Role | What it is | Who typically supplies it |
 |------|------------|---------------------------|
-| **Data Publisher** | Any system that publishes TOPAS 3000A data. A UTC system is the most common one, but a VMS, a traffic event source or a weather station is the same role. | The system supplier |
+| **Data Publisher** | Any system that publishes TOPAS 3000A data. A UTC system is the most common one, but a traffic event source is the same role. | The system supplier |
 | **Broker** | The AMQP 1.0 message service in the middle. It is infrastructure, not a traffic management product. | You, a supplier, or a hosting provider |
 | **Data Subscriber** | Any system that consumes the data: the UTMC Common Database, a dashboard, an analytics platform, a third-party application. | The system supplier, or you |
 
@@ -88,15 +88,12 @@ These domains are defined, have published schemas and SDKs, and can be specified
 | **Transport link** | Link definitions and live link state (SCOOT, GPS and ANPR-derived data) |
 | **Transport route** | Routes and route status |
 | **Network** | Nodes, links, paths, zones and turns (the geography the others refer to) |
-| **VMS** | Sign definitions, status, display commands |
 | **Traffic event** | Accidents, incidents, roadworks, planned events |
 | **Strategy** | Strategy definitions, status and trigger commands |
 
 Faults are common to the device domains. A fault's meaning comes from a **fault type catalogue** rather than a fixed list, so a supplier can add fault types without a change to the standard.
 
 ### 3.2 Defined but not yet in scope
-
-Access control, air quality (including the enhanced set), car parks, CCTV and meteorological data are modelled but deliberately held back until a later phase. **Do not write a TOPAS 3000A conformance requirement for these domains yet.** If you need them, ask for them as a named extension and say that you expect to move to the standard definitions when they are published (AC3, AC8-1).
 
 ### 3.3 Not covered
 
@@ -433,7 +430,7 @@ These are the words the guide and the specification use. Each is defined as it i
 
 | Term | Meaning |
 |------|---------|
-| **Data Publisher** | Any system that sends TOPAS 3000A data: a UTC system, a variable message sign system, a traffic event source, a weather station. "Publisher" is a role, not a product type: a UTC system is itself a Data Publisher when it implements the interface, and needs no separate TOPAS 3000A system in front of it. |
+| **Data Publisher** | Any system that sends TOPAS 3000A data: a UTC system or a traffic event source. "Publisher" is a role, not a product type: a UTC system is itself a Data Publisher when it implements the interface, and needs no separate TOPAS 3000A system in front of it. |
 | **Data Subscriber** | Any system that receives TOPAS 3000A data: the Common Database, a control-room display, an analytics platform, a third-party application. |
 | **Broker** | The message service in the middle. Publishers send to it and subscribers receive from it, so neither needs to know about the other. Think of it as a sorting office. It is infrastructure, not a traffic management product, and the only extra component a deployment needs. In the specification's model the Data Publisher (for a UTC system, the UTC supplier) provides it. |
 | **Publish-subscribe** | The style of messaging TOPAS 3000A uses. A publisher sends a message once; every subscriber that has asked for that kind of message receives it. Adding a subscriber does not change the publisher. |
@@ -445,7 +442,7 @@ These are the words the guide and the specification use. Each is defined as it i
 
 | Term | Meaning |
 |------|---------|
-| **Domain** | A family of data, such as traffic signals, detectors or variable message signs. Each domain has its own message types. |
+| **Domain** | A family of data, such as traffic signals or detectors. Each domain has its own message types. |
 | **Object** | One thing a domain describes: one signal, one detector, one link, one sign. |
 | **Channel** | A named stream of one kind of message, for example `traffic-signal.measurement`. Publishers send to channels; subscribers choose which to listen to. |
 | **Message** | One unit of data sent on a channel. In TOPAS 3000A it is a JSON document. |

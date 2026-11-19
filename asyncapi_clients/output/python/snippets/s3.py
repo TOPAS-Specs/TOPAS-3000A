@@ -3,7 +3,7 @@ File:        output/python/snippets/s3.py
 Origin:      Generated from asyncapi.yaml by asyncapi_clients/generator/generate.py
 Changes:     Do not hand-edit; re-run `make asyncapi-clients` to regenerate
 Author:      Christopher Kettell, TRL Software
-Date:        2026-11-12
+Date:        2026-11-19
 Generator:   asyncapi_clients/generator v0.1.0
 License:     Apache-2.0  (https://opensource.org/license/Apache-2.0)
 """
@@ -42,7 +42,7 @@ from proton.handlers import MessagingHandler
 from proton.reactor import Container
 
 
-COMMAND_CHANNEL = "vms.command"
+COMMAND_CHANNEL = "detector.command"
 SERVER = os.environ.get(
     "TOPAS_AMQP_URL",
     "amqps://{host}:{port}".format(host="localhost", port="5671"),
@@ -127,8 +127,7 @@ class CommandRoundTrip(MessagingHandler):
         # (4) send the command. reply-to tells the processor where to
         # answer; message-id is what its correlation-id will mirror.
         command_payload = {
-            "kind": "DisplayMessage",
-            "text": "HELLO TOPAS",
+            "kind": "reset",
             "commandCorrelationId": COMMAND_CORRELATION_ID,
         }
         msg = Message(

@@ -82,7 +82,7 @@ class Scenario:
 SCENARIOS = [
     Scenario("s1", "Subscribe-and-print one telemetry stream (detector.measurement)"),
     Scenario("s2", "Wildcard subscription across a domain (*.fault)"),
-    Scenario("s3", "Send a command, await its response (vms.command -> vms.command-response)"),
+    Scenario("s3", "Send a command, await its response (detector.command -> detector.command-response)"),
     Scenario("s4", "Sync-vs-delta consumer (the [smoke] sync_delta_channel in scope.toml)"),
     Scenario("s5", "Traffic signal dynamic state (traffic-signal.measurement)"),
     Scenario("s6", "Transport link discriminated-union consumer (transport-link.measurement)"),
@@ -190,8 +190,8 @@ def _def_names(schema_path: Path) -> list[str]:
     """Return every `$defs` key from a canonical schema file.
 
     Some schemas declare multiple top-level types in one file (e.g.
-    discriminated-union variants like AccessControlCommand +
-    DisableAccessCommand + EnableAccessCommand). Each gets its own
+    discriminated-union variants like ResetDetectorCommand +
+    CalibrateDetectorCommand + SetThresholdDetectorCommand). Each gets its own
     quicktype invocation so every declared type ships in the SDK.
     """
     data = json.loads(schema_path.read_text())
@@ -209,8 +209,8 @@ def _build_template_context() -> dict:
         "channels": {
             "detector_measurement": "detector.measurement",
             "wildcard_fault": "*.fault",
-            "vms_command": "vms.command",
-            "vms_command_response": "vms.command-response",
+            "detector_command": "detector.command",
+            "detector_command_response": "detector.command-response",
             # Read from scope.toml so S4 runs against a live domain.
             "sync_delta_measurement": load_scope().smoke["sync_delta_channel"],
             "traffic_signal_measurement": "traffic-signal.measurement",

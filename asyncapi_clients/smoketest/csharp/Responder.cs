@@ -7,7 +7,7 @@
  *
  * A11 command responder — C# half of the cross-language matrix.
  *
- * The mirror image of S3: consume vms.command, read the requester's
+ * The mirror image of S3: consume detector.command, read the requester's
  * reply-to, and answer *that node* with correlation-id mirroring the
  * request's message-id and commandCorrelationId carried through
  * unchanged. Every requester asserts exactly those three things.
@@ -16,7 +16,7 @@
  * one link answers every reply node, with each message's `To` routing it
  * (A11.4).
  *
- * Configuration mirrors vms_responder.py so the harness can drive any
+ * Configuration mirrors detector_responder.py so the harness can drive any
  * language's responder without knowing which it is.
  */
 using System;
@@ -32,7 +32,7 @@ using Amqp.Types;
 
 public class Responder
 {
-    private const string CommandChannel = "vms.command";
+    private const string CommandChannel = "detector.command";
 
     public static async Task Main(string[] args)
     {
@@ -106,7 +106,7 @@ public class Responder
                 {
                     var frame = new JsonObject
                     {
-                        ["vmsId"] = body?["vmsId"]?.DeepClone(),
+                        ["detectorId"] = body?["detectorId"]?.DeepClone(),
                         // Carried through unchanged, at the top level
                         // rather than buried in an echo.
                         ["commandCorrelationId"] = appId?.DeepClone(),

@@ -7,7 +7,7 @@
 # Version:     1.1
 # License:     Apache-2.0 — https://opensource.org/license/Apache-2.0
 # ──────────────────────────────────────────────────────────────────────
-"""A stateful VMS responder that executes each command exactly once.
+"""A stateful detector responder that executes each command exactly once.
 
 The routing half of A11 is proven by the isolation harness; this is the
 other half. It keeps an idempotency store keyed on the authenticated
@@ -55,7 +55,7 @@ from asyncapi_clients.smoketest.principal import (
     PrincipalUnavailable,
 )
 
-COMMAND_CHANNEL = "vms.command"
+COMMAND_CHANNEL = "detector.command"
 SERVER = os.environ.get("TOPAS_AMQP_URL", "amqp://localhost:5672")
 DELAY = float(os.environ.get("TOPAS_RESPONDER_DELAY", "0.0"))
 MAX_REPLIES = int(os.environ.get("TOPAS_RESPONDER_MAX_REPLIES", "0")) or None
@@ -102,7 +102,7 @@ class IdempotentResponder(MessagingHandler):
 
     def _frame(self, command: dict, status: str, message: str | None = None) -> dict:
         frame = {
-            "vmsId": command.get("vmsId"),
+            "detectorId": command.get("detectorId"),
             "commandCorrelationId": command.get("commandCorrelationId"),
             "status": status,
             "responseTime": datetime.now(timezone.utc).isoformat(),

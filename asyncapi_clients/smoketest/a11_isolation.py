@@ -74,11 +74,11 @@ REQUESTERS: dict[str, list[str]] = {
 }
 
 # The responder side of the same contract. Every entry consumes
-# vms.command, answers the requester's reply node, mirrors message-id onto
+# detector.command, answers the requester's reply node, mirrors message-id onto
 # correlation-id and carries commandCorrelationId through unchanged — so
 # any requester can be run against any responder.
 RESPONDERS: dict[str, list[str]] = {
-    "python": [PY, f"{SMOKE}/vms_responder.py"],
+    "python": [PY, f"{SMOKE}/detector_responder.py"],
     "java": ["java", "-cp", JAVA_CP, "Responder"],
     "csharp": ["dotnet", CS_DLL, "Responder"],
     "typescript": ["node", f"{TS_DIST}/responder.js"],

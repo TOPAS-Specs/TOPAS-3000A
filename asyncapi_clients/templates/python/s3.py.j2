@@ -33,7 +33,7 @@ from proton.handlers import MessagingHandler
 from proton.reactor import Container
 
 
-COMMAND_CHANNEL = "{{ channels.vms_command }}"
+COMMAND_CHANNEL = "{{ channels.detector_command }}"
 SERVER = os.environ.get(
     "TOPAS_AMQP_URL",
     "{{ server_uri }}".format(host="localhost", port="5671"),
@@ -118,8 +118,7 @@ class CommandRoundTrip(MessagingHandler):
         # (4) send the command. reply-to tells the processor where to
         # answer; message-id is what its correlation-id will mirror.
         command_payload = {
-            "kind": "DisplayMessage",
-            "text": "HELLO TOPAS",
+            "kind": "reset",
             "commandCorrelationId": COMMAND_CORRELATION_ID,
         }
         msg = Message(

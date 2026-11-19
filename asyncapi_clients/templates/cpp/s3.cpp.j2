@@ -17,10 +17,10 @@
 /**
  * Scenario S3 — Publish a command, await its response.
  *
- * Demonstrates: publishing a VMS DisplayMessage command to
- * {{ channels.vms_command }} with the {{ headers.originator }} AMQP
+ * Demonstrates: publishing a detector reset command command to
+ * {{ channels.detector_command }} with the {{ headers.originator }} AMQP
  * application property set so the broker routes the response back to
- * this client; subscribing to {{ channels.vms_command_response }} and
+ * this client; subscribing to {{ channels.detector_command_response }} and
  * matching the reply by AMQP correlation_id (A4 + A6).
  */
 class S3 : public proton::messaging_handler {
@@ -41,12 +41,12 @@ public:
     }
 
     void on_connection_open(proton::connection& conn) override {
-        sender_ = conn.open_sender("{{ channels.vms_command }}");
+        sender_ = conn.open_sender("{{ channels.detector_command }}");
         // In production, the receiver below would be created with a
         // header filter on {{ headers.originator }} = originator_ (A4).
         // Filter syntax is broker-specific; matching on correlation_id
         // alone is enough for this round-trip demo.
-        conn.open_receiver("{{ channels.vms_command_response }}");
+        conn.open_receiver("{{ channels.detector_command_response }}");
         // Readiness handshake: the harness waits for this
         // before starting the publisher.
         std::cerr << "[ready]" << std::endl;
@@ -58,10 +58,9 @@ public:
         }
         // Tip: a typed SDK is not yet generated for C++; build the
         // JSON body with nlohmann/json or by hand. The schema ships in
-        // Schemas/vms/vms_command-v1.0.json.
+        // Schemas/detector/detector_command-v1.0.json.
         nlohmann::json command = {
-            {"kind", "DisplayMessage"},
-            {"text", "HELLO TOPAS"},
+            {"kind", "reset"},
         };
         std::string body = command.dump();
 

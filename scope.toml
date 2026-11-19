@@ -15,26 +15,15 @@
 
 live_phase = 3
 
-# The delivery phase in which each domain goes live. The note names the phase the
-# domain was first built in; a domain deferred to 4 was narrowed out of the live
-# scope by decision.
+# The delivery phase in which each domain goes live.
 [domains]
 detector        = 1
 traffic_signal  = 1
 transport_link  = 1
 transport_route = 2
-vms             = 2
 traffic_event   = 2
 network         = 2
 strategy        = 3
-
-# Deferred to Phase 4. Not emitted while live_phase is 3 or lower.
-car_park             = 4   # built in phase 1
-access_control       = 4   # built in phase 2
-cctv                 = 4   # built in phase 2
-air_quality          = 4   # built in phase 2
-meteorological       = 4   # built in phase 2
-air_quality_enhanced = 4   # built in phase 3
 
 # Library packages: always emitted, whatever the phase.
 [libraries]
@@ -47,4 +36,4 @@ always = ["common", "fault_support"]
 # message mode and not the payload.
 sync_delta_channel = "detector.measurement"
 # S2 (wildcard `*.fault` subscriber): domains the fault publisher sprays to.
-fault_domains = ["detector", "vms", "traffic-signal"]
+fault_domains = ["detector", "traffic-signal"]

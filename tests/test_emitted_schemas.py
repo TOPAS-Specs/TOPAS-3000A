@@ -262,80 +262,6 @@ def test_transport_link_type_rejects_unknown_kind():
         jsonschema.validate(payload, schema)
 
 
-def test_car_park_definition_validates_minimal_payload():
-    schema = _load("car_park_definition-v1.0.json")
-    payload = {
-        "carParkId": "cp-001",
-        "typeId": "1",
-        "creationDate": "2026-04-11T10:00:00Z",
-    }
-    jsonschema.Draft202012Validator.check_schema(schema)
-    jsonschema.validate(payload, schema)
-
-
-def test_car_park_measurement_validates_full_payload():
-    schema = _load("car_park_measurement-v1.0.json")
-    payload = {
-        "carParkId": "cp-001",
-        "timestamp": "2026-04-11T10:00:00Z",
-        "occupancy": 320,
-        "occupancyPercent": 64.0,
-        "fillRateVehiclesPerMinute": 5.5,
-        "exitRateVehiclesPerMinute": 2.1,
-        "queueTimeSeconds": 90.0,
-    }
-    jsonschema.Draft202012Validator.check_schema(schema)
-    jsonschema.validate(payload, schema)
-
-
-def test_car_park_measurement_rejects_occupancy_percent_over_100():
-    schema = _load("car_park_measurement-v1.0.json")
-    payload = {
-        "carParkId": "cp-001",
-        "timestamp": "2026-04-11T10:00:00Z",
-        "occupancyPercent": 150.0,
-    }
-    with pytest.raises(jsonschema.ValidationError):
-        jsonschema.validate(payload, schema)
-
-
-def test_car_park_command_validates_set_occupancy_payload():
-    schema = _load("car_park_command-v1.0.json")
-    payload = {
-        "kind": "setOccupancy",
-        "carParkId": "cp-001",
-        "commandCorrelationId": 1,
-        "requestTime": "2026-04-11T10:00:00Z",
-        "occupancy": 320,
-    }
-    jsonschema.Draft202012Validator.check_schema(schema)
-    jsonschema.validate(payload, schema)
-
-
-def test_car_park_command_rejects_unknown_kind():
-    schema = _load("car_park_command-v1.0.json")
-    payload = {
-        "kind": "teleport",
-        "carParkId": "cp-001",
-        "commandCorrelationId": 1,
-        "requestTime": "2026-04-11T10:00:00Z",
-    }
-    with pytest.raises(jsonschema.ValidationError):
-        jsonschema.validate(payload, schema)
-
-
-def test_car_park_fault_validates_minimal_payload():
-    schema = _load("car_park_fault-v1.0.json")
-    payload = {
-        "carParkId": "cp-001",
-        "faultId": 101,
-        "faultTypeId": "5",
-        "creationDate": "2026-04-11T10:00:00Z",
-    }
-    jsonschema.Draft202012Validator.check_schema(schema)
-    jsonschema.validate(payload, schema)
-
-
 def test_detector_history_validates_minimal_payload():
     schema = _load("detector_history-v1.0.json")
     payload = {
@@ -355,28 +281,6 @@ def test_transport_link_history_validates_minimal_payload():
         "logId": 1,
         "logDate": "2026-04-11T10:00:00Z",
         "logEntry": "Link reconfigured",
-    }
-    jsonschema.Draft202012Validator.check_schema(schema)
-    jsonschema.validate(payload, schema)
-
-
-def test_car_park_history_validates_minimal_payload():
-    schema = _load("car_park_history-v1.0.json")
-    payload = {
-        "carParkId": "cp-001",
-        "logId": 1,
-        "logDate": "2026-04-11T10:00:00Z",
-        "logEntry": "Capacity updated",
-    }
-    jsonschema.Draft202012Validator.check_schema(schema)
-    jsonschema.validate(payload, schema)
-
-
-def test_car_park_type_validates_minimal_payload():
-    schema = _load("car_park_type-v1.0.json")
-    payload = {
-        "typeId": "1",
-        "description": "Multi-storey",
     }
     jsonschema.Draft202012Validator.check_schema(schema)
     jsonschema.validate(payload, schema)
@@ -433,42 +337,6 @@ def test_transport_link_configuration_validates_anpr_payload():
     }
     jsonschema.Draft202012Validator.check_schema(schema)
     jsonschema.validate(payload, schema)
-
-
-def test_car_park_configuration_validates_minimal_payload():
-    schema = _load("car_park_configuration-v1.0.json")
-    payload = {
-        "carParkId": "cp-001",
-        "configurationDate": "2026-04-11T10:00:00Z",
-    }
-    jsonschema.Draft202012Validator.check_schema(schema)
-    jsonschema.validate(payload, schema)
-
-
-def test_car_park_tariff_configuration_validates_minimal_payload():
-    schema = _load("car_park_tariff_configuration-v1.0.json")
-    jsonschema.Draft202012Validator.check_schema(schema)
-    jsonschema.validate({"carParkId": "cp-001"}, schema)
-
-
-def test_car_park_opening_times_configuration_validates_minimal_payload():
-    schema = _load("car_park_opening_times_configuration-v1.0.json")
-    jsonschema.Draft202012Validator.check_schema(schema)
-    jsonschema.validate({"carParkId": "cp-001"}, schema)
-
-
-def test_car_park_access_location_validates_minimal_payload():
-    schema = _load("car_park_access_location-v1.0.json")
-    jsonschema.Draft202012Validator.check_schema(schema)
-    jsonschema.validate({"carParkId": "cp-001", "entryOrExit": "entry"}, schema)
-
-
-def test_car_park_zone_list_entry_validates_minimal_payload():
-    schema = _load("car_park_zone_list_entry-v1.0.json")
-    jsonschema.Draft202012Validator.check_schema(schema)
-    jsonschema.validate(
-        {"carParkId": "cp-001", "networkZoneId": "zone-001"}, schema
-    )
 
 
 def test_every_schema_is_valid_draft_2020_12():

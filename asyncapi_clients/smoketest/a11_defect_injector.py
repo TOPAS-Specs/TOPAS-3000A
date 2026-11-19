@@ -66,7 +66,7 @@ DECOY_NODE = f"decoy-reply-{uuid.uuid4()}"
 
 def _frame(app_id: int | None) -> str:
     body = {
-        "vmsId": "VMS-DEFECT",
+        "detectorId": "DET-DEFECT",
         "status": "pending",
         "responseTime": datetime.now(timezone.utc).isoformat(),
     }

@@ -3,7 +3,7 @@ File:        output/python/sdk/detector/detector_command_v1_0.py
 Origin:      Generated from asyncapi.yaml by asyncapi_clients/generator/generate.py
 Changes:     Do not hand-edit; re-run `make asyncapi-clients` to regenerate
 Author:      Christopher Kettell, TRL Software
-Date:        2026-11-12
+Date:        2026-11-19
 Generator:   datamodel-code-generator@0.81.0 + asyncapi_clients/generator v0.1.0
 License:     Apache-2.0  (https://opensource.org/license/Apache-2.0)
 """

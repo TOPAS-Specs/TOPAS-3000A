@@ -12,7 +12,7 @@ messages from Java, using the Apache Qpid JMS client.
   the generated record.
 - `snippets/S1.java` — subscribe to `detector.measurement` and print messages.
 - `snippets/S2.java` — subscribe to `*.fault` (all faults across all domains; A8).
-- `snippets/S3.java` — publish a VMS DisplayMessage and await the correlated response (A4 + A6).
+- `snippets/S3.java` — publish a detector reset command and await the correlated response (A4 + A6).
 - `snippets/S4.java` — distinguish sync vs delta messages and detect sync-batch completion (A3 + A5).
 - `snippets/S5.java` — subscribe to `traffic-signal.measurement` (DATEX-II 2017 profile).
 - `snippets/S6.java` — subscribe to `transport-link.measurement` and dispatch on the SCOOT/GPS/ANPR `kind` discriminator (F6).

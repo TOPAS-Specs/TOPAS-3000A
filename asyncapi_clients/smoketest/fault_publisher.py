@@ -9,7 +9,7 @@ License:     Apache-2.0  (https://opensource.org/license/Apache-2.0)
 
 Lets the S2 snippet (wildcard `*.fault` subscriber) actually receive
 something. Publishes one fault to each live domain named in scope.toml
-([smoke] fault_domains: by default detector.fault, vms.fault and
+([smoke] fault_domains: by default detector.fault and
 traffic-signal.fault) by opening one sender per address — broker-side wildcard
 matching then fans them all into the wildcard receiver's queue.
 """

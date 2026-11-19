@@ -88,7 +88,6 @@ Initial focus is on the interface between Data Publishers and Data Subscribers �
 - Transport Links
 - Transport Routes
 - Network (links, nodes, paths, turns and zones)
-- Variable Message Signs (VMS)
 - Traffic Events (accidents, incidents, roadworks and planned events)
 - Strategy
 - Faults (a catalogue shared by the device domains)
@@ -109,12 +108,6 @@ Deferred items are intended for a later phase. They are not part of the current 
 
 | Item | What it is | Notes |
 |------|------------|-------|
-| Access Control | Barrier and gate control | Modelled and tested; not emitted |
-| Air Quality | Pollutant concentration readings | Modelled and tested; not emitted |
-| Air Quality (enhanced) | Extended pollutant set; definition, configuration and measurement | Modelled and tested; not emitted |
-| Car Park | Capacity, occupancy, tariffs and opening times | Modelled and tested; not emitted |
-| CCTV | Camera control, image and number-plate readings | Modelled and tested; not emitted |
-| Meteorological | Weather station observations | Modelled and tested; not emitted |
 | Quantised data | Quantised data as in the UTMC reference | Deferred until a stakeholder asks for it |
 | Prediction data | Forecast values for the measurement domains | Deferred with quantised data |
 | Cross-domain envelope and aggregation schemas | A combined envelope across all domains | Deferred until all domains are in scope |
@@ -122,8 +115,6 @@ Deferred items are intended for a later phase. They are not part of the current 
 | Bus priority outcomes | Measuring the effectiveness of bus priority | Proposed; needs analysis and industry consensus |
 | Command discovery | A way for a subscriber to learn which commands a system supports | Open; see *Command Messages* |
 | Fault catalogue distribution | A channel that publishes fault type catalogue entries | Open; see *Fault Types* |
-
-The first six rows are modelled in `topas_3000_model/` and their tests run, but they are excluded from the live emit (`scope.toml`) until a later phase brings them into scope.
 
 ### Won't Do
 
@@ -146,7 +137,7 @@ This specification defines three system roles and two operator roles. These term
 
 | Role | Definition |
 |------|------------|
-| **TOPAS 3000A Data Publisher** (Data Publisher) | Any system publishing TOPAS 3000A conformant data. A UTC (Urban Traffic Control) system is the most common example, but a variable message sign system or a traffic event source acts in exactly the same role. |
+| **TOPAS 3000A Data Publisher** (Data Publisher) | Any system publishing TOPAS 3000A conformant data. A UTC (Urban Traffic Control) system is the most common example, but a traffic event source acts in exactly the same role. |
 | **TOPAS 3000A Broker** (the Broker) | The AMQP 1.0 message broker that distributes messages from Data Publishers to Data Subscribers. This is infrastructure, not a traffic management product. |
 | **TOPAS 3000A Data Subscriber** (Data Subscriber) | Any system consuming TOPAS 3000A data — a UTMC Common Database, a control room dashboard, an analytics platform, or a third-party application. |
 | **Publisher operator** | The person or team operating a Data Publisher. |
@@ -154,7 +145,7 @@ This specification defines three system roles and two operator roles. These term
 
 **Why these terms:** earlier drafts used "UTC system" for the publishing role and "UTMC system" for both the broker and the consuming role, alongside "UTMC receiver", "UTMC subscriber", "data provider" and "data subscriber" for the same concepts. Those terms carried two assumptions that do not hold:
 
-- Not every Data Publisher is a UTC system. Traffic event, VMS and strategy data can reach the Broker from sources that are not urban traffic control systems, and later phases add more.
+- Not every Data Publisher is a UTC system. Traffic event and strategy data can reach the Broker from sources that are not urban traffic control systems, and later phases add more.
 - A Data Subscriber is not a "UTMC system". The UTMC Common Database is one possible subscriber; the role is open to any system that wants the data.
 
 Role names are capitalised when they refer to the defined role. Where this document names a specific product — most often the **UTMC Common Database** — it means that product and not the role in general.
@@ -313,7 +304,7 @@ The UTMCv1 data model (UTMC-TS004.006) was used as a reference during authoring 
 
 ## Use Cases - Message Types
 
-TOPAS 3000A is delivered in stages. Stage 1 covers the most widely deployed equipment domains; Stage 2 adds VMS and the supporting domains. The domains that are not in scope are listed under *Deferred and Won't Do*; they are not part of the emitted schemas, the channel list or the SDKs.
+TOPAS 3000A is delivered in stages. Stage 1 covers the most widely deployed equipment domains; Stage 2 adds the supporting domains. The domains that are not in scope are listed under *Deferred and Won't Do*; they are not part of the emitted schemas, the channel list or the SDKs.
 
 **Reading the tables.** The columns below carry these meanings:
 
@@ -386,7 +377,6 @@ Stage 2 adds the remaining device types and the supporting domains. Each follows
 | Strategy | Strategy definition, status and enable/disable trigger |
 | Traffic Events | Accidents, incidents, roadworks and planned events |
 | Transport Route | Route definition, configuration and measurement |
-| VMS | Variable message sign content and display commands |
 
 ---
 
@@ -541,7 +531,7 @@ sequenceDiagram
 
 ### Command Messages
 
-Command messages (e.g., `trafficSignalCommand`, `detectorCommand`, `vmsCommand`) follow a bidirectional request-response pattern that differs from the standard data publishing flow.
+Command messages (e.g., `trafficSignalCommand`, `detectorCommand`) follow a bidirectional request-response pattern that differs from the standard data publishing flow.
 
 **Command Flow Overview:**
 
@@ -1325,10 +1315,6 @@ In `asyncapi.yaml` the two kinds are two message traits. Data messages carry `to
 
 **Request and reply in the AsyncAPI document.** AsyncAPI 2.6 cannot express request/reply: its AMQP 1.0 binding is effectively empty and first-class request/reply arrived in 3.0. Each command and sync-request channel therefore carries an `x-amqp1-request-reply` extension (specification extensions are permitted, and generic 2.6 tooling ignores an `x-` key). It names the reply message, the `reply-to` property the requester supplies, the `to` property the response sets from it, the transport correlation (`message-id` → `correlation-id`), the application correlation property (`commandCorrelationId`, or `syncCorrelationId` for a sync), and `fanout: false`. A response *channel* would describe an address that does not exist at runtime, which provisioning tooling could reasonably act on, so none is defined. The extension maps onto `operation.reply` when the document moves to AsyncAPI 3.x.
 
-### Domains not in scope
-
-Deferred domains have no channel, published schema or generated SDK type, and are not listed in this section. See *Deferred and Won't Do*.
-
 **Channel Naming Convention:**
 
 Channel names are `{domain}.{category}` in lower-case. `{domain}` is the domain's directory name with underscores replaced by hyphens; `{category}` is the remainder of the schema filename, likewise hyphenated and without the `-v1.0.json` suffix. A dot separates the two:
@@ -1369,7 +1355,7 @@ The conversion process SHOULD be automated using tooling to:
 
 ### Channels
 
-There are 55 channels across 8 domains. The tables below are checked against `asyncapi.yaml` by a test, so a channel added to or removed from the document without updating this section fails the build. The *Reply* column gives the schema of the reply to a request channel; replies have no channel of their own.
+There are 47 channels across 7 domains. The tables below are checked against `asyncapi.yaml` by a test, so a channel added to or removed from the document without updating this section fails the build. The *Reply* column gives the schema of the reply to a request channel; replies have no channel of their own.
 
 <!-- channels:begin -->
 
@@ -1455,18 +1441,6 @@ There are 55 channels across 8 domains. The tables below are checked against `as
 | `transport-route.sync-request` | `transport_route_sync_request-v1.0.json` | `transport_route_sync_complete-v1.0.json` | Request the current state of transport route objects. The Data Publisher answers to the request's reply-to address, not the domain's data channels: a sync batch (x-message-mode: sync, x-sync-id/-sequence/-total) followed by a SyncComplete. |
 | `transport-route.type` | `transport_route_type-v1.0.json` |  | Transport route type definitions. |
 
-#### Vms
-
-| Channel | Schema | Reply | Description |
-|---------|--------|-------|-------------|
-| `vms.command` | `vms_command-v1.0.json` | `vms_command_response-v1.0.json` | Variable message sign command payloads. |
-| `vms.configuration` | `vms_configuration-v1.0.json` |  | Variable message sign operational configuration. |
-| `vms.definition` | `vms_definition-v1.0.json` |  | Variable message sign equipment details. |
-| `vms.fault` | `vms_fault-v1.0.json` |  | Variable message sign fault reports. |
-| `vms.history` | `vms_history-v1.0.json` |  | Variable message sign history entries. |
-| `vms.measurement` | `vms_measurement-v1.0.json` |  | Variable message sign dynamic measurement data. |
-| `vms.sync-request` | `vms_sync_request-v1.0.json` | `vms_sync_complete-v1.0.json` | Request the current state of vms objects. The Data Publisher answers to the request's reply-to address, not the domain's data channels: a sync batch (x-message-mode: sync, x-sync-id/-sequence/-total) followed by a SyncComplete. |
-| `vms.type` | `vms_type-v1.0.json` |  | Variable message sign type definitions. |
 
 <!-- channels:end -->
 
@@ -1528,7 +1502,6 @@ To be confirmed. The AsyncAPI document and schemas are to be hosted on GitHub (s
 | TOPAS | Traffic Open Products and Specifications |
 | UTC | Urban Traffic Control |
 | UTMC | Urban Traffic Management and Control |
-| VMS | Variable Message Sign |
 | VPN | Virtual Private Network |
 
 ---
@@ -1543,7 +1516,7 @@ This section maps the UTMC objects identified during requirements gathering to t
 |---------------|-------------------|------------------|
 | Detector_Definition | `detector_definition-v1.0.json` | Asset management, location catalogue |
 | Detector_Configuration | `detector_configuration-v1.0.json` | Threshold configuration |
-| Flow_Dynamic, Speed_Dynamic, Occupancy_Dynamic, Queue_Dynamic, Headway_Dynamic | `detector_measurement-v1.0.json` | Strategy input, map/VMS display (5-variant discriminated union) |
+| Flow_Dynamic, Speed_Dynamic, Occupancy_Dynamic, Queue_Dynamic, Headway_Dynamic | `detector_measurement-v1.0.json` | Strategy input, map display (5-variant discriminated union) |
 | Detector_Commands | `detector_command-v1.0.json` | Reset, calibrate, set threshold |
 | *(new)* | `detector_command_response-v1.0.json` | Command acknowledgement |
 | Detector_Faults, Detector_FaultType | `detector_fault-v1.0.json` | Fault management |
@@ -1585,8 +1558,8 @@ This section maps the UTMC objects identified during requirements gathering to t
 
 ### Summary
 
-- **Schemas shipped**: 72 schema files across 8 domains and the shared libraries (`common`, `fault_support`, `traffic_event_common`), each emitted twice: as JSON Schema in `Schemas/` and as an AsyncAPI-flavoured copy in `Schemas_asyncapi/` (144 in all). Six further domains are deferred and not emitted (see *Deferred and Won't Do*)
-- **Channels**: 55 (see *Channels*)
+- **Schemas shipped**: 62 schema files across 7 domains and the shared libraries (`common`, `fault_support`, `traffic_event_common`), each emitted twice: as JSON Schema in `Schemas/` and as an AsyncAPI-flavoured copy in `Schemas_asyncapi/` (124 in all)
+- **Channels**: 47 (see *Channels*)
 - **Inventory below**: the three Stage 1 domains, mapped against their legacy objects. The Stage 2 domains are listed under *Stage 2 Messages* and *Channels*
 - **Legacy objects mapped**: all objects identified during requirements gathering for Stage 1
 - **New in TOPAS 3000A**: command responses and history entries — added to close gaps in the original UTMCv1 model
@@ -1606,7 +1579,7 @@ The following UTMCv1 objects are **not** included in TOPAS 3000A. Their concerns
 - Schemas use JSON Schema draft 2020-12 with cross-file `$ref` for shared types
 - Vendor-specific extensions are supported via the `extensions` open-content object on every type (per AC8-1)
 - **Identifiers and descriptions are bounded as in UTMCv1.** `ObjectId` and `ParticipantId` are 1 to 32 characters from `A-Z a-z 0-9 . _ : -`. This is a portable subset of v1's `xsd:NMTOKEN`: a JSON Schema pattern cannot state the full Unicode name-character set, so an identifier using a non-ASCII name character is rejected here although v1 allowed it. Short descriptions are 1 to 32 characters and long descriptions 1 to 2000, on the detector, VMS, transport link, transport route and traffic signal definitions. Neither may be the empty string.
-- **Faults carry four optional UTMCv1 fields** on the detector, transport link, transport route and VMS faults: `supplierFaultNumber` (a string), `subsystemTypeId`, `equipmentFault` and `communicationsFault` (booleans). `subsystemTypeId` is also on `FaultTypeDefinition`. The fault id itself remains a required integer (UTMCv1 allowed a string and made it optional); a publisher whose fault ids are not numeric MAY carry the original in `supplierFaultNumber`.
+- **Faults carry four optional UTMCv1 fields** on the detector, transport link, transport route faults: `supplierFaultNumber` (a string), `subsystemTypeId`, `equipmentFault` and `communicationsFault` (booleans). `subsystemTypeId` is also on `FaultTypeDefinition`. The fault id itself remains a required integer (UTMCv1 allowed a string and made it optional); a publisher whose fault ids are not numeric MAY carry the original in `supplierFaultNumber`.
 - **Transport link flows are non-negative numbers, not integers.** `currentFlowVehicles` (SCOOT) and `reservedLaneFlowVehicles` (GPS) are finite numbers of at least zero, as UTMCv1's `VehiclesPerInterval` (`xsd:decimal`) allowed, because a smoothed or averaged flow is fractional. Counts such as `numberOfVehicles` remain integers.
 - **Traffic event lane patterns are a closed list of 21 values** (`I`, `T`, the two-lane, three-lane and four-lane patterns the schema names, and `allOpen`). UTMCv1 held them as an open catalogue. The list cannot express the four-lane patterns `TTII` and `TTTI` or a road wider than four lanes, so an event on such a road has no value to publish. It does include `I`, `T`, `ITI` and `TIT`, which UTMCv1 does not list.
 - **Descriptions in the schemas do not cite design decisions.** The models, schemas and SDKs carry the rule, not a decision number.

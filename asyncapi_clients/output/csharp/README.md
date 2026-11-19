@@ -12,7 +12,7 @@ messages from C# / .NET 8, using the AMQPNetLite client.
   `JsonSerializer.Deserialize<T>(...)` into the generated record.
 - `snippets/s1.cs` — subscribe to `detector.measurement` and print messages.
 - `snippets/s2.cs` — subscribe to `*.fault` (all faults across all domains; A8).
-- `snippets/s3.cs` — publish a VMS DisplayMessage and await the correlated response (A4 + A6).
+- `snippets/s3.cs` — publish a detector reset command and await the correlated response (A4 + A6).
 - `snippets/s4.cs` — distinguish sync vs delta messages and detect sync-batch completion (A3 + A5).
 - `snippets/s5.cs` — subscribe to `traffic-signal.measurement` (DATEX-II 2017 profile).
 - `snippets/s6.cs` — subscribe to `transport-link.measurement` and dispatch on the SCOOT/GPS/ANPR `kind` discriminator (F6).

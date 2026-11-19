@@ -3,7 +3,7 @@ File:        output/python/snippets/s4.py
 Origin:      Generated from asyncapi.yaml by asyncapi_clients/generator/generate.py
 Changes:     Do not hand-edit; re-run `make asyncapi-clients` to regenerate
 Author:      Christopher Kettell, TRL Software
-Date:        2026-11-12
+Date:        2026-11-19
 Generator:   asyncapi_clients/generator v0.1.0
 License:     Apache-2.0  (https://opensource.org/license/Apache-2.0)
 """

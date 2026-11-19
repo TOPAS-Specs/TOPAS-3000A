@@ -77,8 +77,8 @@ def test_builder_refuses_to_return_a_non_conformant_set():
 
 
 def test_content_type_must_name_the_channel_it_was_sent_to():
-    props = data_headers("vms.measurement")
-    assert validate_data_headers(props, "vms.measurement") == []
+    props = data_headers("traffic-signal.measurement")
+    assert validate_data_headers(props, "traffic-signal.measurement") == []
     assert any("does not name channel" in e for e in validate_data_headers(props, CHANNEL))
 
 

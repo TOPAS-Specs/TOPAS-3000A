@@ -21,9 +21,8 @@ from topas_3000_model.detector.definition import DetectorDefinition
 from topas_3000_model.traffic_signal.definition import TrafficSignalDefinition
 from topas_3000_model.transport_link.definition import TransportLinkDefinition
 from topas_3000_model.transport_route.definition import TransportRouteDefinition
-from topas_3000_model.vms.definition import VmsDefinition
 
-DEFINITIONS = [DetectorDefinition, VmsDefinition, TransportLinkDefinition, TransportRouteDefinition, TrafficSignalDefinition]
+DEFINITIONS = [DetectorDefinition, TransportLinkDefinition, TransportRouteDefinition, TrafficSignalDefinition]
 SCHEMAS = Path(__file__).resolve().parent.parent / "Schemas"
 
 
@@ -75,7 +74,7 @@ def test_the_emitted_schemas_carry_the_limits():
     """The limits reach the JSON Schema, not only the Python models."""
     cases = [
         ("detector", "detector_definition-v1.0.json", "DetectorDefinition", "detectorId"),
-        ("vms", "vms_definition-v1.0.json", "VmsDefinition", "vmsId"),
+        ("transport_link", "transport_link_definition-v1.0.json", "TransportLinkDefinition", "transportLinkId"),
     ]
     for domain, file, cls, id_field in cases:
         props = _definition_properties(domain, file, cls)

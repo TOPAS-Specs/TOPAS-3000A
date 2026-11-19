@@ -57,7 +57,7 @@ class Publisher:
 PUBLISHERS = [
     Publisher("detector", "publisher.py", {"detector.measurement"}, {"delta"}),
     Publisher("fault", "fault_publisher.py",
-              {"detector.fault", "vms.fault", "traffic-signal.fault"}, {"delta"}),
+              {"detector.fault", "traffic-signal.fault"}, {"delta"}),
     Publisher("traffic-signal", "traffic_signal_publisher.py", {"traffic-signal.measurement"}, {"delta"}),
     Publisher("transport-link", "transport_link_publisher.py", {"transport-link.measurement"}, {"delta"}),
     Publisher("network", "network_publisher.py",

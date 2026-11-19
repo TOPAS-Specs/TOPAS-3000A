@@ -43,7 +43,7 @@ use serde_json::{json, Value};
 use tokio::time::timeout;
 use uuid::Uuid;
 
-const COMMAND_CHANNEL: &str = "{{ channels.vms_command }}";
+const COMMAND_CHANNEL: &str = "{{ channels.detector_command }}";
 const TOTAL_DEADLINE: Duration = Duration::from_secs(30);
 const PER_RECV_TIMEOUT: Duration = Duration::from_secs(2);
 
@@ -146,8 +146,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     eprintln!("[ready]");
 
     let payload = json!({
-        "kind": "DisplayMessage",
-        "text": "HELLO TOPAS",
+        "kind": "reset",
         "commandCorrelationId": command_correlation_id,
     });
     let body_bytes = serde_json::to_vec(&payload)?;

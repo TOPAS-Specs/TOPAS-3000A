@@ -65,8 +65,7 @@ TOPAS_AMQP_URL=amqp://localhost:5672 \
   uv run python asyncapi_clients/smoketest/fault_publisher.py
 ```
 
-Expected: S2 prints `[fault from detector]`, `[fault from traffic-signal]`,
-`[fault from vms]` (in any order), then exits.
+Expected: S2 prints `[fault from detector]` and `[fault from traffic-signal]` (in any order), then exits.
 
 ## Run S4 (sync batch + delta stream)
 
@@ -94,9 +93,9 @@ Expected from S4:
 # Terminal 1 — start the broker (skip if already up)
 docker compose -f asyncapi_clients/smoketest/docker-compose.yml up -d
 
-# Terminal 2 — mock VMS that echoes acks on vms.command-response
+# Terminal 2 — mock detector that echoes acks on detector.command-response
 TOPAS_AMQP_URL=amqp://localhost:5672 \
-  uv run python asyncapi_clients/smoketest/vms_responder.py
+  uv run python asyncapi_clients/smoketest/detector_responder.py
 # (or set TOPAS_RESPONDER_MAX_REPLIES=1 to make it self-exit after one)
 
 # Terminal 3 — the S3 snippet sends one command, awaits its response

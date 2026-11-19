@@ -3,7 +3,7 @@
  * Origin:      Generated from asyncapi.yaml by asyncapi_clients/generator/generate.py
  * Changes:     Do not hand-edit; re-run `make asyncapi-clients` to regenerate
  * Author:      Christopher Kettell, TRL Software
- * Date:        2026-11-12
+ * Date:        2026-11-19
  * Generator:   asyncapi_clients/generator v0.1.0
  * License:     Apache-2.0  (https://opensource.org/license/Apache-2.0)
  */
@@ -55,7 +55,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
  */
 public class S3 {
 
-    private static final String COMMAND_CHANNEL = "vms.command";
+    private static final String COMMAND_CHANNEL = "detector.command";
 
     public static void main(String[] args) throws Exception {
         String url = System.getenv().getOrDefault(
@@ -100,8 +100,7 @@ public class S3 {
             System.err.println("[ready]");
 
             String body = mapper.writeValueAsString(Map.of(
-                    "kind", "DisplayMessage",
-                    "text", "HELLO TOPAS",
+                    "kind", "reset",
                     "commandCorrelationId", commandCorrelationId));
 
             BytesMessage out = session.createBytesMessage();

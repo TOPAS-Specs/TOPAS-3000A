@@ -31,7 +31,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 /**
  * A11 command responder — Java half of the cross-language matrix.
  *
- * The mirror image of S3: it consumes vms.command, reads the requester's
+ * The mirror image of S3: it consumes detector.command, reads the requester's
  * `reply-to`, and answers *that node* with `correlation-id` mirroring the
  * request's `message-id` and `commandCorrelationId` carried through
  * unchanged. Every requester in the suite asserts exactly those three
@@ -42,7 +42,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
  * relay link, so one producer answers every requester's reply node — the
  * A11.4 preferred mechanism.
  *
- * Configuration mirrors vms_responder.py exactly, so the harness can swap
+ * Configuration mirrors detector_responder.py exactly, so the harness can swap
  * responders without knowing which language it is driving:
  *   TOPAS_RESPONDER_PROGRESSION   comma-separated statuses per command
  *   TOPAS_RESPONDER_DELAY         seconds between frames in a progression
@@ -50,7 +50,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
  */
 public class Responder {
 
-    private static final String COMMAND_CHANNEL = "vms.command";
+    private static final String COMMAND_CHANNEL = "detector.command";
 
     public static void main(String[] args) throws Exception {
         String url = System.getenv().getOrDefault(
@@ -129,8 +129,8 @@ public class Responder {
 
                 for (int i = 0; i < progression.size(); i++) {
                     ObjectNode frame = mapper.createObjectNode();
-                    frame.set("vmsId", body.path("vmsId").isMissingNode()
-                            ? mapper.nullNode() : body.get("vmsId"));
+                    frame.set("detectorId", body.path("detectorId").isMissingNode()
+                            ? mapper.nullNode() : body.get("detectorId"));
                     // Carried through unchanged, at the top level rather
                     // than buried in an echo.
                     if (appId.isMissingNode() || appId.isNull()) {

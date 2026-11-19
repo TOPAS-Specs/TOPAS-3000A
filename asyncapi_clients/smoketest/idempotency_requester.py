@@ -33,7 +33,7 @@ from proton import Message
 from proton.handlers import MessagingHandler
 from proton.reactor import Container
 
-COMMAND_CHANNEL = "vms.command"
+COMMAND_CHANNEL = "detector.command"
 SERVER = os.environ.get("TOPAS_AMQP_URL", "amqp://localhost:5672")
 MARKER = os.environ.get("TOPAS_CONNECTION_MARKER", "conn-a")
 CORRELATION = int(os.environ.get("TOPAS_COMMAND_CORRELATION_ID", "7777"))
@@ -76,7 +76,7 @@ class Attempt(MessagingHandler):
         msg = Message(
             body=json.dumps({
                 "kind": "setPlan",
-                "vmsId": "VMS-1",
+                "detectorId": "DET-1",
                 "planNumber": PLAN,
                 "commandCorrelationId": CORRELATION,
             }),

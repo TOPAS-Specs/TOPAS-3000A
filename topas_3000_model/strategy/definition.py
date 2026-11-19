@@ -3,15 +3,15 @@
 # Changes:    WGS84 via GeoJsonPoint, dropped easting/northing; definition separate from status; camelCase JSON output via Pydantic alias_generator
 #
 # Author:     Christopher Kettell, TRL Software
-# Date:       2026-04-23
+# Date:       2026-11-19
 # Version:    1.1
 # License:    Apache-2.0 — https://opensource.org/license/Apache-2.0
 # ──────────────────────────────────────────────────────────────────────
 """Strategy Definition.
 
 Static metadata for a traffic management strategy. A strategy is a
-coordinated set of traffic management actions (signal plans, VMS
-messages, access control changes) that can be activated as a unit.
+coordinated set of traffic management actions (for example signal
+plans) that can be activated as a unit.
 
 Maps to the `strategyDefinition` AsyncAPI channel.
 

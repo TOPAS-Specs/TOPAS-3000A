@@ -33,7 +33,7 @@ using Amqp.Types;
 /// </summary>
 public class S3
 {
-    private const string CommandChannel = "{{ channels.vms_command }}";
+    private const string CommandChannel = "{{ channels.detector_command }}";
 
     public static async Task Main(string[] args)
     {
@@ -92,8 +92,7 @@ public class S3
         {
             string body = JsonSerializer.Serialize(new
             {
-                kind = "DisplayMessage",
-                text = "HELLO TOPAS",
+                kind = "reset",
                 commandCorrelationId = commandCorrelationId,
             });
 

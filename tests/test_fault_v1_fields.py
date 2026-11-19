@@ -22,7 +22,6 @@ from topas_3000_model.detector.fault import DetectorFault
 from topas_3000_model.fault_support.fault import FaultTypeDefinition
 from topas_3000_model.transport_link.fault import TransportLinkFault
 from topas_3000_model.transport_route.fault import TransportRouteFault
-from topas_3000_model.vms.fault import VmsFault
 
 NOW = datetime(2026, 10, 6, 9, 0, tzinfo=timezone.utc)
 SCHEMAS = Path(__file__).resolve().parent.parent / "Schemas"
@@ -32,7 +31,6 @@ FAULTS = [
     (DetectorFault, "detector_id", "detector/detector_fault-v1.0.json"),
     (TransportLinkFault, "transport_link_id", "transport_link/transport_link_fault-v1.0.json"),
     (TransportRouteFault, "transport_route_id", "transport_route/transport_route_fault-v1.0.json"),
-    (VmsFault, "vms_id", "vms/vms_fault-v1.0.json"),
 ]
 NEW_FIELDS = {
     "supplierFaultNumber": "S-2291/b",

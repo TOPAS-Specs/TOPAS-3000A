@@ -3,7 +3,7 @@
  * Origin:      Generated from asyncapi.yaml by asyncapi_clients/generator/generate.py
  * Changes:     Do not hand-edit; re-run `make asyncapi-clients` to regenerate
  * Author:      Christopher Kettell, TRL Software
- * Date:        2026-11-12
+ * Date:        2026-11-19
  * Generator:   asyncapi_clients/generator v0.1.0
  * License:     Apache-2.0  (https://opensource.org/license/Apache-2.0)
  */
@@ -36,7 +36,7 @@ import type { Sender } from "rhea";
  * earlier leaves the response nowhere to go.
  */
 
-const COMMAND_CHANNEL = "vms.command";
+const COMMAND_CHANNEL = "detector.command";
 const SERVER_URL =
   process.env.TOPAS_AMQP_URL ??
   "amqps://{host}:{port}".replace("{host}", "localhost").replace("{port}", "5671");
@@ -60,9 +60,8 @@ const EXPECTED_RESPONSES = parseInt(
 // compared at stage 6 is the AMQP message-id itself.
 const MESSAGE_ID = randomUUID();
 
-interface VmsCommand {
+interface DetectorCommand {
   kind: string;
-  text: string;
   commandCorrelationId: number;
 }
 
@@ -112,9 +111,8 @@ function trySend(link: Sender | undefined): void {
   if (sent || !link || !link.sendable() || replyAddress == null) return;
   // (4) send the command. reply-to tells the processor where to answer;
   // message-id is what its correlation-id will mirror.
-  const command: VmsCommand = {
-    kind: "DisplayMessage",
-    text: "HELLO TOPAS",
+  const command: DetectorCommand = {
+    kind: "reset",
     commandCorrelationId: COMMAND_CORRELATION_ID,
   };
   link.send({

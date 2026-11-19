@@ -13,7 +13,7 @@ client and `nlohmann/json` for JSON parsing.
   struct.
 - `snippets/s1.cpp` — subscribe to `detector.measurement` and print messages.
 - `snippets/s2.cpp` — subscribe to `*.fault` (all faults across all domains; A8).
-- `snippets/s3.cpp` — publish a VMS DisplayMessage and await the correlated response (A4 + A6).
+- `snippets/s3.cpp` — publish a detector reset command and await the correlated response (A4 + A6).
 - `snippets/s4.cpp` — distinguish sync vs delta messages and detect sync-batch completion (A3 + A5).
 - `snippets/s5.cpp` — subscribe to `traffic-signal.measurement` (DATEX-II 2017 profile).
 - `snippets/s6.cpp` — subscribe to `transport-link.measurement` and dispatch on the SCOOT/GPS/ANPR `kind` discriminator (F6).

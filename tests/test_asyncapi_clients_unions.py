@@ -42,7 +42,7 @@ UNION_DOMAINS = sorted(
 
 def test_the_model_still_has_unions_to_check():
     """A guard that guards nothing would pass silently forever."""
-    assert len(UNION_DOMAINS) >= 5
+    assert len(UNION_DOMAINS) >= 4
 
 
 # ── discovery ──

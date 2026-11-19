@@ -93,9 +93,7 @@ def test_category_values():
 
 
 @pytest.mark.parametrize("domain", [
-    "access_control", "air_quality", "car_park", "cctv", "detector",
-    "meteorological", "traffic_signal", "transport_link", "transport_route",
-    "vms",
+    "detector", "traffic_signal", "transport_link", "transport_route",
 ])
 def test_every_fault_payload_carries_parameters(domain):
     """Templating is a property of the shared catalogue, so every domain that
