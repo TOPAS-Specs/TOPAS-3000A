@@ -27,6 +27,11 @@
 | Publisher operator | The person or team operating a Data Publisher |
 | Subscriber operator | The person or team operating a Data Subscriber |
 | UTMC Common Database | The specific product of that name. One kind of Data Subscriber, not the role in general. |
+| UTMC | The family of UK open specifications for urban traffic management and control, and the functional concept behind them. Not the organisation. |
+| UTMC group | The organisation that maintains the UTMC specifications. |
+| UTMCv1 | The CORBA-based centre-to-centre interface and object model of the UTMC family. TOPAS 3000A is its successor. |
+| UG405 | The SNMP-based roadside interface. Outside the scope of TOPAS 3000A, and not superseded by it. |
+| Centre-to-centre | The interface between applications, services and the Common Database. This is the scope of TOPAS 3000A. |
 | Data Catalogue | Structured collection of metadata enabling discovery of available data |
 | URI | String identifying a resource or service on the Internet |
 | Traffic Management Data | Information related to road traffic flow control through infrastructure monitoring and decision-support systems |

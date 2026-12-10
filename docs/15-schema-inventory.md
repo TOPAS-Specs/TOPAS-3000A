@@ -3,7 +3,7 @@
 [← AsyncAPI Specification](14-asyncapi.md) · [Specification contents](../README.md#specification-contents) · [Conformance Testing →](16-conformance-testing.md)
 
 
-This section maps the UTMC objects identified during requirements gathering to their TOPAS 3000A JSON Schema files. The legacy UTMCv1 names (left column) are retained for traceability against the original requirements; the TOPAS 3000A schemas (right column) are the authoritative artefacts.
+This section maps the UTMCv1 objects identified during requirements gathering to their TOPAS 3000A JSON Schema files. The legacy UTMCv1 names (left column) are retained for traceability against the original requirements; the TOPAS 3000A schemas (right column) are the authoritative artefacts.
 
 ## Detector
 

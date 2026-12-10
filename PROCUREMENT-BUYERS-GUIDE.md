@@ -1,7 +1,7 @@
 # TOPAS 3000A Procurement Buyer's Guide
 
 **For:** local authority officers who specify, tender for and accept urban traffic control (UTC) and traffic management systems.
-**Covers:** specifying TOPAS 3000A compliant solutions for new UTC systems, and for the now superseded UTMC systems you may be replacing or keeping alive.
+**Covers:** specifying TOPAS 3000A compliant solutions for new UTC systems, and for the now superseded UTMCv1 systems you may be replacing or keeping alive.
 **Terms:** unfamiliar words are defined in the [Key terms](#appendix-key-terms) appendix at the end.
 **Status:** This guide helps you write a requirement. It is not part of the specification, it is not legal or commercial advice, and where it differs from the specification (`README.md` and the files under `docs/`) the specification prevails.
 
@@ -9,9 +9,10 @@
 
 ## 1. The short version
 
-- TOPAS 3000A is the successor to the UTMC standards. It replaces the old CORBA interface with a modern, secure, publish-and-subscribe interface that carries JSON messages over AMQP 1.0.
+- TOPAS 3000A is the successor to the centre-to-centre interface of the UTMC standards (UTMCv1). It replaces the old CORBA interface with a modern, secure, publish-and-subscribe interface that carries JSON messages over AMQP 1.0.
 - **A UTC system can provide TOPAS 3000A itself.** TOPAS 3000A is an interface, not a product. A UTC system that implements the Data Publisher role publishes TOPAS 3000A data directly, with no separate "TOPAS 3000A system" in front of it. The only extra component is the Broker, which is ordinary messaging infrastructure and can come from the UTC supplier (Section 2.1).
-- It is **not** backwards compatible with UTMC. A UTMC system and a TOPAS 3000A system do not talk to each other without a translation gateway.
+- It is **not** backwards compatible with UTMCv1. A UTMCv1 system and a TOPAS 3000A system do not talk to each other without a translation gateway.
+- It does **not** cover **UG405**, the SNMP-based roadside interface. UG405 is outside the specification and is not superseded by it, and neither is any other existing legacy interface, so a requirement for any of them stays a separate requirement in your tender.
 - Your tender should ask for **conformance to named parts of the specification**, not for "TOPAS 3000A compatible" in general. Section 5 gives clause wording you can paste.
 - **TOPAS will certify conformance.** Certification is performed by TOPAS, so your contract should require it (C10.4). The specification itself does not yet describe the certification process, and it still makes conformance testing the supplier's responsibility, so check with TOPAS what is available for the version you are specifying. Certification does not replace your own acceptance test: your contract must make the supplier *show* conformance, and you should test it yourself before you accept. Section 7 explains how.
 - Decide first what you actually need: which data, who publishes it, who receives it, and whether anyone may send commands. Section 4 is a checklist.
@@ -61,7 +62,7 @@ TOPAS 3000A describes **what a system says and how it says it**. It does not des
 - **The UTC system publishes directly.** The specification defines the Data Publisher as "any system publishing TOPAS 3000A conformant data" and names a UTC system as the most common example. A UTC system that implements the interface natively takes its own state, faults and events and publishes them as TOPAS 3000A messages. Nothing sits between the UTC system and the Broker.
 - **It can subscribe too.** The same system can be a Data Subscriber if you want it to receive data or commands from other systems.
 - **The Broker is the only additional component.** Every deployment needs one, because it carries the messages. It is infrastructure, not a traffic management product. In the specification's model **the Data Publisher provides the Broker** and manages the certificate authority that issues client certificates to subscribers, so for a UTC system the UTC supplier supplies, hosts and supports it as part of their offer. The specification does not mandate a product (any AMQP 1.0 broker that meets Section 5.3 will do). If you would rather run the Broker yourself, or have a hosting provider run it, say so in the tender; it is a departure from the default and the responsibilities for certificates and support must be written down.
-- **A separate TOPAS 3000A converter is only needed for a system that cannot publish natively.** That is a legacy UTMC system, or a UTC system whose supplier has not implemented the interface. In that case you are buying a gateway (Section 6.3, option B), and it should be a visible, priced line in the bid with its own support and end date.
+- **A separate TOPAS 3000A converter is only needed for a system that cannot publish natively.** That is a legacy UTMCv1 system, or a UTC system whose supplier has not implemented the interface. In that case you are buying a gateway (Section 6.3, option B), and it should be a visible, priced line in the bid with its own support and end date.
 
 **What this means in a tender:**
 
@@ -115,7 +116,7 @@ Work through this checklist with your technical and operational colleagues. Ever
 | 4 | Is the interface **read-only**, or may a subscriber send commands to a publisher (set a plan, force or hold a stage, change a sign)? | Commands change what happens on the road. They carry the highest risk and need their own clauses (5.7). |
 | 5 | How big is the estate? Number of signals, detectors, links, signs. | The specification sets a floor of 10,000 definitions per object type and 100,000 objects in aggregate. If you are larger or expect to grow, say so. |
 | 6 | Do you need **history**? For how long? | Not provided by the interface (3.3). |
-| 7 | Are you keeping a **UTMC system** alive for now? | Then you need the migration approach in Section 6. |
+| 7 | Are you keeping a **UTMCv1 system** alive for now? | Then you need the migration approach in Section 6. |
 | 8 | Do you depend on **vendor-specific data**? | Allowed as documented extensions, but it must not be needed for core function (5.9). |
 | 9 | What is your **time zone** and how do you treat clock changes? | Required in every deployment (5.8). |
 
@@ -259,11 +260,11 @@ Commands are optional in the standard. A publisher that does not support a comma
 
 ---
 
-## 6. Replacing or keeping a UTMC system
+## 6. Replacing or keeping a UTMCv1 system
 
 ### 6.1 What is different
 
-| | UTMC (superseded) | TOPAS 3000A |
+| | UTMCv1 (superseded) | TOPAS 3000A |
 |---|---|---|
 | Protocol | CORBA over IIOP | AMQP 1.0 over TCP/IP |
 | Wire format | CORBA CDR | JSON |
@@ -274,7 +275,7 @@ The two are **not interoperable on the wire**, and a system that complies with o
 
 ### 6.2 What carries over
 
-The data model is derived from the UTMC object model, so the concepts are familiar: signals, detectors, links, faults. The specification's aim is that a concept UTMC could express, and that you still need, remains expressible, so you can move without losing information.
+The data model is derived from the UTMCv1 object model, so the concepts are familiar: signals, detectors, links, faults. The specification's aim is that a concept UTMCv1 could express, and that you still need, remains expressible, so you can move without losing information.
 
 ### 6.3 Your options
 
@@ -289,13 +290,13 @@ A practical default: take **A** for anything you are buying now, use **B** only 
 
 ### 6.4 Known differences in the data
 
-If you are moving existing UTMC data, ask your supplier to check these before you commit. In each case the standard made a choice the UTMC model did not:
+If you are moving existing UTMCv1 data, ask your supplier to check these before you commit. In each case the standard made a choice the UTMCv1 model did not:
 
-- **Identifiers** are 1 to 32 characters from `A-Z a-z 0-9 . _ : -`. UTMC allowed the wider NMTOKEN character set, so an identifier with an accented or other non-ASCII character would be rejected.
-- **Fault identifiers** are required integers. UTMC allowed text and made them optional. The original value can go in `supplierFaultNumber`.
+- **Identifiers** are 1 to 32 characters from `A-Z a-z 0-9 . _ : -`. UTMCv1 allowed the wider NMTOKEN character set, so an identifier with an accented or other non-ASCII character would be rejected.
+- **Fault identifiers** are required integers. UTMCv1 allowed text and made them optional. The original value can go in `supplierFaultNumber`.
 - **Traffic event lane patterns** are a fixed list that cannot express the four-lane patterns `TTII` or `TTTI`, or roads wider than four lanes.
 - **Traffic signals** follow the 2017 UTMC signals profile (TS004.0064bis) rather than the 2010 one. A fault written to the 2017 profile alone is accepted.
-- Fields UTMC held as free-form **descriptions** are limited to 32 characters (short) and 2,000 characters (long).
+- Fields UTMCv1 held as free-form **descriptions** are limited to 32 characters (short) and 2,000 characters (long).
 
 None of these is a reason not to move. Each is a thing to check against your own data before the cut-over date.
 
@@ -419,12 +420,14 @@ These are the words the guide and the specification use. Each is defined as it i
 
 | Term | Meaning |
 |------|---------|
-| **TOPAS 3000A** | The specification this guide is about. It is the successor to the UTMC standards: a modern, secure, publish-and-subscribe interface that lets traffic systems from different suppliers exchange data. |
-| **UTMC** | Urban Traffic Management and Control. The family of UK open standards, first published from 1997, that TOPAS 3000A succeeds. In this guide "UTMC system" means one built to the old standard. |
+| **TOPAS 3000A** | The specification this guide is about. It is the successor to the centre-to-centre interface of the UTMC standards (UTMCv1): a modern, secure, publish-and-subscribe interface that lets traffic systems from different suppliers exchange data. |
+| **UTMC** | Urban Traffic Management and Control. The family of UK open standards, first published from 1997, and the functional concept behind them. TOPAS 3000A succeeds one part of it, the centre-to-centre interface. It is not the name of an organisation. |
+| **UTMCv1** | The CORBA-based centre-to-centre interface and object model of UTMC. In this guide a "UTMCv1 system" means one built to that old interface. |
+| **UG405** | The SNMP-based roadside interface. It is outside TOPAS 3000A and is not superseded by it. |
 | **UTC** | Urban Traffic Control. The system that runs signals and related equipment. A UTC system is the most common kind of Data Publisher. |
 | **Common Database** | The UTMC Common Database: a long-standing store that collects traffic data from many systems. Under TOPAS 3000A it is one possible Data Subscriber among others, no longer the only route to the data. |
-| **CORBA** | The old remote-procedure technology UTMC used to connect systems. It is being replaced and is not interoperable with TOPAS 3000A. |
-| **Superseded** | Replaced by a newer standard. UTMC is superseded by TOPAS 3000A; you can still run a UTMC system, but new work should not extend it. |
+| **CORBA** | The old remote-procedure technology UTMCv1 used to connect systems. It is being replaced and is not interoperable with TOPAS 3000A. |
+| **Superseded** | Replaced by a newer standard. UTMCv1 is superseded by TOPAS 3000A; you can still run a UTMCv1 system, but new work should not extend it. UG405 is not superseded. |
 
 ### The parts of the system
 
@@ -435,7 +438,7 @@ These are the words the guide and the specification use. Each is defined as it i
 | **Broker** | The message service in the middle. Publishers send to it and subscribers receive from it, so neither needs to know about the other. Think of it as a sorting office. It is infrastructure, not a traffic management product, and the only extra component a deployment needs. In the specification's model the Data Publisher (for a UTC system, the UTC supplier) provides it. |
 | **Publish-subscribe** | The style of messaging TOPAS 3000A uses. A publisher sends a message once; every subscriber that has asked for that kind of message receives it. Adding a subscriber does not change the publisher. |
 | **AMQP 1.0** | The open messaging protocol systems use to talk to the Broker. "1.0" is the version. Many brokers support it, so the standard does not tie you to one product. |
-| **Gateway** | A system that translates between UTMC and TOPAS 3000A. The two do not talk directly, so a gateway is the only bridge. It is a system in its own right, with its own supplier, support and failure modes. |
+| **Gateway** | A system that translates between UTMCv1 and TOPAS 3000A. The two do not talk directly, so a gateway is the only bridge. It is a system in its own right, with its own supplier, support and failure modes. |
 | **Operator** | The person or team who runs a Publisher or a Subscriber. |
 
 ### The data

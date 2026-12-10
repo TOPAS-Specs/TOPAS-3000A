@@ -2,13 +2,15 @@ asyncapi: 2.6.0
 info:
   title: TOPAS 3000A
   version: 1.0.0
-  description: "\nTOPAS 3000A is the successor to the UTMC standards and a modern replacement \nfor the legacy CORBA-based\
-    \ UTMC interface between UTC \n(Urban Traffic Control) systems and the Common Database. \nThe standard aims to create\
-    \ an open, interoperable environment \nfor intelligent traffic systems while addressing the limitations \nof the original\
-    \ UTMC standards introduced from 1997.\n\nPublished by TOPAS (Traffic Open Products & Specifications). Scoped to\nthe\
-    \ application-layer interface between UTC systems and UTMC systems \n(informally known as Common Database platforms).\n\
-    \nA system that is TOPAS 3000A compliant is not required to be UTMCv1 \ncompliant, and vice versa. The two protocols are\
-    \ not interoperable \nwithout a translation gateway.\n"
+  description: "\nTOPAS 3000A is the successor to the centre-to-centre interface of the\nUTMC family of specifications (UTMCv1)\
+    \ and a modern replacement for its\nlegacy CORBA-based interface between UTC (Urban Traffic Control)\nsystems and the\
+    \ Common Database. The standard aims to create an open,\ninteroperable environment for intelligent traffic systems while\n\
+    addressing the limitations of the original UTMCv1 interface. It does\nnot address the SNMP-based roadside interface, UG405,\
+    \ which is outside\nits scope and unaffected by it, nor any of the other existing legacy\ninterfaces.\n\nPublished by\
+    \ TOPAS (Traffic Open Products & Specifications). Scoped to\nthe application-layer interface between Data Publishers and\
+    \ Data\nSubscribers (for example UTC systems and Common Database platforms).\n\nA system that is TOPAS 3000A compliant\
+    \ is not required to be UTMCv1 \ncompliant, and vice versa. The two protocols are not interoperable \nwithout a translation\
+    \ gateway.\n"
   contact:
     name: TOPAS Group
     url: https://topasgroup.org.uk/
