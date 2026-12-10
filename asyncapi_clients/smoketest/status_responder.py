@@ -15,7 +15,7 @@ implement it) and then publishes the equipment's current state as an
 **ordinary update**: ``traffic-signal.measurement``, ``x-message-mode: delta``.
 Other commands are answered ``notSupported``, as *Optional commands* requires.
 
-``STATUS_DEFECT`` breaks one rule so ``a13_request_status.py`` can prove its
+``STATUS_DEFECT`` breaks one rule so ``request_status.py`` can prove its
 checks fire on each:
 
     no-state         acknowledges, never publishes the state

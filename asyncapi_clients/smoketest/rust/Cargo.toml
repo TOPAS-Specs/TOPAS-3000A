@@ -67,8 +67,8 @@ path = "../../output/rust/snippets/s7.rs"
 # property of the broker and the AMQP type system that every language's
 # transport check depends on.
 [[bin]]
-name = "a11_ids"
-path = "conformance/a11_ids.rs"
+name = "reply_ids"
+path = "conformance/reply_ids.rs"
 
 [[bin]]
 name = "responder"

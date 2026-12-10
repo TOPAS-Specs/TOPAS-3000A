@@ -5,7 +5,7 @@
  * Date:        2026-08-28
  * License:     Apache-2.0  (https://opensource.org/license/Apache-2.0)
  *
- * A11 command responder — TypeScript half of the cross-language matrix.
+ * reply-addressing command responder — TypeScript half of the cross-language matrix.
  *
  * The mirror image of S3: consume detector.command, read the requester's
  * reply-to, and answer *that node* with correlation-id mirroring the
@@ -14,7 +14,7 @@
  *
  * The sender uses an anonymous terminus — a target with no address — so
  * one link answers every reply node, with each message's `to` routing it
- * (A11.4).
+ * (anonymous-sender routing).
  *
  * Configuration mirrors detector_responder.py so the harness can drive any
  * language's responder without knowing which it is.
@@ -43,7 +43,7 @@ container.on("connection_open", (ctx) => {
     source: { address: COMMAND_CHANNEL, capabilities: ["topic"] },
   });
   // Anonymous terminus: a target with no address. Each message's `to`
-  // routes it, so one link serves every reply node (A11.4).
+  // routes it, so one link serves every reply node (anonymous-sender routing).
   sender = ctx.connection.open_sender({ target: {} });
 });
 
@@ -61,16 +61,16 @@ container.on("message", async (ctx) => {
 
   const replyTo = command.reply_to;
   if (replyTo == null || replyTo === "") {
-    // Under A11 there is nowhere to address the response. Loud, and does
+    // Under reply addressing there is nowhere to address the response. Loud, and does
     // not answer.
     console.error(
-      "[responder] FATAL: command carried no reply-to; under A11 there is " +
+      "[responder] FATAL: command carried no reply-to; under reply addressing there is " +
         "nowhere to address the response",
     );
     ctx.connection.close();
     return;
   }
-  // A11: correlation-id mirrors the request's message-id. Kept as the
+  // Reply addressing: correlation-id mirrors the request's message-id. Kept as the
   // value rhea produced rather than a string rendering, so a uuid — which
   // rhea surfaces as a Buffer whose String() is empty — survives the
   // round trip.

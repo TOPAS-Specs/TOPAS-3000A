@@ -3,7 +3,7 @@
  * Origin:      Generated from asyncapi.yaml by asyncapi_clients/generator/generate.py
  * Changes:     Do not hand-edit; re-run `make asyncapi-clients` to regenerate
  * Author:      Christopher Kettell, TRL Software
- * Date:        2026-11-19
+ * Date:        2026-12-10
  * Generator:   asyncapi_clients/generator v0.1.0
  * License:     Apache-2.0  (https://opensource.org/license/Apache-2.0)
  */
@@ -12,7 +12,7 @@ import rhea from "rhea";
 import type { Sender } from "rhea";
 
 /**
- * Scenario S3 — Publish a command, await its response (A11).
+ * Scenario S3 — Publish a command, await its response (reply addressing).
  *
  * Demonstrates AMQP 1.0 request/reply addressing. The requester creates a
  * **dynamic reply node**, waits for the broker to assign its address, and
@@ -40,7 +40,7 @@ const COMMAND_CHANNEL = "detector.command";
 const SERVER_URL =
   process.env.TOPAS_AMQP_URL ??
   "amqps://{host}:{port}".replace("{host}", "localhost").replace("{port}", "5671");
-// Audit/tracing only under A11 — it is not how the response is routed.
+// Audit/tracing only under reply addressing — it is not how the response is routed.
 const ORIGINATOR_ID =
   process.env.TOPAS_ORIGINATOR ?? "asyncapi-clients-s3-demo";
 const COMMAND_CORRELATION_ID = parseInt(
@@ -131,12 +131,12 @@ function trySend(link: Sender | undefined): void {
   // Machine-readable request identity, so the conformance harness can aim
   // defective responses at this node and prove the checks above can
   // actually fail.
-  console.log(`[a11-request] node=${replyAddress} messageId=${MESSAGE_ID}`);
+  console.log(`[reply-request] node=${replyAddress} messageId=${MESSAGE_ID}`);
 }
 
 container.on("message", (ctx) => {
   // (5) this arrives on the private reply node. Anything not correlated to
-  // our request should never have been delivered here at all — under A11
+  // our request should never have been delivered here at all — under reply addressing
   // that is an isolation failure, not a routine filtering step.
   const msg = ctx.message;
   if (msg == null) return;
@@ -147,8 +147,8 @@ container.on("message", (ctx) => {
   // different faults, counted as such. `to` is the discriminator: a
   // response bearing someone else's correlation-id was mis-delivered if
   // addressed elsewhere, but merely mis-correlated if addressed here.
-  // There is no "ignore what isn't mine" branch — that is the A4
-  // behaviour A11 replaced.
+  // There is no "ignore what isn't mine" branch — that is the old
+  // broadcast-and-filter behaviour reply addressing replaced.
   //
   // Tested with `== null` rather than for truthiness throughout this
   // handler: an AMQP identifier may legitimately be the ulong 0, and
@@ -173,7 +173,7 @@ container.on("message", (ctx) => {
     return;
   }
 
-  // (6b) `to` — unconditional. A11 requires the response to be addressed,
+  // (6b) `to` — unconditional. Reply addressing requires the response to be addressed,
   // and it survives delivery to a dynamic node, so absence is a fault
   // rather than a broker quirk.
   if (to == null || to === "") {
@@ -207,7 +207,7 @@ container.on("message", (ctx) => {
     // Machine-readable summary for the conformance harness. The prose above
     // is for a reader; this line is what gets asserted on.
     console.log(
-      `[a11] node=${replyAddress} expected=${EXPECTED_RESPONSES} ` +
+      `[reply] node=${replyAddress} expected=${EXPECTED_RESPONSES} ` +
         `received=${received} foreign=${foreign} missingTo=${missingTo} ` +
         `missingCorr=${missingCorr} wrongCorr=${wrongCorr} ` +
         `missingApp=${missingApp} wrongApp=${wrongApp}`,

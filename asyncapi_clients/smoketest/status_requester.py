@@ -13,7 +13,7 @@ Attaches to ``traffic-signal.measurement`` and to a dynamic reply node, then
 sends ``{"kind": "requestStatus"}`` on ``traffic-signal.command`` with that
 node as ``reply-to``. It collects every command response (reply node) and every
 state message (data channel) for a short window, and judges nothing: it prints
-one ``[status-requester-result] {json}`` line and ``a13_request_status.py``
+one ``[status-requester-result] {json}`` line and ``request_status.py``
 decides whether the exchange was conformant.
 
 Environment: ``STATUS_TIMEOUT`` seconds (default 4), ``STATUS_SIGNAL`` (default TS-0001).

@@ -3,7 +3,7 @@
  * Origin:      Generated from asyncapi.yaml by asyncapi_clients/generator/generate.py
  * Changes:     Do not hand-edit; re-run `make asyncapi-clients` to regenerate
  * Author:      Christopher Kettell, TRL Software
- * Date:        2026-11-19
+ * Date:        2026-12-10
  * Generator:   asyncapi_clients/generator v0.1.0
  * License:     Apache-2.0  (https://opensource.org/license/Apache-2.0)
  */
@@ -105,7 +105,7 @@ public:
 
         // Disconnect once we've heard from all five streams; in
         // production a consumer would tune this differently (drain
-        // each stream, or wait for a sync-batch completion per A5).
+        // each stream, or wait for a sync-batch completion).
         if (seen_first_on_.size() == channels_.size()) {
             std::cout << "[topology] ";
             bool first = true;

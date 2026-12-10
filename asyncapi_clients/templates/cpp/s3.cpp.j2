@@ -21,7 +21,7 @@
  * {{ channels.detector_command }} with the {{ headers.originator }} AMQP
  * application property set so the broker routes the response back to
  * this client; subscribing to {{ channels.detector_command_response }} and
- * matching the reply by AMQP correlation_id (A4 + A6).
+ * matching the reply by AMQP correlation_id.
  */
 class S3 : public proton::messaging_handler {
     std::string url_;
@@ -43,7 +43,7 @@ public:
     void on_connection_open(proton::connection& conn) override {
         sender_ = conn.open_sender("{{ channels.detector_command }}");
         // In production, the receiver below would be created with a
-        // header filter on {{ headers.originator }} = originator_ (A4).
+        // header filter on {{ headers.originator }} = originator_.
         // Filter syntax is broker-specific; matching on correlation_id
         // alone is enough for this round-trip demo.
         conn.open_receiver("{{ channels.detector_command_response }}");

@@ -9,7 +9,7 @@
 # ──────────────────────────────────────────────────────────────────────
 """Command idempotency: execute once, answer every attempt.
 
-A11.2 requires command processing to be idempotent, keyed on the
+Command idempotency requires command processing to be idempotent, keyed on the
 authenticated principal together with `commandCorrelationId`. The subtle
 part is not the store, it is that **a retry is a different transport
 exchange for the same application command**:
@@ -82,7 +82,7 @@ class IdempotencyStore:
     """In-memory command store, keyed on principal + commandCorrelationId.
 
     In-memory is the right choice for a reference smoke test and the wrong
-    one wherever idempotency must survive a restart; A11.2's retention
+    one wherever idempotency must survive a restart; command idempotency's retention
     requirement makes that a deployment decision.
 
     `enabled=False` disables deduplication while leaving every counter in

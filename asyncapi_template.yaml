@@ -84,7 +84,7 @@ components:
             description: >
               Publication scope. 'sync' = complete current state of all
               objects of this type; 'delta' = only what changed. Payload
-              schema is identical for both (A3).
+              schema is identical for both.
           x-content-type:
             type: string
             description: >
@@ -93,7 +93,7 @@ components:
           x-geo-tile:
             type: string
             description: >
-              Geographic tile code for location-based filtering (A2).
+              Geographic tile code for location-based filtering.
               Publisher computes from object location at publish time.
           x-geo-tile-system:
             type: string
@@ -102,25 +102,25 @@ components:
               - s2
               - intercor
             description: >
-              Encoding system for x-geo-tile (A2). Required if x-geo-tile
+              Encoding system for x-geo-tile. Required if x-geo-tile
               is set. Default recommendation: geohash.
           x-sync-id:
             type: string
             format: uuid
             description: >
-              Identifies a sync batch (A5). All messages in the same
+              Identifies a sync batch. All messages in the same
               sync share this ID. Required when x-message-mode is 'sync'.
           x-sync-sequence:
             type: integer
             minimum: 1
             description: >
-              1-based position of this message within the sync batch (A5).
+              1-based position of this message within the sync batch.
               Required when x-message-mode is 'sync'.
           x-sync-total:
             type: integer
             minimum: 1
             description: >
-              Total messages in the sync batch (A5). Consumer knows sync
+              Total messages in the sync batch. Consumer knows sync
               is complete when x-sync-sequence equals x-sync-total.
               Required when x-message-mode is 'sync'.
           x-sync-request-id:
@@ -136,11 +136,11 @@ components:
         required:
           - x-message-mode
           - x-content-type
-        # x-geo-tile-system is required if x-geo-tile is set (A2).
+        # x-geo-tile-system is required if x-geo-tile is set.
         dependencies:
           x-geo-tile:
             - x-geo-tile-system
-        # A sync batch must identify itself and its position (A5).
+        # A sync batch must identify itself and its position.
         if:
           properties:
             x-message-mode:
@@ -159,7 +159,7 @@ components:
 
     # Command requests and responses, sync requests and SyncComplete. These are
     # not data messages: they are correlated by reply-to, message-id and
-    # correlation-id and by their own payload identifiers (A11), so the data
+    # correlation-id and by their own payload identifiers (reply addressing), so the data
     # envelope's mode and sync headers do not apply and are not required.
     topasRequestReply:
       description: >
@@ -172,14 +172,14 @@ components:
             type: string
             description: >
               Identity of the system that sent the original command.
-              Audit and tracing only (A11) — it is NOT how a response
+              Audit and tracing only — it is NOT how a response
               reaches its requester. Responses are addressed to the
               reply-to node supplied on the command, so they are delivered
               only to the requester rather than broadcast and filtered.
               This value is self-asserted application data: a command
               gateway SHOULD derive it from the authenticated mTLS
               principal and MUST reject a value that contradicts it. It
-              MUST NOT be treated as a security primitive. Superseded A4.
+              MUST NOT be treated as a security primitive.
       bindings:
         amqp:
           contentEncoding: utf-8

@@ -12,7 +12,7 @@
 Reads the hand-authored asyncapi_template.yaml for server config,
 security, and message traits. Generates channel definitions from the
 FILE_SPECS registry in bin/emit.py using dot-separated hierarchical
-channel naming (A8).
+channel naming.
 
 Usage: python bin/emit_asyncapi.py
 """
@@ -191,7 +191,7 @@ def generate_messages() -> dict:
 
 
 def _request_reply_binding(request_spec, reply_spec) -> dict:
-    """Describe request/reply addressing for a channel (A11/A12).
+    """Describe request/reply addressing for a channel (reply addressing).
 
     AsyncAPI 2.6 cannot express this: its AMQP 1.0 binding is effectively
     empty and first-class request/reply only arrived in 3.0. Specification
@@ -243,7 +243,7 @@ def generate_channels() -> dict:
     """Generate AsyncAPI channel definitions from FILE_SPECS.
 
     Reply-only specs get no channel. Their responses are addressed to the
-    requester's reply node (A11), so a channel would describe an address
+    requester's reply node (reply addressing), so a channel would describe an address
     that never exists.
     """
     by_filename = {s.filename: s for s in FILE_SPECS}
@@ -253,7 +253,7 @@ def generate_channels() -> dict:
         # Skip library files (no canonical type = no channel)
         if spec.canonical is None:
             continue
-        # Skip replies — addressed, not published (A11/A12).
+        # Skip replies — addressed, not published (reply addressing).
         if getattr(spec, "reply_only", False):
             continue
 

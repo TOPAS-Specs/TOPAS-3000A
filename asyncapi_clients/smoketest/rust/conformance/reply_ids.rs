@@ -1,5 +1,5 @@
 // ──────────────────────────────────────────────────────────────────────
-// File:        smoketest/rust/conformance/a11_ids.rs
+// File:        smoketest/rust/conformance/reply_ids.rs
 // Origin:      Hand-written for asyncapi-clients conformance testing
 //
 // Author:      Christopher Kettell, TRL Software
@@ -11,7 +11,7 @@
 //! Round-trip all four AMQP message-id representations through the broker
 //! and require each to come back as the same variant *and* value.
 //!
-//! A11 says a response's `correlation-id` must equal the request's
+//! Reply addressing says a response's `correlation-id` must equal the request's
 //! `message-id`. AMQP 1.0 defines that identifier as a union of ulong,
 //! uuid, binary and string — so "equal" is a question about type as well
 //! as value, and a client that renders both sides as text before
@@ -41,14 +41,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let url = std::env::var("TOPAS_AMQP_URL")
         .unwrap_or_else(|_| "amqp://localhost:5672".to_string());
 
-    let mut connection = Connection::open("topas-a11-ids", url.as_str()).await?;
+    let mut connection = Connection::open("topas-reply-ids", url.as_str()).await?;
     let mut session = Session::begin(&mut connection).await?;
 
     // A dynamic reply node, exactly as S3 uses — the point is to exercise
     // the identifiers over the same path a real response travels.
     let source = Source::builder().dynamic(true).build();
     let mut receiver = Receiver::builder()
-        .name("a11-ids-reply")
+        .name("reply-ids-reply")
         .source(source)
         .attach(&mut session)
         .await?;
@@ -60,7 +60,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     eprintln!("[ids] reply node = {address}");
 
     let mut sender = Sender::builder()
-        .name("a11-ids-send")
+        .name("reply-ids-send")
         .target(address.as_str())
         .attach(&mut session)
         .await?;
@@ -113,7 +113,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     println!("[ids] variants={} failures={}", cases.len(), failures);
     println!(
-        "A11 IDENTIFIER TYPES: {}",
+        "REPLY IDENTIFIER TYPES: {}",
         if failures == 0 { "PASS" } else { "FAIL" }
     );
 

@@ -8,7 +8,7 @@
 // License:     Apache-2.0 — https://opensource.org/license/Apache-2.0
 // ──────────────────────────────────────────────────────────────────────
 //
-//! A11 command responder — Rust half of the cross-language matrix.
+//! Reply-addressing command responder — Rust half of the cross-language matrix.
 //!
 //! The mirror image of S3: consume `detector.command`, read the requester's
 //! `reply-to`, and answer *that node* with `correlation-id` mirroring the
@@ -17,7 +17,7 @@
 //!
 //! The sender uses an anonymous terminus — a target with no address — so
 //! one link answers every requester's reply node, with each message's
-//! `to` doing the routing (A11.4). Rust is the client where the
+//! `to` doing the routing (anonymous-sender routing). Rust is the client where the
 //! identifier is echoed most directly: `MessageId` is carried from
 //! request to response as a value, with no rendering step in between.
 //!
@@ -78,8 +78,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .await?;
 
     // Anonymous terminus: a target with no address. Each message's `to`
-    // routes it, so one link serves every reply node (A11.4). Brokers
-    // advertise this as ANONYMOUS-RELAY; A11 does not require it, and a
+    // routes it, so one link serves every reply node (anonymous-sender routing). Brokers
+    // advertise this as ANONYMOUS-RELAY; reply addressing does not require it, and a
     // responder may instead cache an addressed sender per reply node.
     let mut sender = Sender::builder()
         .name("responder-replies")
@@ -113,16 +113,16 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
         let props = delivery.message().properties.as_ref();
         let reply_to = props.and_then(|p| p.reply_to.clone());
-        // A11: the response is echoed back against the request's
+        // Reply addressing: the response is echoed back against the request's
         // message-id, as a MessageId value rather than a rendering of one.
         let request_message_id = props.and_then(|p| p.message_id.clone());
 
         let reply_to = match reply_to {
             Some(a) if !a.is_empty() => a,
             _ => {
-                // Under A11 there is nowhere to address the response.
+                // Under reply addressing there is nowhere to address the response.
                 // Loud, and does not answer.
-                eprintln!("[responder] FATAL: command carried no reply-to; under A11 \
+                eprintln!("[responder] FATAL: command carried no reply-to; under reply addressing \
                            there is nowhere to address the response");
                 let _ = receiver.accept(&delivery).await;
                 break;

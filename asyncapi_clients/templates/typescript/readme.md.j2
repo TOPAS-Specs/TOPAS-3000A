@@ -13,9 +13,9 @@ pure-JavaScript AMQP 1.0 client.
   type — or layer a [Zod](https://zod.dev) schema on top for runtime
   validation.
 - `snippets/s1.ts` — subscribe to `{{ channels.detector_measurement }}` and print messages.
-- `snippets/s2.ts` — subscribe to `{{ channels.wildcard_fault }}` (all faults across all domains; A8).
-- `snippets/s3.ts` — publish a detector reset command and await the correlated response (A4 + A6).
-- `snippets/s4.ts` — distinguish sync vs delta messages and detect sync-batch completion (A3 + A5).
+- `snippets/s2.ts` — subscribe to `{{ channels.wildcard_fault }}` (all faults across all domains).
+- `snippets/s3.ts` — publish a detector reset command and await the correlated response.
+- `snippets/s4.ts` — distinguish sync vs delta messages and detect sync-batch completion.
 - `snippets/s5.ts` — subscribe to `{{ channels.traffic_signal_measurement }}` (DATEX-II 2017 profile).
 - `snippets/s6.ts` — subscribe to `{{ channels.transport_link_measurement }}` and dispatch on the SCOOT/GPS/ANPR `kind` discriminator (F6).
 - `snippets/s7.ts` — consume the static network topology across `network.{node,link,zone,path,turn}` and build an in-memory `Map`.
@@ -74,7 +74,7 @@ node --enable-source-maps dist/snippets/s1.js
 | --- | --- | --- |
 | `TOPAS_AMQP_URL` | `amqps://localhost:5671` | all snippets |
 | `TOPAS_MAX_MESSAGES` | `5` (S4 uses `20`) | S1, S2, S4, S5, S6 |
-| `TOPAS_ORIGINATOR` | `asyncapi-clients-s3-demo` | S3 (sets `{{ headers.originator }}` per A4) |
+| `TOPAS_ORIGINATOR` | `asyncapi-clients-s3-demo` | S3 (sets `{{ headers.originator }}`) |
 
 The names match the Python, Java, C# and C++ snippets' env vars so
 the docs stay consistent across languages.

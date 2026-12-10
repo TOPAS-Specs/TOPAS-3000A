@@ -150,38 +150,38 @@ jobs:
         working-directory: asyncapi_clients/smoketest/rust
         run: cargo build --release
 
-      # A11 conformance gates every language in the matrix. There is no
+      # Reply-addressing conformance gates every language in the matrix. There is no
       # longer an `if`: all five are converted, so a new language is
       # expected to pass this from the moment it is added rather than being
       # opted in later.
-      - name: A11 isolation conformance
-        run: uv run python asyncapi_clients/smoketest/a11_isolation.py --lang ${{ matrix.language }}
+      - name: Reply isolation conformance
+        run: uv run python asyncapi_clients/smoketest/reply_isolation.py --lang ${{ matrix.language }}
         env:
           PYTHONPATH: .
           TOPAS_AMQP_URL: amqp://localhost:5672
 
-      # A11.2 idempotency. Python-only: the responder is the thing under
+      # Command idempotency. Python-only: the responder is the thing under
       # test here, not the client language, so running it once is enough.
-      - name: A11 idempotency conformance
+      - name: Command idempotency conformance
         if: matrix.language == 'python'
-        run: uv run python asyncapi_clients/smoketest/a11_idempotency.py
+        run: uv run python asyncapi_clients/smoketest/command_idempotency.py
         env:
           PYTHONPATH: .
           TOPAS_AMQP_URL: amqp://localhost:5672
 
-      # A12 requested sync and the data-message envelope. Python-only,
+      # Requested sync and the data-message envelope. Python-only,
       # like idempotency: the mock publisher and the publishers are the things
       # under test, not the client language, so running them once is enough.
-      - name: A12 sync conformance
+      - name: Requested sync conformance
         if: matrix.language == 'python'
-        run: uv run python asyncapi_clients/smoketest/a12_sync.py
+        run: uv run python asyncapi_clients/smoketest/requested_sync.py
         env:
           PYTHONPATH: .
           TOPAS_AMQP_URL: amqp://localhost:5672
 
       - name: requestStatus conformance
         if: matrix.language == 'python'
-        run: uv run python asyncapi_clients/smoketest/a13_request_status.py
+        run: uv run python asyncapi_clients/smoketest/request_status.py
         env:
           PYTHONPATH: .
           TOPAS_AMQP_URL: amqp://localhost:5672
@@ -204,7 +204,7 @@ jobs:
   # when both halves are already known good on their own, and this job
   # needs all five toolchains in one runner so it is the expensive one.
   cross-language-matrix:
-    name: A11 cross-language matrix
+    name: Reply cross-language matrix
     runs-on: ubuntu-latest
     needs: smoketest
 
@@ -287,18 +287,18 @@ jobs:
         working-directory: asyncapi_clients/smoketest/rust
         run: cargo build --release
 
-      - name: A11 cross-language matrix (5 requesters x 5 responders)
+      - name: Reply cross-language matrix (5 requesters x 5 responders)
         env:
           PYTHONPATH: .
           TOPAS_AMQP_URL: amqp://localhost:5672
-        run: uv run python asyncapi_clients/smoketest/a11_matrix.py
+        run: uv run python asyncapi_clients/smoketest/reply_matrix.py
 
   # The authenticated-identity leg. It cannot use `services:` — that
   # container is created before checkout, so the repository's broker.xml
   # is not available to bind-mount. Compose after checkout gives control
   # over configuration, which is the whole point here.
   authenticated-identity:
-    name: A11 authenticated identity
+    name: Authenticated identity
     runs-on: ubuntu-latest
     needs: smoketest
 
@@ -352,10 +352,10 @@ jobs:
           docker compose -f asyncapi_clients/smoketest/docker-compose.auth.yml logs --tail 50
           exit 1
 
-      - name: A11 authenticated identity conformance
+      - name: Authenticated identity conformance
         env:
           PYTHONPATH: .
-        run: uv run python asyncapi_clients/smoketest/a11_authenticated.py
+        run: uv run python asyncapi_clients/smoketest/authenticated_identity.py
 
       - name: Broker logs on failure
         if: failure()

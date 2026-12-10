@@ -3,7 +3,7 @@
  * Origin:      Generated from asyncapi.yaml by asyncapi_clients/generator/generate.py
  * Changes:     Do not hand-edit; re-run `make asyncapi-clients` to regenerate
  * Author:      Christopher Kettell, TRL Software
- * Date:        2026-11-19
+ * Date:        2026-12-10
  * Generator:   asyncapi_clients/generator v0.1.0
  * License:     Apache-2.0  (https://opensource.org/license/Apache-2.0)
  */
@@ -30,7 +30,7 @@
  * detector.command with the x-originator AMQP
  * application property set so the broker routes the response back to
  * this client; subscribing to detector.command-response and
- * matching the reply by AMQP correlation_id (A4 + A6).
+ * matching the reply by AMQP correlation_id.
  */
 class S3 : public proton::messaging_handler {
     std::string url_;
@@ -52,7 +52,7 @@ public:
     void on_connection_open(proton::connection& conn) override {
         sender_ = conn.open_sender("detector.command");
         // In production, the receiver below would be created with a
-        // header filter on x-originator = originator_ (A4).
+        // header filter on x-originator = originator_.
         // Filter syntax is broker-specific; matching on correlation_id
         // alone is enough for this round-trip demo.
         conn.open_receiver("detector.command-response");

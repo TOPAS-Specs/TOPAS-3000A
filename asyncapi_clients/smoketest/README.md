@@ -148,7 +148,7 @@ Anonymous login is enabled — snippets do not need to pass credentials.
 
 ## Why no mTLS here?
 
-Production TOPAS uses mTLS (A7). This harness deliberately
+Production TOPAS uses mTLS. This harness deliberately
 skips it: certificate provisioning is broker-specific, and the goal
 of the smoke test is to validate that **envelope conventions**
 (`x-originator`, `x-message-mode`, channel naming, JSON body shape)
@@ -161,8 +161,8 @@ play.
 Beside the S1–S7 scenarios, three suites test requirements the specification states as MUSTs. Each runs a deliberately defective counterpart as well and fails if any defect goes unreported.
 
 ```bash
-# Requested sync (A12), against the plain broker on 5672
-PYTHONPATH=. uv run python asyncapi_clients/smoketest/a12_sync.py
+# Requested sync, against the plain broker on 5672
+PYTHONPATH=. uv run python asyncapi_clients/smoketest/requested_sync.py
 
 # The data-message envelope on every smoke publisher, against the plain broker
 PYTHONPATH=. uv run python asyncapi_clients/smoketest/envelope_conformance.py
@@ -174,4 +174,4 @@ PYTHONPATH=. uv run python asyncapi_clients/smoketest/tls_conformance.py
 docker compose -f asyncapi_clients/smoketest/docker-compose.tls.yml down
 ```
 
-`make a12-sync`, `make envelope` and `make tls` do the same with the broker started and stopped for you. The publishers build their headers with `envelope.py`'s `data_headers`, which refuses a set that breaks the envelope rule.
+`make requested-sync`, `make envelope` and `make tls` do the same with the broker started and stopped for you. The publishers build their headers with `envelope.py`'s `data_headers`, which refuses a set that breaks the envelope rule.

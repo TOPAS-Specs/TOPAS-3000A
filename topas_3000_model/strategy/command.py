@@ -11,7 +11,7 @@
 
 Command to enable or disable a strategy remotely. Like every other command
 it carries a caller-assigned ``command_correlation_id`` and a ``request_time``, so the response can be matched at application level and the Data
-Publisher can execute a retried command once (A11.2).
+Publisher can execute a retried command once (command idempotency).
 
 ``service_requester`` is an audit label only. It is sender-supplied, so it
 MUST NOT be used for authorisation or idempotency; the requester's identity

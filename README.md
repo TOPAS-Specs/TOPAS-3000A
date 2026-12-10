@@ -641,9 +641,9 @@ Not every command in a domain's union is mandatory. Whether a UTC system exposes
 
 - The command response acknowledges the request in the usual way: `success` once the publisher has accepted it and will publish the state, `notSupported` if the publisher does not implement it.
 - The state itself is not in the response. The publisher answers by publishing the equipment's current measurement as an **ordinary update**: on the domain's normal `<domain>.measurement` channel with `x-message-mode: delta`, exactly as it would on a change. It is deliberately not a sync. A `sync` message states the complete current state of every object of the type, and a `sync` without `x-sync-request-id` is a publisher-initiated republication that tells every subscriber to rebuild (see *State Synchronization*); a single object sent that way would be mistaken for one or the other. Being an ordinary update, it reaches every subscriber of the channel, as any update does; a subscriber that wants the state for itself alone SHOULD use a `sync-request`.
-- `requestStatus` reports the state of the equipment. It does not report the outcome of an earlier command: that is the command response, and re-sending the same `commandCorrelationId` returns the stored result (A11.2). No separate command-status query is defined.
+- `requestStatus` reports the state of the equipment. It does not report the outcome of an earlier command: that is the command response, and re-sending the same `commandCorrelationId` returns the stored result (see **Duplicate commands**, under Command Response Routing below). No separate command-status query is defined.
 - A subscriber that wants the current state of many objects, or a filtered set, SHOULD use a `sync-request` instead, which is addressed to the requester alone.
-- **Status of this definition.** Implemented in the reference responder (`status_responder.py`) and exercised by a conformance scenario (`a13_request_status.py`), which checks the acknowledgement, the delta update and the `notSupported` path, and fails nine injected defects. The reference implementation covers traffic signals only; transport link and transport route carry the same command and follow the same behaviour, but have no reference responder yet. The command's own payload documentation still says only "request the current status".
+- **Status of this definition.** Implemented in the reference responder (`status_responder.py`) and exercised by a conformance scenario (`request_status.py`), which checks the acknowledgement, the delta update and the `notSupported` path, and fails nine injected defects. The reference implementation covers traffic signals only; transport link and transport route carry the same command and follow the same behaviour, but have no reference responder yet. The command's own payload documentation still says only "request the current status".
 
 > **Open:** this specification does not yet define how a subscriber discovers supported commands ahead of sending one. Probing and receiving `notSupported` works but is awkward for an operator interface that wants to present only the commands a system will accept. A capability declaration is a candidate for a future revision.
 
@@ -734,7 +734,7 @@ Note also that these libraries name the concept differently — JMS calls it a `
 
 **Message and correlation identifiers are typed.** AMQP 1.0 defines `message-id` and `correlation-id` as a union of `ulong`, `uuid`, `binary` and `string`. The requirement that a response's `correlation-id` equal the request's `message-id` is therefore a statement about type as well as value: a `uuid` echoed back as the `string` of its canonical rendering is **not** equal, and a conformant requester MUST NOT treat it as such. Implementations SHOULD compare the identifiers themselves rather than a textual rendering of them — client libraries differ sharply here, and in at least one a `uuid` renders as the empty string, so a rendered comparison silently reports it as absent. A responder SHOULD echo the identifier unchanged in both value and type.
 
-**Observability is not the same as conformance.** A11 constrains what appears on the wire. Whether a client library lets an application *read* a given property is a separate matter: the JMS mapping, for instance, synthesises a destination from the consumer when the AMQP `to` is absent, so a JMS requester cannot distinguish a response that carried `to` from one that did not. This does not relax the requirement on the responder, and it is a property of that client rather than of this specification — other clients observe the same responses correctly. Conformance test suites SHOULD report such a case as a declared gap rather than as a passing assertion: an assertion that cannot fail is not evidence that the requirement was met.
+**Observability is not the same as conformance.** The normative rules above constrain what appears on the wire. Whether a client library lets an application *read* a given property is a separate matter: the JMS mapping, for instance, synthesises a destination from the consumer when the AMQP `to` is absent, so a JMS requester cannot distinguish a response that carried `to` from one that did not. This does not relax the requirement on the responder, and it is a property of that client rather than of this specification — other clients observe the same responses correctly. Conformance test suites SHOULD report such a case as a declared gap rather than as a passing assertion: an assertion that cannot fail is not evidence that the requirement was met.
 
 **Sending to an address learned at runtime.** A command processor answers addresses it did not know when it established its links. Two mechanisms are conformant:
 
@@ -1297,15 +1297,15 @@ A TOPAS 3000A message body is the payload object alone. Routing and sync metadat
 
 | Property | Type | Meaning |
 |----------|------|---------|
-| `x-message-mode` | `sync` \| `delta` | Publication scope. `sync` is the complete current state of the objects of this type; `delta` is only what changed. The payload schema is identical for both (A3) |
+| `x-message-mode` | `sync` \| `delta` | Publication scope. `sync` is the complete current state of the objects of this type; `delta` is only what changed. The payload schema is identical for both |
 | `x-content-type` | string | Payload schema reference matching the channel and version, e.g. `detector.measurement-v1.0` |
-| `x-geo-tile` | string | Geographic tile code for location-based filtering (A2). The publisher computes it from the object's location at publish time |
+| `x-geo-tile` | string | Geographic tile code for location-based filtering. The publisher computes it from the object's location at publish time |
 | `x-geo-tile-system` | `geohash` \| `s2` \| `intercor` | Encoding of `x-geo-tile`. Required if `x-geo-tile` is set. `geohash` is recommended |
-| `x-sync-id` | uuid | Identifies a sync batch (A5). Required when `x-message-mode` is `sync` |
-| `x-sync-sequence` | integer ≥ 1 | 1-based position within the batch (A5). Required when `x-message-mode` is `sync` |
-| `x-sync-total` | integer ≥ 1 | Total messages in the batch (A5). The batch is complete when sequence equals total. Required when `x-message-mode` is `sync` |
+| `x-sync-id` | uuid | Identifies a sync batch. Required when `x-message-mode` is `sync` |
+| `x-sync-sequence` | integer ≥ 1 | 1-based position within the batch. Required when `x-message-mode` is `sync` |
+| `x-sync-total` | integer ≥ 1 | Total messages in the batch. The batch is complete when sequence equals total. Required when `x-message-mode` is `sync` |
 | `x-sync-request-id` | integer ≥ 0 | Echoes the `syncCorrelationId` of the `SyncRequest` that triggered the batch. Absent on a publisher-initiated republication |
-| `x-originator` | string | Identity the sender asserts for itself, on request/reply messages only. Audit and tracing only (A11); never an authority |
+| `x-originator` | string | Identity the sender asserts for itself, on request/reply messages only. Audit and tracing only, and never an authority (see **Duplicate commands**, under Command Response Routing) |
 
 `x-message-mode` and `x-content-type` MUST be present on every data message (definition, configuration, measurement, fault, type, history and the Stage 2 equivalents). When `x-message-mode` is `sync`, `x-sync-id`, `x-sync-sequence` and `x-sync-total` MUST also be present. `x-geo-tile-system` MUST be present whenever `x-geo-tile` is. Command requests, command responses, sync requests and `SyncComplete` are not data messages; they are correlated by `reply-to`, `message-id` and `correlation-id` and by their own payload identifiers, and none of the data properties is required on them.
 
@@ -1653,7 +1653,7 @@ TOPAS_3000_DRAFT/
 ├── asyncapi_clients/
 │   ├── generator/             # SDK and snippet generator
 │   ├── output/                # Generated SDKs (Python, Java, C#, TypeScript, Rust) and snippets
-│   └── smoketest/             # Broker smoke tests and the A11 conformance suites
+│   └── smoketest/             # Broker smoke tests and the reply-addressing conformance suites
 ├── bin/                       # emit.py, emit_asyncapi.py, validate.py, check_drift.py, generate_diagrams.py
 ├── tests/                     # pytest suite: models, schemas, pipeline and specification
 ├── Diagrams/                  # Generated Mermaid, UML, and PNG diagrams
@@ -1667,12 +1667,12 @@ TOPAS_3000_DRAFT/
 
 | Requirement | Evidence | Suite |
 |-------------|----------|-------|
-| Command request/reply: addressing, correlation, isolation | Evidenced, five languages | `a11_isolation.py`, `a11_matrix.py` |
-| Idempotent command processing | Evidenced, Python responder | `a11_idempotency.py` |
-| Identity propagation and its limits | Evidenced against a broker with security enabled | `a11_authenticated.py` |
-| Requested sync: reply-node addressing, batch headers, `SyncComplete`, filters, declined, isolation | **Evidenced, Python publisher** | `a12_sync.py` |
+| Command request/reply: addressing, correlation, isolation | Evidenced, five languages | `reply_isolation.py`, `reply_matrix.py` |
+| Idempotent command processing | Evidenced, Python responder | `command_idempotency.py` |
+| Identity propagation and its limits | Evidenced against a broker with security enabled | `authenticated_identity.py` |
+| Requested sync: reply-node addressing, batch headers, `SyncComplete`, filters, declined, isolation | **Evidenced, Python publisher** | `requested_sync.py` |
 | Data envelope: `x-message-mode`, `x-content-type`, the sync triple, `x-originator` absent | **Evidenced**, every smoke publisher | `envelope_conformance.py` |
-| `requestStatus`: acknowledged on the reply node, then answered by a `delta` update (no `x-sync-*` headers), `notSupported` when declined | **Evidenced, Python publisher, traffic signal** | `a13_request_status.py` |
+| `requestStatus`: acknowledged on the reply node, then answered by a `delta` update (no `x-sync-*` headers), `notSupported` when declined | **Evidenced, Python publisher, traffic signal** | `request_status.py` |
 | TLS 1.3 only (AC5-4): TLS 1.2 refused, 1.3 negotiated | **Evidenced** against a broker built to it | `tls_conformance.py` |
 | Mutual TLS: no certificate refused, untrusted certificate refused | **Evidenced** | `tls_conformance.py` |
 | Reply-to authorisation: a responder refuses a reply node the requester may not receive from | Specified, **not evidenced** | needs a broker with security and per-user nodes |

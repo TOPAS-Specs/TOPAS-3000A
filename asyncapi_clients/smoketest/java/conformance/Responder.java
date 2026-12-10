@@ -29,7 +29,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
 /**
- * A11 command responder — Java half of the cross-language matrix.
+ * Reply-addressing command responder — Java half of the cross-language matrix.
  *
  * The mirror image of S3: it consumes detector.command, reads the requester's
  * `reply-to`, and answers *that node* with `correlation-id` mirroring the
@@ -40,7 +40,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
  * Anonymous sending is JMS's `createProducer(null)` plus
  * `send(destination, message)`. Qpid JMS maps that onto an AMQP anonymous
  * relay link, so one producer answers every requester's reply node — the
- * A11.4 preferred mechanism.
+ * anonymous-sender routing preferred mechanism.
  *
  * Configuration mirrors detector_responder.py exactly, so the harness can swap
  * responders without knowing which language it is driving:
@@ -77,7 +77,7 @@ public class Responder {
                     session.createTopic(COMMAND_CHANNEL));
             // Anonymous producer: the destination travels per-send rather
             // than being fixed on the link, so one producer serves every
-            // reply node (A11.4).
+            // reply node (anonymous-sender routing).
             MessageProducer producer = session.createProducer(null);
 
             // Readiness handshake — the harness waits for this rather than
@@ -96,10 +96,10 @@ public class Responder {
 
                 Destination replyTo = command.getJMSReplyTo();
                 if (replyTo == null) {
-                    // Under A11 there is nowhere to address the response.
+                    // Under reply addressing there is nowhere to address the response.
                     // Loud, and does not answer.
                     System.err.println("[responder] FATAL: command carried no reply-to; "
-                            + "under A11 there is nowhere to address the response");
+                            + "under reply addressing there is nowhere to address the response");
                     break;
                 }
                 // AMQP's `reply-to` carries an address; JMS requires a
@@ -115,11 +115,11 @@ public class Responder {
                 // A dynamic reply node is point-to-point by definition, so
                 // the address is re-bound as a queue. Note this is the
                 // responder compensating for a JMS type distinction that
-                // A11 does not make.
+                // Reply addressing does not make.
                 String replyAddress = ((JmsDestination) replyTo).getAddress();
                 Destination replyNode = session.createQueue(replyAddress);
 
-                // A11: correlation-id mirrors the request's message-id.
+                // Reply addressing: correlation-id mirrors the request's message-id.
                 String requestMessageId = command.getJMSMessageID();
 
                 // Decoding does not degrade: an unrecognised body is a

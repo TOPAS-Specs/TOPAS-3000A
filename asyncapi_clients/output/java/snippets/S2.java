@@ -3,7 +3,7 @@
  * Origin:      Generated from asyncapi.yaml by asyncapi_clients/generator/generate.py
  * Changes:     Do not hand-edit; re-run `make asyncapi-clients` to regenerate
  * Author:      Christopher Kettell, TRL Software
- * Date:        2026-11-19
+ * Date:        2026-12-10
  * Generator:   asyncapi_clients/generator v0.1.0
  * License:     Apache-2.0  (https://opensource.org/license/Apache-2.0)
  */
@@ -27,7 +27,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
  *
  * Demonstrates: subscribing to *.fault (every
  * fault from every device domain) using AMQP 1.0 source filters.
- * Teaches A8 (channel naming convention).
+ * Teaches the channel naming convention.
  *
  * Wildcard syntax is broker-specific; this snippet uses
  * {@code session.createTopic(...)} which Apache Artemis treats as

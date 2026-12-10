@@ -7,7 +7,7 @@
 # Version:     1.0
 # License:     Apache-2.0 — https://opensource.org/license/Apache-2.0
 # ──────────────────────────────────────────────────────────────────────
-"""Mock Data Publisher that answers ``detector.sync-request`` (A12).
+"""Mock Data Publisher that answers ``detector.sync-request``.
 
 Holds three detectors' current measurement and, for each ``SyncRequest``,
 sends the matching ones as a sync batch to the request's ``reply-to`` and
@@ -15,7 +15,7 @@ closes it with a ``SyncComplete`` to the same node: exactly the behaviour
 *State Synchronization* specifies. The batch is built with
 ``envelope.data_headers``, so it cannot carry a non-conformant envelope.
 
-``SYNC_DEFECT`` makes it break one rule, so that ``a12_sync.py`` can prove its
+``SYNC_DEFECT`` makes it break one rule, so that ``requested_sync.py`` can prove its
 checks fire on each (a clean run against a defective responder is a failure):
 
     broadcast        batch goes to the data channel, not the reply node

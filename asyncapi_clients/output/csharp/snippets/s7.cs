@@ -3,7 +3,7 @@
  * Origin:      Generated from asyncapi.yaml by asyncapi_clients/generator/generate.py
  * Changes:     Do not hand-edit; re-run `make asyncapi-clients` to regenerate
  * Author:      Christopher Kettell, TRL Software
- * Date:        2026-11-19
+ * Date:        2026-12-10
  * Generator:   asyncapi_clients/generator v0.1.0
  * License:     Apache-2.0  (https://opensource.org/license/Apache-2.0)
  */
@@ -95,7 +95,7 @@ public class S7
         {
             // Round-robin poll all five receivers; in production you
             // would tune this differently (drain each stream, or wait
-            // for a sync-batch completion per A5). This getting-started
+            // for a sync-batch completion). This getting-started
             // snippet just exits as soon as every channel has produced
             // at least one message.
             while (seenFirstOn.Count < Channels.Length && DateTime.UtcNow < deadline)

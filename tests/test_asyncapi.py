@@ -12,7 +12,7 @@
 # ──────────────────────────────────────────────────────────────────────
 """Tests for AsyncAPI document generation.
 
-Validates the generated asyncapi.yaml against design decisions A1-A8.
+Validates the generated asyncapi.yaml against the specification's AsyncAPI requirements.
 """
 
 import yaml
@@ -79,7 +79,7 @@ def test_content_type_multi_word():
 def test_channel_count():
     """Every non-library, non-reply FileSpec produces a channel.
 
-    Replies are addressed to the requester's reply node (A11/A12), so they
+    Replies are addressed to the requester's reply node (reply addressing), so they
     deliberately have no channel — one would describe an address that does
     not exist at runtime.
     """
@@ -100,7 +100,7 @@ def test_library_schemas_excluded():
 
 
 def test_all_channels_dot_separated():
-    """Every channel name uses dot-separated hierarchical naming (A8)."""
+    """Every channel name uses dot-separated hierarchical naming."""
     channels = generate_channels()
     for name in channels:
         assert "." in name, f"Channel {name} is not dot-separated"
@@ -195,7 +195,7 @@ def test_wildcard_pattern_detector():
     channels = generate_channels()
     detector_channels = [n for n in channels if n.startswith("detector.")]
     # def, config, meas, cmd, fault, type, history, sync-request.
-    # cmd-resp and sync-complete are replies and have no channel (A11/A12).
+    # cmd-resp and sync-complete are replies and have no channel (reply addressing).
     assert len(detector_channels) == 8
 
 
@@ -215,7 +215,7 @@ def test_no_reply_channels():
 
 def test_request_channels_carry_the_reply_binding():
     """Each request channel describes its reply in the x- extension, since
-    AsyncAPI 2.6 has no request/reply primitive (A11/A12)."""
+    AsyncAPI 2.6 has no request/reply primitive (reply addressing)."""
     channels = generate_channels()
     cmd = channels["detector.command"]["x-amqp1-request-reply"]
     assert cmd["fanout"] is False

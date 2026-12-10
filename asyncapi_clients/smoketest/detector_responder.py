@@ -13,8 +13,8 @@ License:     Apache-2.0  (https://opensource.org/license/Apache-2.0)
 Lets the S3 snippet exercise its full request/response round-trip
 without a real detector in the loop. For each command received, emits a
 sequence of synthetic command_response frames addressed to the request's
-reply-to node (A11), all sharing the request's correlation-id. Responses are
-never broadcast on a channel and filtered by originator (A4, replaced).
+reply-to node (reply addressing), all sharing the request's correlation-id. Responses are
+never broadcast on a channel and filtered by originator (the replaced broadcast-and-filter design).
 
 Configuration (env):
     TOPAS_RESPONDER_PROGRESSION  Comma-separated CommandResponseStatus
@@ -88,7 +88,7 @@ class DetectorResponder(MessagingHandler):
         event.container.create_receiver(conn, COMMAND_CHANNEL)
         # Anonymous sender (target=None): the destination travels on each
         # message's `to` property, so one link answers every requester's
-        # reply node without a sender per requester (A11.4). This is the
+        # reply node without a sender per requester (anonymous-sender routing). This is the
         # preferred mechanism where the peer offers ANONYMOUS-RELAY.
         self.sender = event.container.create_sender(conn, None)
         # Readiness handshake — the harness waits for this rather than
@@ -115,30 +115,30 @@ class DetectorResponder(MessagingHandler):
             event.connection.close()
             return
         originator = (msg.properties or {}).get("x-originator", "unknown")
-        # A11: the response goes to the address the requester supplied, and
+        # Reply addressing: the response goes to the address the requester supplied, and
         # correlation-id mirrors the request's message-id.
         #
         # The shared-channel fallback that used to live here is gone.
         # It existed to serve snippets not yet converted, and every language
-        # the harness executes now speaks A11. Keeping it would mean a
+        # the harness executes now speaks reply addressing. Keeping it would mean a
         # requester that forgot `reply-to` still received an answer, which
         # would let a regression back into fan-out addressing pass unnoticed
-        # — the precise thing A11 replaced.
+        # — the precise thing reply addressing replaced.
         reply_to = msg.reply_to
         if not reply_to:
             print(
-                "[responder] FATAL: command carried no reply-to; under A11 "
+                "[responder] FATAL: command carried no reply-to; under reply addressing "
                 "there is nowhere to address the response",
                 file=sys.stderr, flush=True,
             )
             event.connection.close()
             return
-        # correlation-id mirrors the request's message-id, which A11 requires
+        # correlation-id mirrors the request's message-id, which reply addressing requires
         # and which the conformance suite asserts as typed equality.
         correlation_id = msg.id
         detector_id = command.get("detectorId") if isinstance(command, dict) else None
         command_id = command.get("commandId") if isinstance(command, dict) else None
-        # A11 requires the application correlation identifier to be carried
+        # Reply addressing requires the application correlation identifier to be carried
         # from request to response unchanged, at the top level rather than
         # buried in an echo.
         command_correlation_id = (
@@ -158,7 +158,7 @@ class DetectorResponder(MessagingHandler):
                 body=json.dumps(frame),
                 correlation_id=correlation_id,
                 properties={
-                    # Audit only under A11 — not how the response is routed.
+                    # Audit only under reply addressing — not how the response is routed.
                     "x-originator": originator,
                 },
             )

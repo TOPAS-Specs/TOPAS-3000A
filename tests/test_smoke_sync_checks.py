@@ -3,12 +3,12 @@
 # Author:      Christopher Kettell, TRL Software
 # Date:        2026-10-05
 # Version:     1.0
-# Description: The requested-sync checks (smoketest/a12_sync.py) on synthetic
+# Description: The requested-sync checks (smoketest/requested_sync.py) on synthetic
 #              exchanges, with no broker: a conformant exchange passes and
 #              each way of breaking the specification is reported.
 # License:     Apache-2.0 — https://opensource.org/license/Apache-2.0
 # ──────────────────────────────────────────────────────────────────────
-"""Tests for the A12 requested-sync checker."""
+"""Tests for the requested-sync checker."""
 
 import copy
 import sys
@@ -20,7 +20,7 @@ import pytest
 SMOKE = Path(__file__).resolve().parent.parent / "asyncapi_clients" / "smoketest"
 sys.path.insert(0, str(SMOKE))
 
-from a12_sync import ALL, check  # noqa: E402
+from requested_sync import ALL, check  # noqa: E402
 from envelope import data_headers  # noqa: E402
 
 CID = 4242

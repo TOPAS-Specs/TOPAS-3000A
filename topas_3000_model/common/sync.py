@@ -5,7 +5,7 @@
 #             request.
 # Changes:    Request half of the sync protocol. The publish half already
 #             exists in the AsyncAPI envelope (x-message-mode, x-sync-id,
-#             x-sync-sequence, x-sync-total per A3/A5) and is exercised by
+#             x-sync-sequence, x-sync-total) and is exercised by
 #             smoketest scenario S4; only the request was missing.
 #             2026-10-03: SyncRequest filter lists reject duplicates; a rejected
 #             SyncComplete must have object_count 0 and no sync_id; correlation
@@ -24,15 +24,15 @@ cannot reach a complete view by waiting for deltas. It sends a
 ``SyncRequest`` on the domain's ``sync-request`` channel, supplying an
 AMQP ``reply-to``; the Data Publisher answers with an ordinary sync batch
 addressed to that ``reply-to`` node, so it reaches the requester alone and
-does not change what any other subscriber receives (A11, which replaced the
+does not change what any other subscriber receives (reply addressing, which replaced the
 earlier behaviour of publishing the batch on the normal data channels).
 
 The batch is not a new message type. Each message is the same payload
 schema a delta uses, carrying ``x-message-mode: sync`` plus the
-``x-sync-id`` / ``x-sync-sequence`` / ``x-sync-total`` triple from A5, so a
+``x-sync-id`` / ``x-sync-sequence`` / ``x-sync-total`` triple, so a
 consumer knows the batch is complete when sequence equals total.
 ``x-sync-request-id`` echoes ``syncCorrelationId`` so the requester can tie
-the batch to its request, and a ``SyncComplete`` closes it (A12).
+the batch to its request, and a ``SyncComplete`` closes it.
 """
 
 from enum import Enum
@@ -151,7 +151,7 @@ class SyncRequest(UTMCBaseModel):
 
 
 class SyncStatus(str, Enum):
-    """Outcome of a sync request (A12)."""
+    """Outcome of a sync request."""
 
     SUCCESS = "success"
     #: The request was understood but the publisher declined it — typically
@@ -163,9 +163,9 @@ class SyncStatus(str, Enum):
 
 
 class SyncComplete(UTMCBaseModel):
-    """Terminal message ending a sync batch (A12).
+    """Terminal message ending a sync batch.
 
-    A5's ``x-sync-sequence``/``x-sync-total`` pair tells a subscriber when a
+    The ``x-sync-sequence``/``x-sync-total`` pair tells a subscriber when a
     batch is complete, but only once at least one message exists to carry
     them. A filtered sync that matches nothing — "every active fault", when
     there are none — would otherwise be indistinguishable from a request
