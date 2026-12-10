@@ -1,5 +1,5 @@
 # ──────────────────────────────────────────────────────────────────────
-# File:        smoketest/a12_sync.py
+# File:        smoketest/requested_sync.py
 # Origin:      Hand-written for asyncapi-clients conformance testing
 #
 # Author:      Christopher Kettell, TRL Software
@@ -7,7 +7,7 @@
 # Version:     1.0
 # License:     Apache-2.0 — https://opensource.org/license/Apache-2.0
 # ──────────────────────────────────────────────────────────────────────
-"""A12 conformance: a requested sync is addressed, ordered and closed.
+"""Requested sync conformance: a requested sync is addressed, ordered and closed.
 
 *State Synchronization* makes ``sync-request`` a MUST and states how the
 exchange behaves. Until now only the model classes were tested; no broker
@@ -33,7 +33,7 @@ Then, for each of ten ways the responder can break a rule, it requires the
 checks above to fail: a defective responder that passes is a failure of this
 gate.
 
-    uv run python asyncapi_clients/smoketest/a12_sync.py
+    uv run python asyncapi_clients/smoketest/requested_sync.py
 
 Needs a broker at ``TOPAS_AMQP_URL``. Exit 0 only if every scenario passes and
 every defect is caught. The reply-to authorisation MUST (the responder must
@@ -213,7 +213,7 @@ def report(name: str, problems: list[str]) -> bool:
 
 
 def main() -> int:
-    print(f"[a12] broker = {os.environ.get('TOPAS_AMQP_URL', 'amqp://localhost:5672')}")
+    print(f"[requested-sync] broker = {os.environ.get('TOPAS_AMQP_URL', 'amqp://localhost:5672')}")
     tap = TapRun()
     ok = True
     try:
@@ -260,7 +260,7 @@ def main() -> int:
     finally:
         tap.stop()
 
-    print("\nA12 SYNC CONFORMANCE:", "PASS" if ok else "FAIL")
+    print("\nREQUESTED SYNC CONFORMANCE:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
 

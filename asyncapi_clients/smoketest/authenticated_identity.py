@@ -1,5 +1,5 @@
 # ──────────────────────────────────────────────────────────────────────
-# File:        smoketest/a11_authenticated.py
+# File:        smoketest/authenticated_identity.py
 # Origin:      Hand-written for asyncapi-clients conformance testing
 #
 # Author:      Christopher Kettell, TRL Software
@@ -280,7 +280,7 @@ def main() -> int:
     for name, ok in results.items():
         print(f"  {'PASS' if ok else 'FAIL'}  {name}")
     ok = all(results.values())
-    print(f"\nA11 AUTHENTICATED IDENTITY: {'PASS' if ok else 'FAIL'}")
+    print(f"\nAUTHENTICATED IDENTITY: {'PASS' if ok else 'FAIL'}")
     return 0 if ok else 1
 
 

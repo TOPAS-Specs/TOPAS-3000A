@@ -108,7 +108,7 @@ class NetworkTopologyConsumer(MessagingHandler):
         self.seen_first_on.add(channel)
         # Disconnect once we've heard from all five streams; in
         # production a consumer would tune this differently (drain
-        # each stream, or wait for a sync-batch completion per A5).
+        # each stream, or wait for a sync-batch completion).
         if self.seen_first_on == set(CHANNELS):
             print(
                 "[topology] "

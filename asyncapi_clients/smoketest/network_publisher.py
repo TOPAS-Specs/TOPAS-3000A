@@ -84,7 +84,7 @@ class NetworkPub(MessagingHandler):
             channel = self.channels[self.sent]
             obj = self.objects[channel]
             # One sync batch across the domain's categories: a single x-sync-id and
-            # a 1..N position on every message (A5), so the batch is identifiable.
+            # a 1..N position on every message, so the batch is identifiable.
             msg = Message(
                 body=obj.model_dump_json(),
                 properties=data_headers(

@@ -12,9 +12,9 @@ client and `nlohmann/json` for JSON parsing.
   `nlohmann::json` access for `j.get<MyStruct>()` into the generated
   struct.
 - `snippets/s1.cpp` — subscribe to `detector.measurement` and print messages.
-- `snippets/s2.cpp` — subscribe to `*.fault` (all faults across all domains; A8).
-- `snippets/s3.cpp` — publish a detector reset command and await the correlated response (A4 + A6).
-- `snippets/s4.cpp` — distinguish sync vs delta messages and detect sync-batch completion (A3 + A5).
+- `snippets/s2.cpp` — subscribe to `*.fault` (all faults across all domains).
+- `snippets/s3.cpp` — publish a detector reset command and await the correlated response.
+- `snippets/s4.cpp` — distinguish sync vs delta messages and detect sync-batch completion.
 - `snippets/s5.cpp` — subscribe to `traffic-signal.measurement` (DATEX-II 2017 profile).
 - `snippets/s6.cpp` — subscribe to `transport-link.measurement` and dispatch on the SCOOT/GPS/ANPR `kind` discriminator (F6).
 - `snippets/s7.cpp` — consume the static network topology across `network.{node,link,zone,path,turn}` and build an in-memory `std::map`.
@@ -85,7 +85,7 @@ export TOPAS_AMQP_URL=amqps://localhost:5671
 | --- | --- | --- |
 | `TOPAS_AMQP_URL` | `amqps://localhost:5671` | all snippets |
 | `TOPAS_MAX_MESSAGES` | `5` (S4 uses `20`) | S1, S2, S4, S5, S6 |
-| `TOPAS_ORIGINATOR` | `asyncapi-clients-s3-demo` | S3 (sets `x-originator` per A4) |
+| `TOPAS_ORIGINATOR` | `asyncapi-clients-s3-demo` | S3 (sets `x-originator`) |
 
 The names match the Python, Java, and C# snippets' env vars so the
 docs stay consistent across languages.

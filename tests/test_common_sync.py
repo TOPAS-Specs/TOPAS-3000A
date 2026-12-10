@@ -163,7 +163,7 @@ def test_library_domains_have_no_sync_request():
         assert not list((ROOT / "Schemas" / domain).glob("*sync_request*"))
 
 
-# ── SyncComplete (A12) ──
+# ── SyncComplete ──
 
 
 def test_empty_result_is_expressible():

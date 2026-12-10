@@ -14,7 +14,7 @@ Creates a dynamic reply node, publishes a ``SyncRequest`` on
 frame that arrives there. It stops a moment after the ``SyncComplete`` (so a
 frame sent *after* the end of the batch is still seen), or on timeout. It
 judges nothing: it prints one ``[sync-requester-result] {json}`` line and
-``a12_sync.py`` decides whether the exchange was conformant.
+``requested_sync.py`` decides whether the exchange was conformant.
 
 Environment: ``SYNC_OBJECT_IDS`` (comma separated filter), ``SYNC_CATEGORIES``
 (comma separated), ``SYNC_TIMEOUT`` seconds (default 10), ``SYNC_LABEL``.

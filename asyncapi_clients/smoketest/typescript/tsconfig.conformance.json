@@ -1,5 +1,5 @@
 {
-  // tsconfig.conformance.json — hand-written A11 conformance code.
+  // tsconfig.conformance.json — hand-written reply-addressing conformance code.
   //
   // The main tsconfig pins rootDir to the generated tree so snippets emit
   // to dist/snippets/*.js, which run_all.py depends on. Hand-written

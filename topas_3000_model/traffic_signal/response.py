@@ -15,7 +15,7 @@
 """Traffic signal command response.
 
 The reply to a `traffic-signal.command` request. It has a schema and a message but no channel: it is sent
-to the request's `reply-to` address (A11). Correlated to the original command by
+to the request's `reply-to` address (reply addressing). Correlated to the original command by
 `commandCorrelationId`, self-describing via `trafficSignalId`.
 """
 

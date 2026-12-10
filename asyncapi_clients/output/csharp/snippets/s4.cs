@@ -3,7 +3,7 @@
  * Origin:      Generated from asyncapi.yaml by asyncapi_clients/generator/generate.py
  * Changes:     Do not hand-edit; re-run `make asyncapi-clients` to regenerate
  * Author:      Christopher Kettell, TRL Software
- * Date:        2026-11-19
+ * Date:        2026-12-10
  * Generator:   asyncapi_clients/generator v0.1.0
  * License:     Apache-2.0  (https://opensource.org/license/Apache-2.0)
  */
@@ -21,9 +21,9 @@ using Amqp.Types;
 /// Scenario S4 — Distinguish sync vs delta messages and reassemble a sync batch.
 ///
 /// Demonstrates: reading the x-message-mode AMQP application
-/// property (A3) to tell snapshot data from change events; using the
+/// property to tell snapshot data from change events; using the
 /// x-sync-id / x-sync-sequence /
-/// x-sync-total triple (A5) to detect when a sync batch is
+/// x-sync-total triple to detect when a sync batch is
 /// complete.
 ///
 /// Sync progress is tracked in a

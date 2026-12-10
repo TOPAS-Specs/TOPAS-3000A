@@ -8,7 +8,7 @@ using Amqp.Framing;
 using Amqp.Types;
 
 /// <summary>
-/// Scenario S3 — Publish a command, await its response (A11).
+/// Scenario S3 — Publish a command, await its response (reply addressing).
 ///
 /// Demonstrates AMQP 1.0 request/reply addressing. The requester creates a
 /// <b>dynamic reply node</b>, waits for the broker to assign its address,
@@ -39,7 +39,7 @@ public class S3
     {
         string url = Environment.GetEnvironmentVariable("TOPAS_AMQP_URL")
             ?? "{{ server_uri }}".Replace("{host}", "localhost").Replace("{port}", "5671");
-        // Audit/tracing only under A11 — not how the response is routed.
+        // Audit/tracing only under reply addressing — not how the response is routed.
         string originator = Environment.GetEnvironmentVariable("TOPAS_ORIGINATOR")
             ?? "asyncapi-clients-s3-demo";
         int commandCorrelationId = int.Parse(
@@ -122,7 +122,7 @@ public class S3
             // Machine-readable request identity, so the conformance harness can
             // aim defective responses at this node and prove the checks below
             // can actually fail.
-            Console.WriteLine($"[a11-request] node={replyAddress} messageId={messageId}");
+            Console.WriteLine($"[reply-request] node={replyAddress} messageId={messageId}");
 
             DateTime deadline = DateTime.UtcNow.AddSeconds(30);
             while (DateTime.UtcNow < deadline)
@@ -151,7 +151,7 @@ public class S3
                 // response bearing someone else's correlation-id was
                 // mis-delivered if addressed elsewhere, but merely
                 // mis-correlated if addressed here. There is no "ignore what
-                // isn't mine" branch — that is the A4 behaviour A11 replaced.
+                // isn't mine" branch — that is the old broadcast-and-filter behaviour that reply addressing replaced.
                 if (replyCorrelationId == null)
                 {
                     missingCorr++;
@@ -177,7 +177,7 @@ public class S3
                     continue;
                 }
 
-                // (6b) `to` — unconditional. A11 requires the response to be
+                // (6b) `to` — unconditional. Reply addressing requires the response to be
                 // addressed, and it survives delivery to a dynamic node.
                 if (string.IsNullOrEmpty(to))
                 {
@@ -231,7 +231,7 @@ public class S3
             }
 
             Console.WriteLine(
-                $"[a11] node={replyAddress} expected={expectedResponses} received={received} "
+                $"[reply] node={replyAddress} expected={expectedResponses} received={received} "
                 + $"foreign={foreign} missingTo={missingTo} missingCorr={missingCorr} "
                 + $"wrongCorr={wrongCorr} missingApp={missingApp} wrongApp={wrongApp}");
         }

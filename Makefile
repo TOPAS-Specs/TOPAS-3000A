@@ -3,7 +3,7 @@ UV := uv run
 SMOKE_COMPOSE := asyncapi_clients/smoketest/docker-compose.yml
 SMOKE_BROKER  := topas-smoketest-artemis
 
-.PHONY: sync schemas scope asyncapi asyncapi-clients diagrams validate test smoketest a11 a11-matrix a11-idempotency a11-auth a12-sync a13-request-status envelope tls clean all
+.PHONY: sync schemas scope asyncapi asyncapi-clients diagrams validate test smoketest reply-isolation reply-matrix command-idempotency authenticated-identity requested-sync request-status envelope tls clean all
 
 sync:
 	uv sync
@@ -60,40 +60,40 @@ smoketest:
 		docker compose -f $(SMOKE_COMPOSE) down; \
 		exit $$status
 
-A11_LANG ?= python
+REPLY_LANG ?= python
 
 # Every requester against every responder. Needs all five toolchains
 # built first (make smoketest does that), and takes a few minutes.
-# A11.2 idempotency: execute once, answer every attempt.
-# A11 authenticated identity: what the authentication boundary provides.
+# Command idempotency: execute once, answer every attempt.
+# Authenticated identity: what the authentication boundary provides.
 # Uses its own broker (port 5674) with security genuinely enabled.
-a11-auth:
-	@command -v docker >/dev/null 2>&1 || { echo "[a11] Docker not found"; exit 1; }
+authenticated-identity:
+	@command -v docker >/dev/null 2>&1 || { echo "[reply] Docker not found"; exit 1; }
 	@docker compose -f asyncapi_clients/smoketest/docker-compose.auth.yml up -d
 	@until docker inspect --format='{{.State.Health.Status}}' topas-smoketest-artemis-auth 2>/dev/null | grep -q healthy; do sleep 2; done
-	@PYTHONPATH=. $(UV) python asyncapi_clients/smoketest/a11_authenticated.py; \
+	@PYTHONPATH=. $(UV) python asyncapi_clients/smoketest/authenticated_identity.py; \
 		status=$$?; \
 		docker compose -f asyncapi_clients/smoketest/docker-compose.auth.yml down; \
 		exit $$status
 
-# A12: a requested sync is addressed, ordered and closed.
-a12-sync:
-	@command -v docker >/dev/null 2>&1 || { echo "[a12] Docker not found — needed for the Artemis broker"; exit 1; }
+# Requested sync: a requested sync is addressed, ordered and closed.
+requested-sync:
+	@command -v docker >/dev/null 2>&1 || { echo "[requested-sync] Docker not found — needed for the Artemis broker"; exit 1; }
 	@docker compose -f $(SMOKE_COMPOSE) up -d
 	@until docker inspect --format='{{.State.Health.Status}}' $(SMOKE_BROKER) 2>/dev/null | grep -q healthy; do sleep 2; done
 	@PYTHONPATH=. TOPAS_AMQP_URL=amqp://localhost:5672 \
-		$(UV) python asyncapi_clients/smoketest/a12_sync.py; \
+		$(UV) python asyncapi_clients/smoketest/requested_sync.py; \
 		status=$$?; \
 		docker compose -f $(SMOKE_COMPOSE) down; \
 		exit $$status
 
 # requestStatus is acknowledged, then answered by a delta update.
-a13-request-status:
-	@command -v docker >/dev/null 2>&1 || { echo "[a13] Docker not found — needed for the Artemis broker"; exit 1; }
+request-status:
+	@command -v docker >/dev/null 2>&1 || { echo "[request-status] Docker not found — needed for the Artemis broker"; exit 1; }
 	@docker compose -f $(SMOKE_COMPOSE) up -d
 	@until docker inspect --format='{{.State.Health.Status}}' $(SMOKE_BROKER) 2>/dev/null | grep -q healthy; do sleep 2; done
 	@PYTHONPATH=. TOPAS_AMQP_URL=amqp://localhost:5672 \
-		$(UV) python asyncapi_clients/smoketest/a13_request_status.py; \
+		$(UV) python asyncapi_clients/smoketest/request_status.py; \
 		status=$$?; \
 		docker compose -f $(SMOKE_COMPOSE) down; \
 		exit $$status
@@ -121,39 +121,39 @@ tls:
 		docker compose -f asyncapi_clients/smoketest/docker-compose.tls.yml down; \
 		exit $$status
 
-a11-idempotency:
-	@command -v docker >/dev/null 2>&1 || { echo "[a11] Docker not found — needed for the Artemis broker"; exit 1; }
-	@echo "[a11] starting broker..."
+command-idempotency:
+	@command -v docker >/dev/null 2>&1 || { echo "[reply] Docker not found — needed for the Artemis broker"; exit 1; }
+	@echo "[reply] starting broker..."
 	@docker compose -f $(SMOKE_COMPOSE) up -d
 	@until docker inspect --format='{{.State.Health.Status}}' $(SMOKE_BROKER) 2>/dev/null | grep -q healthy; do sleep 2; done
 	@PYTHONPATH=. TOPAS_AMQP_URL=amqp://localhost:5672 \
-		$(UV) python asyncapi_clients/smoketest/a11_idempotency.py; \
+		$(UV) python asyncapi_clients/smoketest/command_idempotency.py; \
 		status=$$?; \
-		echo "[a11] tearing down broker..."; \
+		echo "[reply] tearing down broker..."; \
 		docker compose -f $(SMOKE_COMPOSE) down; \
 		exit $$status
 
-a11-matrix:
-	@command -v docker >/dev/null 2>&1 || { echo "[a11] Docker not found — needed for the Artemis broker"; exit 1; }
-	@echo "[a11] starting broker..."
+reply-matrix:
+	@command -v docker >/dev/null 2>&1 || { echo "[reply] Docker not found — needed for the Artemis broker"; exit 1; }
+	@echo "[reply] starting broker..."
 	@docker compose -f $(SMOKE_COMPOSE) up -d
 	@until docker inspect --format='{{.State.Health.Status}}' $(SMOKE_BROKER) 2>/dev/null | grep -q healthy; do sleep 2; done
 	@PYTHONPATH=. TOPAS_AMQP_URL=amqp://localhost:5672 \
-		$(UV) python asyncapi_clients/smoketest/a11_matrix.py; \
+		$(UV) python asyncapi_clients/smoketest/reply_matrix.py; \
 		status=$$?; \
-		echo "[a11] tearing down broker..."; \
+		echo "[reply] tearing down broker..."; \
 		docker compose -f $(SMOKE_COMPOSE) down; \
 		exit $$status
 
-a11:
-	@command -v docker >/dev/null 2>&1 || { echo "[a11] Docker not found — needed for the Artemis broker"; exit 1; }
-	@echo "[a11] starting broker..."
+reply-isolation:
+	@command -v docker >/dev/null 2>&1 || { echo "[reply] Docker not found — needed for the Artemis broker"; exit 1; }
+	@echo "[reply] starting broker..."
 	@docker compose -f $(SMOKE_COMPOSE) up -d
 	@until docker inspect --format='{{.State.Health.Status}}' $(SMOKE_BROKER) 2>/dev/null | grep -q healthy; do sleep 2; done
 	@PYTHONPATH=. TOPAS_AMQP_URL=amqp://localhost:5672 \
-		$(UV) python asyncapi_clients/smoketest/a11_isolation.py --lang $(A11_LANG); \
+		$(UV) python asyncapi_clients/smoketest/reply_isolation.py --lang $(REPLY_LANG); \
 		status=$$?; \
-		echo "[a11] tearing down broker..."; \
+		echo "[reply] tearing down broker..."; \
 		docker compose -f $(SMOKE_COMPOSE) down; \
 		exit $$status
 

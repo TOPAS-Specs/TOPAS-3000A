@@ -9,7 +9,7 @@
 # ──────────────────────────────────────────────────────────────────────
 """Where a command's authenticated principal comes from.
 
-A11.2 keys idempotency on the **authenticated principal** together with
+Command idempotency is keyed on the **authenticated principal** together with
 `commandCorrelationId`, and says specifically that `x-originator` must
 not be used: it is self-asserted application data and cannot bound
 anything. That makes "who is the principal" a security boundary rather
@@ -45,7 +45,7 @@ from typing import Protocol
 class PrincipalUnavailable(Exception):
     """No authenticated principal could be established for a command.
 
-    Never fall back to something self-asserted. A11.2's idempotency
+    Never fall back to something self-asserted. Command idempotency's
     guarantee is only as good as the identity it is keyed on, so a command
     whose principal cannot be established must be refused.
     """
@@ -84,7 +84,7 @@ class BrokerValidatedUserProvider:
     kept because the shape is right and other brokers, other protocol
     hops (Artemis converts to core for a core consumer, which is where
     `_AMQ_VALIDATED_USER` and `JMSXUserID` appear) and mTLS-terminating
-    deployments do supply one. `a11_authenticated.py` asserts the current
+    deployments do supply one. `authenticated_identity.py` asserts the current
     behaviour, so if it ever changes the suite goes red and this decision
     gets re-read.
     """

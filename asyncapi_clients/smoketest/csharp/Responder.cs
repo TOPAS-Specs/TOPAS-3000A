@@ -5,7 +5,7 @@
  * Date:        2026-08-28
  * License:     Apache-2.0  (https://opensource.org/license/Apache-2.0)
  *
- * A11 command responder — C# half of the cross-language matrix.
+ * reply-addressing command responder — C# half of the cross-language matrix.
  *
  * The mirror image of S3: consume detector.command, read the requester's
  * reply-to, and answer *that node* with correlation-id mirroring the
@@ -14,7 +14,7 @@
  *
  * The sender uses an anonymous terminus — a Target with no Address — so
  * one link answers every reply node, with each message's `To` routing it
- * (A11.4).
+ * (anonymous-sender routing).
  *
  * Configuration mirrors detector_responder.py so the harness can drive any
  * language's responder without knowing which it is.
@@ -57,7 +57,7 @@ public class Responder
         var receiver = new ReceiverLink(session, "responder-commands", source, null);
 
         // Anonymous terminus: a Target with no Address. Each message's `To`
-        // routes it, so one link serves every reply node (A11.4).
+        // routes it, so one link serves every reply node (anonymous-sender routing).
         var sender = new SenderLink(session, "responder-replies", new Target(), null);
 
         // Readiness handshake, identical across languages.
@@ -79,14 +79,14 @@ public class Responder
                 string replyTo = command.Properties?.ReplyTo;
                 if (string.IsNullOrEmpty(replyTo))
                 {
-                    // Under A11 there is nowhere to address the response.
+                    // Under reply addressing there is nowhere to address the response.
                     // Loud, and does not answer.
                     Console.Error.WriteLine("[responder] FATAL: command carried no reply-to; "
-                        + "under A11 there is nowhere to address the response");
+                        + "under reply addressing there is nowhere to address the response");
                     receiver.Accept(command);
                     break;
                 }
-                // A11: correlation-id mirrors the request's message-id. Kept
+                // Reply addressing: correlation-id mirrors the request's message-id. Kept
                 // as the AMQP value rather than a string rendering, so a
                 // non-string identifier survives the round trip.
                 // GetMessageId(), not the MessageId property: AMQPNetLite

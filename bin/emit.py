@@ -179,7 +179,7 @@ class FileSpec:
     library_types: list[type] = field(default_factory=list)  # extra classes to include for library files
     canonical_name: str | None = None  # explicit $def key for the canonical type (required when canonical is an Annotated alias)
     domain: str | None = None  # auto-derived from canonical.__module__ if None
-    # ── Request/reply pairing (A11/A12) ───────────────────────────────
+    # ── Request/reply pairing (reply addressing) ───────────────────────────────
     # Replies are addressed to the requester's reply-to node, not published
     # to a channel of their own. A reply_only spec still emits a schema and
     # a components/messages entry, but no channel — a channel would describe
@@ -582,7 +582,7 @@ FILE_SPECS.extend(
     for domain, label in SYNC_REQUEST_DOMAINS
 )
 
-# The terminal message of a sync batch (A12). Addressed to the requester's
+# The terminal message of a sync batch. Addressed to the requester's
 # reply node like any other reply, so it emits a schema and a components
 # message but no channel of its own.
 FILE_SPECS.extend(

@@ -1,5 +1,5 @@
 # ──────────────────────────────────────────────────────────────────────
-# File:        smoketest/a13_request_status.py
+# File:        smoketest/request_status.py
 # Origin:      Hand-written for asyncapi-clients conformance testing
 #
 # Author:      Christopher Kettell, TRL Software
@@ -26,7 +26,7 @@ Runs the exchange against ``status_responder.py`` and asserts the rules in
 Then, for each of nine ways the responder can break a rule, it requires the
 checks to fail: a defective responder that passes is a failure of this gate.
 
-    uv run python asyncapi_clients/smoketest/a13_request_status.py
+    uv run python asyncapi_clients/smoketest/request_status.py
 
 Needs a broker at ``TOPAS_AMQP_URL``.
 """
@@ -162,7 +162,7 @@ def report(name: str, problems: list[str]) -> bool:
 
 
 def main() -> int:
-    print(f"[a13] broker = {os.environ.get('TOPAS_AMQP_URL', 'amqp://localhost:5672')}")
+    print(f"[request-status] broker = {os.environ.get('TOPAS_AMQP_URL', 'amqp://localhost:5672')}")
     ok = True
     print("\n=== requestStatus behaves as specified ===")
     ok &= report("supported: success on the reply node, then one delta update", run_one())

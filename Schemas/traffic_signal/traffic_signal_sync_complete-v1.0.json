@@ -54,7 +54,7 @@
       "title": "UTMC Traffic signal Sync Complete"
     },
     "SyncStatus": {
-      "description": "Outcome of a sync request (A12).",
+      "description": "Outcome of a sync request.",
       "enum": [
         "success",
         "rejected",

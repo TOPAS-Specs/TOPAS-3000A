@@ -78,7 +78,7 @@ _ALL_PILOT_FILENAMES = {
     "traffic_signal_sync_request-v1.0.json",
     "transport_link_sync_request-v1.0.json",
     "transport_route_sync_request-v1.0.json",
-    # Sync completion — the reply that ends a sync batch (A12). Addressed
+    # Sync completion — the reply that ends a sync batch. Addressed
     # to the requester's reply node, so no channel of its own.
     "detector_sync_complete-v1.0.json",
     "network_sync_complete-v1.0.json",

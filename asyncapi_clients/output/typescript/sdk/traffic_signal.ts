@@ -3,7 +3,7 @@
  * Origin:      Generated from asyncapi.yaml by asyncapi_clients/generator/generate.py
  * Changes:     Do not hand-edit; re-run `make asyncapi-clients` to regenerate
  * Author:      Christopher Kettell, TRL Software
- * Date:        2026-11-19
+ * Date:        2026-12-10
  * Generator:   quicktype@23.0.171 + asyncapi_clients/generator v0.1.0
  * License:     Apache-2.0  (https://opensource.org/license/Apache-2.0)
  */
@@ -316,7 +316,7 @@ export interface SyncComplete {
 /**
  * Outcome of the sync.
  *
- * Outcome of a sync request (A12).
+ * Outcome of a sync request.
  */
 export enum SyncStatusEnum {
     Failed = "failed",
