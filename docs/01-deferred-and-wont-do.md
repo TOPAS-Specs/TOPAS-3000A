@@ -32,6 +32,15 @@ These are decided against, or are outside what this specification covers.
 | The 2010 traffic signal profile | Removed; traffic signals follow TS004.0064bis:2017 |
 | Go and C++ SDKs | Go was removed; C++ has code snippets only and no SDK. SDKs are provided for Python, Java, C#, TypeScript and Rust |
 
+## Outside Scope: Unaffected
+
+These are not part of this specification, and are not superseded or changed by it. They are listed so that nobody reads TOPAS 3000A as replacing them.
+
+| Item | Position |
+|------|----------|
+| UG405 (the SNMP-based roadside interface) | Not addressed by this specification and not superseded by it. UG405 continues unchanged. TOPAS 3000A covers the centre-to-centre interface only. |
+| Other existing legacy interfaces | Not addressed by this specification and not affected by it. They continue unchanged. |
+
 ---
 
 [← Overview](../README.md) · [Specification contents](../README.md#specification-contents) · [Roles and Architectural Qualities →](02-roles-and-qualities.md)

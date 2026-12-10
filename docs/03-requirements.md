@@ -96,7 +96,7 @@ require an identity the requester could not have chosen.
 |-----|-------------|
 | AC8 | Future changes remain backwards compatible and easily extensible |
 | AC8-1 | Support vendor-specific data model extensions |
-| AC8-2 | Aim to fully replace UTMC CORBA in the future |
+| AC8-2 | Aim to fully replace the UTMCv1 CORBA interface in the future |
 
 ### AC9 - Language Independence
 Avoid lock-in to specific programming languages.

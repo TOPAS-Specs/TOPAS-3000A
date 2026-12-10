@@ -2,11 +2,15 @@
 
 ## Overview
 
-TOPAS 3000A is the successor to the UTMC standards: a modern replacement for the legacy CORBA-based UTMC interface between applications and services and the Common Database. The standard aims to create an open, interoperable environment for intelligent traffic systems while addressing the limitations of the original UTMC standards introduced from 1997.
+TOPAS 3000A is the successor to the centre-to-centre interface of the UTMC family of specifications (UTMCv1): a modern replacement for its legacy CORBA-based interface between applications and services and the Common Database. The standard aims to create an open, interoperable environment for intelligent traffic systems while addressing the limitations of the original UTMCv1 interface.
+
+It does not address the SNMP-based roadside interface, UG405, which is outside its scope and unaffected by it, nor any of the other existing legacy interfaces.
 
 ### Heritage and naming
 
-TOPAS 3000A is the direct successor to UTMC (Urban Traffic Management and Control), the family of UK open standards first published from 1997 and maintained by the UTMC group. UTMC established the principles this specification continues: open interfaces between systems from different suppliers, a shared object model for traffic management data, and procurement that is not tied to a single vendor.
+UTMC (Urban Traffic Management and Control) is the family of UK open specifications first published from 1997, and the functional concept behind them: open interfaces between systems from different suppliers, a shared object model for traffic management data, and procurement that is not tied to a single vendor. The specifications are maintained by the UTMC group, which is the organisation, as distinct from the concept.
+
+TOPAS 3000A is the direct successor to one part of that family, the centre-to-centre interface (UTMCv1), and continues those principles. The other parts of the family, including the SNMP-based roadside interface UG405, are not covered by this specification and are not superseded by it.
 
 That heritage is deliberately retained:
 
@@ -14,7 +18,7 @@ That heritage is deliberately retained:
 - The **UTMC Common Database** remains a named consumer of this interface — one Data Subscriber among others, not the only one.
 - The specification continues to be published to the UTMC group and TOPAS for industry review (AC1).
 
-The change of name reflects a change of custodianship and transport, not a break with UTMC's purpose. TOPAS 3000A is the successor to UTMC and the only designation this specification uses.
+The change of name reflects a change of custodianship and transport, not a break with UTMC's purpose. TOPAS 3000A is the successor to the UTMCv1 centre-to-centre interface, and the only designation this specification uses for itself.
 
 ### Source of truth
 
@@ -58,7 +62,7 @@ This is enforced rather than asserted. CI clears the generated trees, regenerate
 
 ### Relationship to UTMCv1
 
-TOPAS 3000A uses the UTMCv1 data model (UTMC-TS004.006) as a base to work from, but it is **not backwards compatible** with the original CORBA-based UTMC protocol (referred to as UTMCv1 in this document).
+TOPAS 3000A uses the UTMCv1 data model (UTMC-TS004.006) as a base to work from, but it is **not backwards compatible** with the original CORBA-based UTMC centre-to-centre protocol (referred to as UTMCv1 in this document).
 
 **Source documents by domain.** UTMC-TS004.006 and its UML annex (UTMC-TS004.0061:2010) are the base for most domains. **Traffic signals are derived from UTMC-TS004.0064bis:2017 (*Objects — Traffic Signals*, Sep 17) instead**, which supersedes the 2010 traffic signal objects by direct reference. The 2010 traffic signal profile was carried alongside the 2017 one during review and has since been removed.
 
@@ -74,7 +78,7 @@ Key differences:
 
 ### Purpose
 
-Replace the outdated CORBA interface with a modern, secure, and scalable solution that:
+Replace the outdated CORBA centre-to-centre interface (UTMCv1) with a modern, secure, and scalable solution that:
 - Reduces integration costs for local authorities
 - Lowers the barrier to entry for new market participants
 - Enables real-time data sharing
@@ -92,7 +96,7 @@ Initial focus is on the interface between Data Publishers and Data Subscribers �
 - Strategy
 - Faults (a catalogue shared by the device domains)
 
-Anything not in this list is either deferred or will not be done; see [*Deferred and Won't Do*](docs/01-deferred-and-wont-do.md#deferred-and-wont-do).
+TOPAS 3000A covers the centre-to-centre interface only. Anything not in this list is deferred, will not be done, or is outside its scope (such as the SNMP-based roadside interface, UG405); see [*Deferred and Won't Do*](docs/01-deferred-and-wont-do.md#deferred-and-wont-do).
 
 In its current stages the object types are those held by UTC systems. The interface itself is not limited to them: additional object types SHOULD be requested as extensions to this specification rather than defined in a parallel standard, so that publishers and subscribers of other data continue to share one interface.
 
@@ -106,7 +110,7 @@ The specification is split into the documents below, in reading order. This page
 
 | Document | Covers |
 |---|---|
-| [Deferred and Won't Do](docs/01-deferred-and-wont-do.md) | What is not in scope today, and what will never be |
+| [Deferred and Won't Do](docs/01-deferred-and-wont-do.md) | What is not in scope today, what will never be, and what is unaffected |
 | [Roles and Architectural Qualities](docs/02-roles-and-qualities.md) | The parties in the interface and the qualities it is designed for |
 | [Requirements and Acceptance Criteria](docs/03-requirements.md) | How MUST and SHOULD are used, and acceptance criteria AC1 to AC11 |
 
