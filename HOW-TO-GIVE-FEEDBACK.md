@@ -59,7 +59,7 @@ You will get an email when someone replies. You can change this under your GitHu
 
 Please include, where you can:
 
-- **Which file** you are commenting on. For example: `README.md` (the specification), `PROCUREMENT-BUYERS-GUIDE.md`.
+- **Which file** you are commenting on. For example: `README.md` or a file under `docs/` (the specification), `PROCUREMENT-BUYERS-GUIDE.md`.
 - **Which section or clause.** For example: *"Section 4, Conformance Testing"* or *"Clause C1.6"*.
 - **What you think is wrong, missing or unclear.** One or two sentences is enough.
 - **What you would like instead**, if you have a view.
@@ -73,7 +73,7 @@ Raise one topic per issue. Several unrelated points in one issue are hard to tra
 
 Use this when you want to point at an exact place in a file.
 
-1. In the repository, click through to the file. The main documents (`README.md`, `PROCUREMENT-BUYERS-GUIDE.md`) are at the top level of the repository: click the file name.
+1. In the repository, click through to the file. The main documents (`README.md`, `PROCUREMENT-BUYERS-GUIDE.md`) are at the top level of the repository: click the file name. The detailed specification sections are in the `docs/` folder, linked from the contents table in `README.md`.
 2. The file displays as a formatted page. Click the **Code** button (or the `<>` icon) at the top of the file view to see the underlying text with **line numbers** down the left. (The label varies slightly between GitHub versions: look for a toggle between *Preview* and *Code*.)
 3. Click the **line number** of the line you want to comment on. A small `⋯` menu appears beside it.
 4. Choose **Reference in new issue**.

@@ -3,7 +3,7 @@
 **For:** local authority officers who specify, tender for and accept urban traffic control (UTC) and traffic management systems.
 **Covers:** specifying TOPAS 3000A compliant solutions for new UTC systems, and for the now superseded UTMC systems you may be replacing or keeping alive.
 **Terms:** unfamiliar words are defined in the [Key terms](#appendix-key-terms) appendix at the end.
-**Status:** This guide helps you write a requirement. It is not part of the specification, it is not legal or commercial advice, and where it differs from `README.md` (the specification) the specification prevails.
+**Status:** This guide helps you write a requirement. It is not part of the specification, it is not legal or commercial advice, and where it differs from the specification (`README.md` and the files under `docs/`) the specification prevails.
 
 ---
 
@@ -123,7 +123,7 @@ Work through this checklist with your technical and operational colleagues. Ever
 
 ## 5. Requirement wording you can use
 
-Each clause is written in the same MUST/SHOULD language as the specification (BCP 14), so a supplier's response can be checked against the source. Square brackets mark values you must fill in. The "Spec" line names the part of `README.md` (the specification) the clause comes from; quote it in the tender so the supplier cannot read a different standard into it.
+Each clause is written in the same MUST/SHOULD language as the specification (BCP 14), so a supplier's response can be checked against the source. Square brackets mark values you must fill in. The "Spec" line names the part of the specification (`README.md` and `docs/`) the clause comes from; quote it in the tender so the supplier cannot read a different standard into it.
 
 Use the clauses you need. Do not weaken a MUST to a SHOULD without understanding what you give up.
 
@@ -404,7 +404,7 @@ Do not score "TOPAS 3000A compatible" as a yes or no. Score the specific clauses
 
 ## 10. Where to look next
 
-- `README.md` in this repository is the specification. Each clause in Section 5 names the part it comes from.
+- `README.md` and the files under `docs/` in this repository are the specification. Each clause in Section 5 names the part it comes from.
 - `asyncapi.yaml` and `Schemas/` are the machine-readable definitions your supplier tests against.
 - `asyncapi_clients/smoketest/` holds the reference conformance suites, which show how each behaviour is tested (Section 7.2).
 - `JohnsQuestions.md` records open design questions, including those on command discovery and fault catalogue distribution, which affect what you can specify today.

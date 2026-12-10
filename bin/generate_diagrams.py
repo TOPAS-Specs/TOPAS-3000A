@@ -728,7 +728,7 @@ def emit_mermaid_domain(domain: str, models: list[SchemaModel]) -> str:
                 lines.append(f"    {central} {cardinality} {other} : \"{label} ({domain_id})\"")
 
         # Command -> Command Response (multi-response and the
-        # Response Streams rule in README.md: zero or more
+        # Response Streams rule in docs/07-command-messages.md: zero or more
         # status: pending frames followed by exactly one terminal frame, all
         # sharing the same commandCorrelationId — so cardinality is one-to-many).
         cmd = entity_by_cat.get("command")
