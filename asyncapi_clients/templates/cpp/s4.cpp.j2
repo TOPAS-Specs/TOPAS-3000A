@@ -17,9 +17,9 @@
  * Scenario S4 — Distinguish sync vs delta messages and reassemble a sync batch.
  *
  * Demonstrates: reading the {{ headers.message_mode }} AMQP application
- * property (A3) to tell snapshot data from change events; using the
+ * property to tell snapshot data from change events; using the
  * {{ headers.sync_id }} / {{ headers.sync_sequence }} /
- * {{ headers.sync_total }} triple (A5) to detect when a sync batch is
+ * {{ headers.sync_total }} triple to detect when a sync batch is
  * complete.
  *
  * Sync progress is tracked in a `std::map<std::string, std::set<int>>`

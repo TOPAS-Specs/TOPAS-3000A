@@ -3,14 +3,14 @@
 # Author:      Christopher Kettell, TRL Software
 # Date:        2026-08-29
 # Version:     1.0
-# Description: The A11.2 idempotency store and principal seam:
+# Description: The command idempotency store and principal seam:
 #              identity keying independent of field order, exclusion of
 #              transport properties, execute-once with retries registered as
 #              waiters, separation by principal, conflict detection on a
 #              reused key, disabled-store behaviour, and attempt counting.
 # License:     Apache-2.0 — https://opensource.org/license/Apache-2.0
 # ──────────────────────────────────────────────────────────────────────
-"""Tests for the A11.2 idempotency store and principal seam.
+"""Tests for the command idempotency store and principal seam.
 
 The conformance harness proves the behaviour against a live broker; these
 cover the units it is built from and run without one.

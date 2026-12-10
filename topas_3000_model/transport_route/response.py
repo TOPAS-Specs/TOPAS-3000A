@@ -10,7 +10,7 @@
 """Transport Route command response.
 
 The reply to a `transport-route.command` request. It has a schema and a message but no channel: it
-is sent to the request's `reply-to` address (A11).
+is sent to the request's `reply-to` address (reply addressing).
 """
 
 from typing import Any

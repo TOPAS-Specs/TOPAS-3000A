@@ -11,9 +11,9 @@ messages from Java, using the Apache Qpid JMS client.
   swap the `JsonNode` calls for `ObjectMapper.treeToValue(...)` into
   the generated record.
 - `snippets/S1.java` — subscribe to `{{ channels.detector_measurement }}` and print messages.
-- `snippets/S2.java` — subscribe to `{{ channels.wildcard_fault }}` (all faults across all domains; A8).
-- `snippets/S3.java` — publish a detector reset command and await the correlated response (A4 + A6).
-- `snippets/S4.java` — distinguish sync vs delta messages and detect sync-batch completion (A3 + A5).
+- `snippets/S2.java` — subscribe to `{{ channels.wildcard_fault }}` (all faults across all domains).
+- `snippets/S3.java` — publish a detector reset command and await the correlated response.
+- `snippets/S4.java` — distinguish sync vs delta messages and detect sync-batch completion.
 - `snippets/S5.java` — subscribe to `{{ channels.traffic_signal_measurement }}` (DATEX-II 2017 profile).
 - `snippets/S6.java` — subscribe to `{{ channels.transport_link_measurement }}` and dispatch on the SCOOT/GPS/ANPR `kind` discriminator (F6).
 - `snippets/S7.java` — consume the static network topology across `network.{node,link,zone,path,turn}` and build an in-memory `Map`.
@@ -67,7 +67,7 @@ mvn exec:java -Dexec.mainClass=S3
 | --- | --- | --- |
 | `TOPAS_AMQP_URL` | `amqps://localhost:5671` | all snippets |
 | `TOPAS_MAX_MESSAGES` | `5` (S4 uses `20`) | S1, S2, S4, S5, S6 |
-| `TOPAS_ORIGINATOR` | `asyncapi-clients-s3-demo` | S3 (sets `{{ headers.originator }}` per A4) |
+| `TOPAS_ORIGINATOR` | `asyncapi-clients-s3-demo` | S3 (sets `{{ headers.originator }}`) |
 
 The names match the Python snippets' env vars so the docs stay
 consistent across languages.

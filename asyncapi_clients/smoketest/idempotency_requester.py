@@ -10,7 +10,7 @@
 """One command attempt, with a controllable identity and correlation.
 
 A deliberately separate requester from S3. S3 is a reference example and
-should stay one; this exists to vary the things A11.2 keys on — the
+should stay one; this exists to vary the things command idempotency keys on — the
 connection marker the principal provider resolves, the
 `commandCorrelationId`, and the command body — and to prove each attempt
 is answered on *its own* reply node with *its own* correlation-id.
@@ -70,7 +70,7 @@ class Attempt(MessagingHandler):
             return
         properties = {"x-conformance-connection": MARKER}
         if ORIGINATOR:
-            # Self-asserted, audit only. A11.2 forbids keying on it, and
+            # Self-asserted, audit only. Command idempotency forbids keying on it, and
             # the spoofing scenario proves the responder does not.
             properties["x-originator"] = ORIGINATOR
         msg = Message(

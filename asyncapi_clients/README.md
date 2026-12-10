@@ -4,7 +4,7 @@ Generates AMQP 1.0 client snippets for **six languages** (Python, Java,
 C#, C++, TypeScript, Rust) from a single hand-authored `asyncapi.yaml`
 at the repo root. Five of those (Python, Java, C#, TypeScript, Rust)
 have an end-to-end broker smoke harness running on every CI push, and
-all five pass the A11 request/reply conformance gate. Only C++ ships
+all five pass the request/reply conformance gate. Only C++ ships
 generated snippets that have not been validated against a live broker.
 
 Go was dropped entirely; C++ remains generated but is off the roadmap.
@@ -237,7 +237,7 @@ is planned.
 
 The languages with a live harness — Python, Java, C#, TypeScript and
 Rust — are documented under
-[`smoketest/`](smoketest/) and gated by the A11 conformance run.
+[`smoketest/`](smoketest/) and gated by the reply-addressing conformance run.
 
 Each per-language README lists the dependencies the integrator needs
 to add, the env vars the snippet honours, and a `dotnet run` /

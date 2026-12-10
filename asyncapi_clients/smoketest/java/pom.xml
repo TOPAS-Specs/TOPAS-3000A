@@ -59,7 +59,7 @@
             <!--
               sourceDirectory above points at the generated snippets, and
               Maven allows only one. conformance/ holds hand-written
-              harness code (the A11 responder) that must compile into the
+              harness code (the reply-addressing responder) that must compile into the
               same jar, so add it as a second source root rather than
               letting it drift into the generated tree.
             -->

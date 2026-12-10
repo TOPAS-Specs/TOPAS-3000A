@@ -33,7 +33,7 @@ services:
     healthcheck:
       # TCP-only, deliberately weak: the real readiness check authenticates
       # and attaches, because a broker whose security config is not yet
-      # loaded still accepts a TCP connection (see a11_authenticated.py).
+      # loaded still accepts a TCP connection (see authenticated_identity.py).
       test: ["CMD", "sh", "-c", "nc -z localhost 5672"]
       interval: 5s
       timeout: 3s

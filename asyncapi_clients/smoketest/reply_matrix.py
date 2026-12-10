@@ -1,5 +1,5 @@
 # ──────────────────────────────────────────────────────────────────────
-# File:        smoketest/a11_matrix.py
+# File:        smoketest/reply_matrix.py
 # Origin:      Hand-written for asyncapi-clients conformance testing
 #
 # Author:      Christopher Kettell, TRL Software
@@ -9,7 +9,7 @@
 # ──────────────────────────────────────────────────────────────────────
 """Run every requester against every responder.
 
-The per-language gate proves each implementation satisfies A11 *against
+The per-language gate proves each implementation satisfies reply addressing *against
 itself* — in practice, against the Python responder it was written
 alongside. That is weaker than it looks: a requester and a responder
 written in the same session tend to share assumptions, and a shared
@@ -45,7 +45,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-HARNESS = "asyncapi_clients/smoketest/a11_isolation.py"
+HARNESS = "asyncapi_clients/smoketest/reply_isolation.py"
 LANGUAGES = ["python", "java", "csharp", "typescript", "rust"]
 
 
@@ -62,7 +62,7 @@ def run_pair(requester: str, responder: str, scenario: str) -> tuple[bool, str]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--scenario", default="two-requesters",
-                    help="which A11 scenario to run for each pairing")
+                    help="which reply-addressing scenario to run for each pairing")
     ap.add_argument("--requester", choices=LANGUAGES, action="append",
                     help="limit to these requesters (repeatable)")
     ap.add_argument("--responder", choices=LANGUAGES, action="append",
@@ -91,7 +91,7 @@ def main() -> int:
 
     width = max(len(l) for l in LANGUAGES) + 2
     print()
-    print("=== A11 CROSS-LANGUAGE MATRIX ===")
+    print("=== REPLY CROSS-LANGUAGE MATRIX ===")
     print("rows = requester, columns = responder")
     print()
     header = " " * width + "".join(f"{r[:6]:<8}" for r in responders)
@@ -111,10 +111,10 @@ def main() -> int:
             # The last lines carry the counters, which name the failure kind.
             print("\n".join(output.strip().splitlines()[-25:]))
         print()
-        print("A11 MATRIX: FAIL")
+        print("REPLY MATRIX: FAIL")
         return 1
 
-    print(f"A11 MATRIX: PASS ({len(results)} pairings)")
+    print(f"REPLY MATRIX: PASS ({len(results)} pairings)")
     return 0
 
 

@@ -9,7 +9,7 @@
 # ──────────────────────────────────────────────────────────────────────
 """A stateful detector responder that executes each command exactly once.
 
-The routing half of A11 is proven by the isolation harness; this is the
+The routing half of reply addressing is proven by the isolation harness; this is the
 other half. It keeps an idempotency store keyed on the authenticated
 principal plus `commandCorrelationId`, and answers every attempt while
 executing only the first.
@@ -82,7 +82,7 @@ class IdempotentResponder(MessagingHandler):
     def on_start(self, event):
         conn = self._connection = event.container.connect(self.url)
         event.container.create_receiver(conn, COMMAND_CHANNEL)
-        # Anonymous sender: each response's `to` routes it (A11.4).
+        # Anonymous sender: each response's `to` routes it (anonymous-sender routing).
         self.sender = event.container.create_sender(conn, None)
         print(f"[responder-ready] idempotency={'on' if ENABLED else 'OFF'}",
               flush=True)

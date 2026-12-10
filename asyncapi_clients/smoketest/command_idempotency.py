@@ -1,5 +1,5 @@
 # ──────────────────────────────────────────────────────────────────────
-# File:        smoketest/a11_idempotency.py
+# File:        smoketest/command_idempotency.py
 # Origin:      Hand-written for asyncapi-clients conformance testing
 #
 # Author:      Christopher Kettell, TRL Software
@@ -7,7 +7,7 @@
 # Version:     1.1
 # License:     Apache-2.0 — https://opensource.org/license/Apache-2.0
 # ──────────────────────────────────────────────────────────────────────
-"""A11.2 idempotency, made executable.
+"""Command idempotency, made executable.
 
 The isolation harness proves command *routing*. This proves the other
 half: a command is executed once however many times it is attempted, and
@@ -196,7 +196,7 @@ def scenario_duplicate_in_progress() -> bool:
     different reply node, so the terminal result must reach a node the
     responder learned about *after* it began executing.
     """
-    print("=== A11.2: duplicate while in progress ===")
+    print("=== command idempotency: duplicate while in progress ===")
     responder = _start_responder(delay=3.0, max_replies=4)
     results: list[AttemptResult] = []
     threads = []
@@ -228,7 +228,7 @@ def scenario_duplicate_completed() -> bool:
     The stored *result* is replayed; the transport envelope is rebuilt for
     the new attempt.
     """
-    print("=== A11.2: duplicate after completion ===")
+    print("=== command idempotency: duplicate after completion ===")
     responder = _start_responder(max_replies=3)
     first = _attempt("attempt-1", marker="conn-a", correlation=7777, expected=2)
     second = _attempt("attempt-2", marker="conn-a", correlation=7777, expected=1)
@@ -244,7 +244,7 @@ def scenario_duplicate_completed() -> bool:
 
 def scenario_conflicting_command() -> bool:
     """Same key, materially different command."""
-    print("=== A11.2: conflicting command on the same key ===")
+    print("=== command idempotency: conflicting command on the same key ===")
     responder = _start_responder(max_replies=3)
     first = _attempt("setPlan-4", marker="conn-a", correlation=7777, plan=4,
                      expected=2)
@@ -266,7 +266,7 @@ def scenario_conflicting_command() -> bool:
 
 def scenario_principal_namespace() -> bool:
     """The same commandCorrelationId from two principals is two commands."""
-    print("=== A11.2: commandCorrelationId is per-principal ===")
+    print("=== command idempotency: commandCorrelationId is per-principal ===")
     responder = _start_responder(max_replies=4)
     a = _attempt("principal-a", marker="conn-a", correlation=7777, expected=2)
     b = _attempt("principal-b", marker="conn-b", correlation=7777, expected=2)
@@ -288,7 +288,7 @@ def scenario_spoofed_originator() -> bool:
     principal-b in the self-asserted audit field. If the responder keyed
     on that claim it would execute twice.
     """
-    print("=== A11.2: x-originator does not select the namespace ===")
+    print("=== command idempotency: x-originator does not select the namespace ===")
     responder = _start_responder(max_replies=3)
     honest = _attempt("honest", marker="conn-a", correlation=7777, expected=2)
     spoofed = _attempt("spoofed", marker="conn-a", correlation=7777, expected=1,
@@ -310,7 +310,7 @@ def scenario_disabled_store() -> bool:
     With deduplication off the same duplicate must execute twice. A suite
     that cannot show this cannot claim the other scenarios mean anything.
     """
-    print("=== A11.2: negative self-test — store disabled ===")
+    print("=== command idempotency: negative self-test — store disabled ===")
     responder = _start_responder(max_replies=4, enabled=False)
     first = _attempt("attempt-1", marker="conn-a", correlation=7777, expected=2)
     second = _attempt("attempt-2", marker="conn-a", correlation=7777, expected=2)
@@ -342,7 +342,7 @@ def main() -> int:
     ap.add_argument("--only", choices=sorted(SCENARIOS))
     args = ap.parse_args()
 
-    print(f"[a11] broker = {BROKER}")
+    print(f"[reply] broker = {BROKER}")
     names = [args.only] if args.only else list(SCENARIOS)
     results = {name: SCENARIOS[name]() for name in names}
     print()
@@ -350,7 +350,7 @@ def main() -> int:
     for name, ok in results.items():
         print(f"  {'PASS' if ok else 'FAIL'}  {name}")
     ok = all(results.values())
-    print(f"\nA11 IDEMPOTENCY: {'PASS' if ok else 'FAIL'}")
+    print(f"\nCOMMAND IDEMPOTENCY: {'PASS' if ok else 'FAIL'}")
     return 0 if ok else 1
 
 

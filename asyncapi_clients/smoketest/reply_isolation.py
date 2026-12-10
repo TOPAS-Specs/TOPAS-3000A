@@ -1,5 +1,5 @@
 # ──────────────────────────────────────────────────────────────────────
-# File:        smoketest/a11_isolation.py
+# File:        smoketest/reply_isolation.py
 # Origin:      Hand-written for asyncapi-clients conformance testing
 #
 # Author:      Christopher Kettell, TRL Software
@@ -7,13 +7,13 @@
 # Version:     1.1
 # License:     Apache-2.0 — https://opensource.org/license/Apache-2.0
 # ──────────────────────────────────────────────────────────────────────
-"""A11 conformance: prove command responses are addressed, not broadcast.
+"""reply-addressing conformance: prove command responses are addressed, not broadcast.
 
 The ordinary smoke scenarios ask "did the happy path work". This asks the
 architectural question instead: **can a requester receive a response that
-was not addressed to it?** Under A4 the answer was yes — every subscriber
+was not addressed to it?** Under the old broadcast-and-filter design the answer was yes — every subscriber
 received every response and was trusted to discard the ones that did not
-correlate. Under A11 it must be no.
+correlate. Under reply addressing it must be no.
 
 A private reply node therefore has a stronger invariant than an ordinary
 consumer, and this harness encodes it:
@@ -37,7 +37,7 @@ mis-delivered; one bearing our address did reach the right place but lost
 the correlation on the way.
 
 There is deliberately no "ignore what isn't mine" path anywhere in it.
-That behaviour belongs to the architecture A11 replaced, and tolerating it
+That behaviour belongs to the architecture reply addressing replaced, and tolerating it
 here would let fan-out be reintroduced without the suite noticing — which
 is the actual risk now that a working implementation exists.
 """
@@ -84,8 +84,8 @@ RESPONDERS: dict[str, list[str]] = {
     "typescript": ["node", f"{TS_DIST}/responder.js"],
     "rust": [f"{RUST_BIN}/responder"],
 }
-RESPONDER_LANG = os.environ.get("TOPAS_A11_RESPONDER", "python")
-LANG = os.environ.get("TOPAS_A11_LANG", "python")
+RESPONDER_LANG = os.environ.get("TOPAS_REPLY_RESPONDER", "python")
+LANG = os.environ.get("TOPAS_REPLY_LANG", "python")
 
 BROKER = os.environ.get("TOPAS_AMQP_URL", "amqp://localhost:5672")
 # Every counter is reported separately rather than rolled into a pass/fail
@@ -93,7 +93,7 @@ BROKER = os.environ.get("TOPAS_AMQP_URL", "amqp://localhost:5672")
 # of failure it is — absence, transformation, or routing — and a single
 # "transportErrors=2" cannot answer it.
 SUMMARY_RE = re.compile(
-    r"\[a11\] node=(?P<node>\S+) expected=(?P<expected>\d+) "
+    r"\[reply\] node=(?P<node>\S+) expected=(?P<expected>\d+) "
     r"received=(?P<received>\d+) foreign=(?P<foreign>\d+) "
     r"missingTo=(?P<missing_to>\d+|n/a) missingCorr=(?P<missing_corr>\d+) "
     r"wrongCorr=(?P<wrong_corr>\d+) "
@@ -102,7 +102,7 @@ SUMMARY_RE = re.compile(
 
 
 REQUEST_RE = re.compile(
-    r"\[a11-request\] node=(?P<node>\S+) messageId=(?P<message_id>\S+)"
+    r"\[reply-request\] node=(?P<node>\S+) messageId=(?P<message_id>\S+)"
 )
 
 
@@ -239,7 +239,7 @@ def _collect(r: Requester, timeout: float) -> None:
 
     m = SUMMARY_RE.search(text)
     if not m:
-        r.failures.append("no [a11] summary — requester did not complete")
+        r.failures.append("no [reply] summary — requester did not complete")
         return
     r.node = m.group("node")
     r.received = int(m.group("received"))
@@ -311,7 +311,7 @@ def _report(requesters: list[Requester]) -> bool:
         print("  - reply nodes were not distinct across requesters")
 
     ok = distinct and all(r.ok for r in requesters)
-    print(f"A11 ISOLATION: {'PASS' if ok else 'FAIL'}")
+    print(f"REPLY ISOLATION: {'PASS' if ok else 'FAIL'}")
     return ok
 
 
@@ -321,7 +321,7 @@ def scenario_two_requesters() -> bool:
     A also carries a `pending` frame, so the run proves a reply node serves
     a progression rather than a single-use callback while isolation holds.
     """
-    print("=== A11: two concurrent requesters, distinct reply nodes ===")
+    print("=== reply addressing: two concurrent requesters, distinct reply nodes ===")
     responder = _start_responder("pending,success", max_replies=2)
 
     requesters = [
@@ -345,7 +345,7 @@ def scenario_shared_correlation_id() -> bool:
     both must execute independently and each receive its own result. If the
     namespace were global, one would capture the other's response.
     """
-    print("=== A11: same commandCorrelationId from two principals ===")
+    print("=== reply addressing: same commandCorrelationId from two principals ===")
     responder = _start_responder("success", max_replies=2)
 
     requesters = [
@@ -365,11 +365,11 @@ def scenario_shared_correlation_id() -> bool:
 def scenario_foreign_traffic() -> bool:
     """Traffic aimed at another reply node while A waits.
 
-    Under A4 the equivalent test showed "A receives everything and ignores
-    what does not correlate". Under A11 it must show A is never delivered
+    Under the old broadcast-and-filter design the equivalent test showed "A receives everything and ignores
+    what does not correlate". Under reply addressing it must show A is never delivered
     it at all — so the assertion is foreign == 0, not "A still worked".
     """
-    print("=== A11: foreign traffic to an unrelated reply node ===")
+    print("=== reply addressing: foreign traffic to an unrelated reply node ===")
     # The responder is deliberately slow between `pending` and `success` so A
     # is provably still listening when the noise is sent. Without that the
     # test passes vacuously: A completes and closes first, and foreign == 0
@@ -416,7 +416,7 @@ DEFECT_COUNTERS = [
 
 
 def scenario_negative_self_test() -> bool:
-    """Prove every A11 counter can be made to fire.
+    """Prove every reply-addressing counter can be made to fire.
 
     The other scenarios assert that nothing goes wrong. On their own they
     cannot distinguish a conformant requester from one whose checks are
@@ -424,7 +424,7 @@ def scenario_negative_self_test() -> bool:
     each counter gets a response engineered to trigger it, and a requester
     that reports a clean run here has failed, not passed.
     """
-    print("=== A11: negative self-test — every counter must be reachable ===")
+    print("=== reply addressing: negative self-test — every counter must be reachable ===")
     # Slow between `pending` and `success` so the defects land while the
     # requester is still listening rather than after it has closed.
     responder = _start_responder("pending,success", max_replies=1, delay=10.0)
@@ -445,7 +445,7 @@ def scenario_negative_self_test() -> bool:
 
     defects = ",".join(d for d, _ in DEFECT_COUNTERS)
     injector = subprocess.Popen(
-        [PY, f"{SMOKE}/a11_defect_injector.py"],
+        [PY, f"{SMOKE}/reply_defect_injector.py"],
         cwd=str(ROOT),
         env=_env({
             "TOPAS_TARGET_NODE": a.node,
@@ -495,7 +495,7 @@ def scenario_negative_self_test() -> bool:
 def scenario_identifier_types() -> bool:
     """Round-trip all four AMQP message-id representations.
 
-    A11 requires a response's `correlation-id` to equal the request's
+    Reply addressing requires a response's `correlation-id` to equal the request's
     `message-id`, and AMQP defines that identifier as a union of ulong,
     uuid, binary and string — so "equal" is a claim about type as well as
     value. Every language's transport assertion rests on the broker
@@ -506,23 +506,23 @@ def scenario_identifier_types() -> bool:
     the property rather than approximate it. Reported as `n/a` elsewhere
     rather than skipped silently.
     """
-    print("=== A11: AMQP identifier type fidelity ===")
+    print("=== reply addressing: AMQP identifier type fidelity ===")
     if LANG != "rust":
         print("  n/a — this client API does not expose the AMQP identifier")
         print("        union as a distinguishable type; checked under `rust`")
-        print("A11 IDENTIFIER TYPES: n/a")
+        print("REPLY IDENTIFIER TYPES: n/a")
         # None, not True. Reporting this as a pass would put a green mark
         # against a check that did not run — the same mistake as letting an
         # unobservable property read as a satisfied one.
         return None
 
     proc = subprocess.run(
-        [f"{RUST_BIN}/a11_ids"],
+        [f"{RUST_BIN}/reply_ids"],
         cwd=str(ROOT), env=_env({}),
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=60,
     )
     print(proc.stdout.rstrip())
-    ok = "A11 IDENTIFIER TYPES: PASS" in proc.stdout
+    ok = "REPLY IDENTIFIER TYPES: PASS" in proc.stdout
     if not ok:
         print("  - an identifier representation was not preserved end to end")
     return ok
@@ -549,9 +549,9 @@ def main() -> int:
     globals()["LANG"] = args.lang
     globals()["RESPONDER_LANG"] = args.responder
 
-    print(f"[a11] broker = {BROKER}")
-    print(f"[a11] requester = {LANG}")
-    print(f"[a11] responder = {RESPONDER_LANG}")
+    print(f"[reply] broker = {BROKER}")
+    print(f"[reply] requester = {LANG}")
+    print(f"[reply] responder = {RESPONDER_LANG}")
     names = [args.only] if args.only else list(SCENARIOS)
     results = {}
     for name in names:

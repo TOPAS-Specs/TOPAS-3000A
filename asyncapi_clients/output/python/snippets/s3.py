@@ -3,11 +3,11 @@ File:        output/python/snippets/s3.py
 Origin:      Generated from asyncapi.yaml by asyncapi_clients/generator/generate.py
 Changes:     Do not hand-edit; re-run `make asyncapi-clients` to regenerate
 Author:      Christopher Kettell, TRL Software
-Date:        2026-11-19
+Date:        2026-12-10
 Generator:   asyncapi_clients/generator v0.1.0
 License:     Apache-2.0  (https://opensource.org/license/Apache-2.0)
 """
-"""Scenario S3 — Publish a command, await its response (A11).
+"""Scenario S3 — Publish a command, await its response (reply addressing).
 
 Demonstrates AMQP 1.0 request/reply addressing. The requester creates a
 **dynamic** reply node, waits for the broker to assign its address, and
@@ -47,7 +47,7 @@ SERVER = os.environ.get(
     "TOPAS_AMQP_URL",
     "amqps://{host}:{port}".format(host="localhost", port="5671"),
 )
-# Audit/tracing only under A11 — it is not how the response is routed.
+# Audit/tracing only under reply addressing — it is not how the response is routed.
 ORIGINATOR_ID = os.environ.get("TOPAS_ORIGINATOR", "asyncapi-clients-s3-demo")
 COMMAND_CORRELATION_ID = int(os.environ.get("TOPAS_COMMAND_CORRELATION_ID", "3701"))
 # How many responses this requester expects before the terminal one, inclusive.
@@ -142,7 +142,7 @@ class CommandRoundTrip(MessagingHandler):
         # aim defective responses at this node and prove the checks below
         # can actually fail.
         print(
-            f"[a11-request] node={self.reply_address} "
+            f"[reply-request] node={self.reply_address} "
             f"messageId={self.message_id}",
             flush=True,
         )
@@ -150,7 +150,7 @@ class CommandRoundTrip(MessagingHandler):
     def on_message(self, event):
         # (5) this arrives on the private reply node. Anything not
         # correlated to our request should never have been delivered here
-        # at all — under A11 that is an isolation failure, not a routine
+        # at all — under reply addressing that is an isolation failure, not a routine
         # filtering step, so it is counted and reported.
         msg = event.message
         to = msg.address
@@ -160,7 +160,7 @@ class CommandRoundTrip(MessagingHandler):
         # a response bearing someone else's correlation-id was mis-delivered
         # if it was addressed elsewhere, but merely mis-correlated if it was
         # addressed here. Note there is no "ignore what isn't mine" branch —
-        # that is the A4 behaviour A11 replaced.
+        # that is the old broadcast-and-filter behaviour that reply addressing replaced.
         if msg.correlation_id is None:
             self.missing_corr += 1
             print("[absence] response carried no correlation-id",
@@ -183,7 +183,7 @@ class CommandRoundTrip(MessagingHandler):
                 )
             return
 
-        # (b) `to` — unconditional. A11 requires the response to be addressed,
+        # (b) `to` — unconditional. Reply addressing requires the response to be addressed,
         # and it survives delivery to a dynamic node, so absence is a fault
         # rather than a broker quirk.
         if not to:
@@ -218,7 +218,7 @@ class CommandRoundTrip(MessagingHandler):
             # Machine-readable summary for the conformance harness. Prose
             # above is for a reader; this line is what gets asserted on.
             print(
-                f"[a11] node={self.reply_address} "
+                f"[reply] node={self.reply_address} "
                 f"expected={EXPECTED_RESPONSES} received={self.received} "
                 f"foreign={self.foreign} "
                 f"missingTo={self.missing_to} "

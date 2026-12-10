@@ -3,7 +3,7 @@
  * Origin:      Generated from asyncapi.yaml by asyncapi_clients/generator/generate.py
  * Changes:     Do not hand-edit; re-run `make asyncapi-clients` to regenerate
  * Author:      Christopher Kettell, TRL Software
- * Date:        2026-11-19
+ * Date:        2026-12-10
  * Generator:   asyncapi_clients/generator v0.1.0
  * License:     Apache-2.0  (https://opensource.org/license/Apache-2.0)
  */
@@ -28,11 +28,11 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 /**
- * Scenario S3 — Publish a command, await its response (A11).
+ * Scenario S3 — Publish a command, await its response (reply addressing).
  *
  * Demonstrates AMQP 1.0 request/reply addressing through JMS. The requester
  * creates a temporary queue, puts it in JMSReplyTo, and consumes the
- * response from it. A11's vocabulary is *dynamic reply node*; TemporaryQueue
+ * response from it. Reply addressing's vocabulary is *dynamic reply node*; TemporaryQueue
  * is how Qpid JMS represents one, mapping to an AMQP dynamic terminus. The
  * protocol requirement is the AMQP behaviour, not this API. No shared response channel, and no selector: nothing
  * uncorrelated should reach a private reply node in the first place.
@@ -48,7 +48,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
  *      (correlation-id and `to`) and application correlation
  *
  * Stage 4 is ordered deliberately for JMS: JMSMessageID is assigned by the
- * provider during send, so it can only be read afterwards. A11 requires the
+ * provider during send, so it can only be read afterwards. Reply addressing requires the
  * response's AMQP correlation-id to mirror the request's AMQP message-id;
  * this snippet compares the JMS renderings of those two properties, which
  * is the mapping a JMS client actually has available.
@@ -60,7 +60,7 @@ public class S3 {
     public static void main(String[] args) throws Exception {
         String url = System.getenv().getOrDefault(
                 "TOPAS_AMQP_URL", "amqps://{host}:{port}".replace("{host}", "localhost").replace("{port}", "5671"));
-        // Audit/tracing only under A11 — not how the response is routed.
+        // Audit/tracing only under reply addressing — not how the response is routed.
         String originator = System.getenv().getOrDefault(
                 "TOPAS_ORIGINATOR", "asyncapi-clients-s3-demo");
         int commandCorrelationId = Integer.parseInt(
@@ -94,8 +94,8 @@ public class S3 {
             String replyAddress = replyNode.getQueueName();
             System.err.println("[reply-node] " + replyAddress);
 
-            // No selector. Under A4 this consumer filtered a shared channel;
-            // under A11 it drains a node nobody else can address.
+            // No selector. Under the old broadcast-and-filter design this consumer filtered a shared channel;
+            // under reply addressing it drains a node nobody else can address.
             MessageConsumer responseConsumer = session.createConsumer(replyNode);
             System.err.println("[ready]");
 
@@ -122,7 +122,7 @@ public class S3 {
             // Machine-readable request identity, so the conformance harness can
             // aim defective responses at this node and prove the checks below
             // can actually fail.
-            System.out.printf("[a11-request] node=%s messageId=%s%n",
+            System.out.printf("[reply-request] node=%s messageId=%s%n",
                     replyAddress, requestMessageId);
 
             while (true) {                                            // (5)
@@ -137,8 +137,8 @@ public class S3 {
                 // discriminator: a response bearing someone else's
                 // correlation-id was mis-delivered if addressed elsewhere,
                 // but merely mis-correlated if addressed here. There is no
-                // "ignore what isn't mine" branch — that is the A4 behaviour
-                // A11 replaced.
+                // "ignore what isn't mine" branch — that is the old
+                // broadcast-and-filter behaviour reply addressing replaced.
                 String replyCorrelationId = reply.getJMSCorrelationID();
                 String to = destinationAddress(reply.getJMSDestination());
                 if (replyCorrelationId == null) {
@@ -162,7 +162,7 @@ public class S3 {
                 // (6b) `to` — unobservable through the JMS API, and reported as
                 // such rather than asserted vacuously.
                 //
-                // A11 requires the response to be addressed, and every other
+                // Reply addressing requires the response to be addressed, and every other
                 // client here can check it. JMS cannot: when the AMQP `to` is
                 // absent, Qpid synthesises JMSDestination from the consumer's
                 // own queue, so the check would pass for a message that never
@@ -210,7 +210,7 @@ public class S3 {
             }
 
             System.out.printf(
-                    "[a11] node=%s expected=%d received=%d foreign=%d "
+                    "[reply] node=%s expected=%d received=%d foreign=%d "
                             + "missingTo=n/a missingCorr=%d wrongCorr=%d "
                             + "missingApp=%d wrongApp=%d%n",
                     replyAddress, expectedResponses, received, foreign,

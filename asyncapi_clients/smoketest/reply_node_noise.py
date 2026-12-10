@@ -9,12 +9,12 @@
 # ──────────────────────────────────────────────────────────────────────
 """Send command responses to somewhere that is not the requester under test.
 
-The negative half of the A11 isolation proof. While a requester waits on
+The negative half of the reply-addressing isolation proof. While a requester waits on
 its private reply node, this sends well-formed command responses to a
 *different* reply address and to the legacy shared response channel.
 
-Under A4 both would have reached every subscriber, which is why the old
-tests filtered on arrival. Under A11 the requester must never be delivered
+Under the old broadcast-and-filter design both would have reached every subscriber, which is why the old
+tests filtered on arrival. Under reply addressing the requester must never be delivered
 either — so the harness asserts `foreign == 0` rather than asserting the
 requester coped.
 """

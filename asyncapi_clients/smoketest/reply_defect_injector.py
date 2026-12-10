@@ -1,5 +1,5 @@
 # ──────────────────────────────────────────────────────────────────────
-# File:        smoketest/a11_defect_injector.py
+# File:        smoketest/reply_defect_injector.py
 # Origin:      Hand-written for asyncapi-clients conformance testing
 #
 # Author:      Christopher Kettell, TRL Software
@@ -15,7 +15,7 @@ arise: a foreign-traffic scenario that ran after the requester had closed,
 and a commandCorrelationId comparison against a field the responder never
 sent. Both read as green.
 
-So each A11 counter gets a defect that must trigger it, and the harness
+So each reply-addressing counter gets a defect that must trigger it, and the harness
 asserts the counter moves. A requester that cannot detect these is not
 conformant, however many valid round-trips it completes.
 

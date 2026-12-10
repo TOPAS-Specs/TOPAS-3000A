@@ -53,7 +53,7 @@
       "title": "UTMC Transport link Sync Complete"
     },
     "SyncStatus": {
-      "description": "Outcome of a sync request (A12).",
+      "description": "Outcome of a sync request.",
       "enum": [
         "success",
         "rejected",

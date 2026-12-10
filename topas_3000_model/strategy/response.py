@@ -14,7 +14,7 @@ from common for the overall outcome, plus a strategy-specific error_code
 for failure categorisation.
 
 The reply to a `strategy.command` request. It has a schema and a message but no channel: it is
-sent to the request's `reply-to` address (A11).
+sent to the request's `reply-to` address (reply addressing).
 
 Field sources: DS003 v1.2, TriggerUpdateFeedback schema (mapped to
 standard command response pattern).

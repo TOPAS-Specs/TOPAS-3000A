@@ -1,4 +1,4 @@
-//! Scenario S3 — Publish a command, await its response (A11).
+//! Scenario S3 — Publish a command, await its response (reply addressing).
 //!
 //! Demonstrates AMQP 1.0 request/reply addressing. The requester creates a
 //! **dynamic reply node**, obtains the broker-assigned address, and puts it
@@ -151,7 +151,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     });
     let body_bytes = serde_json::to_vec(&payload)?;
 
-    // Audit/tracing only under A11 — it is not how the response is routed.
+    // Audit/tracing only under reply addressing — it is not how the response is routed.
     // ApplicationProperties wraps `OrderedMap<String, SimpleValue>` in
     // 0.14.0 (NOT the broader primitives::Value).
     let mut app_props = ApplicationProperties::default();
@@ -182,14 +182,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         MessageId::String(s) => s.clone(),
         other => format!("{other:?}"),
     };
-    println!("[a11-request] node={reply_address} messageId={request_message_id_text}");
+    println!("[reply-request] node={reply_address} messageId={request_message_id_text}");
 
     let deadline = Instant::now() + TOTAL_DEADLINE;
     let mut got_terminal = false;
     while Instant::now() < deadline {
         // (5) this arrives on the private reply node. Anything not
         // correlated to our request should never have been delivered here
-        // at all — under A11 that is an isolation failure, not a routine
+        // at all — under reply addressing that is an isolation failure, not a routine
         // filtering step.
         let delivery = match timeout(PER_RECV_TIMEOUT, receiver.recv::<Body<Value>>()).await {
             Ok(Ok(d)) => d,
@@ -209,7 +209,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         // discriminator: a response bearing someone else's correlation-id
         // was mis-delivered if addressed elsewhere, but merely
         // mis-correlated if addressed here. There is no "ignore what isn't
-        // mine" branch — that is the A4 behaviour A11 replaced.
+        // mine" branch — that is the old broadcast-and-filter behaviour that reply addressing replaced.
         //
         // The comparison is `MessageId == MessageId`, which is exact in
         // both value and variant. A uuid stays a uuid and a ulong stays a
@@ -240,7 +240,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
         }
 
-        // (6b) `to` — unconditional. A11 requires the response to be
+        // (6b) `to` — unconditional. Reply addressing requires the response to be
         // addressed, and it survives delivery to a dynamic node, so
         // absence is a fault rather than a broker quirk.
         if to.map(|t| t.is_empty()).unwrap_or(true) {
@@ -301,7 +301,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // shutdown, because the close/end/close sequence below can block and a
     // summary that never reaches the harness reads as a failed run.
     println!(
-        "[a11] node={reply_address} expected={expected_responses} received={received} \
+        "[reply] node={reply_address} expected={expected_responses} received={received} \
          foreign={foreign} missingTo={missing_to} missingCorr={missing_corr} \
          wrongCorr={wrong_corr} missingApp={missing_app} wrongApp={wrong_app}"
     );
