@@ -1,10 +1,10 @@
-# TOPAS 3000A Specification
+# TOPAS 3000A Specification For Consultation
 
 ## Overview
 
 TOPAS 3000A is the successor to the centre-to-centre interface of the UTMC family of specifications (UTMCv1): a modern replacement for its legacy CORBA-based interface between applications and services and the Common Database. The standard aims to create an open, interoperable environment for intelligent traffic systems while addressing the limitations of the original UTMCv1 interface.
 
-It does not address the SNMP-based roadside interface, UG405, which is outside its scope and unaffected by it, nor any of the other existing legacy interfaces.
+It does not address the SNMP based roadside interface, UG405, which is outside its scope and unaffected by it, nor any of the other existing legacy interfaces.
 
 ### Heritage and naming
 
