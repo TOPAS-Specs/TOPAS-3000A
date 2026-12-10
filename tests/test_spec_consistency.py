@@ -20,7 +20,10 @@ import yaml
 from topas_3000_model.common.command import CommandResponseStatus
 
 ROOT = Path(__file__).resolve().parent.parent
-SPEC = (ROOT / "README.md").read_text()
+# The specification is README.md plus the topic files under docs/.
+SPEC = "\n".join(
+    p.read_text() for p in [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md"))]
+)
 DOC = yaml.safe_load((ROOT / "asyncapi.yaml").read_text())
 CHANNELS = DOC["channels"]
 MESSAGES = DOC["components"]["messages"]

@@ -13,7 +13,7 @@ body:
     id: file
     attributes:
       label: Which file are you commenting on?
-      description: For example README.md (the specification), PROCUREMENT-BUYERS-GUIDE.md, or a schema.
+      description: For example README.md or a file under docs/ (the specification), PROCUREMENT-BUYERS-GUIDE.md, or a schema.
     validations:
       required: true
   - type: input
