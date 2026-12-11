@@ -4,7 +4,7 @@ This page is for anyone who wants to comment on the TOPAS 3000A specification, t
 
 Every way of commenting below happens in your web browser.
 
-> **Repository address:** `https://github.com/christopherusky/TOPAS_3000_DRAFT`
+> **Repository address:** `https://github.com/TOPAS-Specs/TOPAS-3000A/`
 > Wherever this page says "the repository", it means that address.
 
 ---
